@@ -1,0 +1,435 @@
+#room[data-key="treehouse"] {
+  background: #171d3d !important;
+  color: #f7efdc;
+}
+
+#room[data-key="treehouse"] :is(#room-title, #room-text) {
+  color: #f7efdc;
+}
+
+#room[data-key="treehouse"] #back {
+  background: #f2c879;
+  color: #33240f;
+}
+
+#room[data-key="treehouse"] #scene {
+  display: none;
+}
+
+body:has(#room[data-key="treehouse"]:not([hidden])) :is(#cora, #bubble) {
+  display: none;
+}
+
+#room[data-key="treehouse"] :is(#queue button, .others) {
+  color: #f7efdc;
+}
+
+#treehouse {
+  margin-top: 22px;
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  & button,
+  & input,
+  & textarea {
+    font-family: inherit;
+    font-size: 15px;
+  }
+
+  & button {
+    cursor: pointer;
+  }
+
+  & .th-stage {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-block: 6px solid #cfae6b;
+    scroll-margin-top: 12px;
+  }
+
+  & .th-scene {
+    display: block;
+    width: 100%;
+    height: clamp(460px, calc(100svh - 240px), 760px);
+  }
+
+  & .th-care {
+    width: min(620px, 100%);
+    margin: 30px auto 0;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  & .th-care strong {
+    display: block;
+    margin-bottom: 4px;
+    font: 700 22px "Gaegu", cursive;
+    color: #ffd98f;
+  }
+
+  & .th-care a {
+    color: #ffd98f;
+    font-weight: 600;
+  }
+
+  & .th-ways {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  & :is(.th-ways button, .th-send, .th-another, .th-close) {
+    min-height: 46px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 99px;
+    background: #f2c879;
+    color: #33240f;
+    font-weight: 600;
+  }
+
+  & .th-part {
+    width: 100vw;
+    margin: 40px 0 0 calc(50% - 50vw);
+    padding: 40px 20px 6px;
+    border-top: 4px solid #cfae6b;
+    scroll-margin-top: 8px;
+  }
+
+  & .th-part > * {
+    width: min(560px, 100%);
+    margin-inline: auto;
+  }
+
+  & h3 {
+    margin-block: 0 8px;
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(36px, 6vw, 50px);
+    font-weight: 400;
+  }
+
+  & .th-lead {
+    margin-block: 0 22px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  & .th-letter {
+    padding: 26px 24px 22px;
+    border-radius: 6px 6px 22px 22px;
+    background: #fbf3df;
+    color: #43352a;
+    box-shadow: 0 18px 40px rgb(5 8 26 / .45);
+  }
+
+  & .th-letter label {
+    display: block;
+    text-align: left;
+    font: 700 21px "Gaegu", cursive;
+  }
+
+  & textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 192px;
+    margin: 10px 0 18px;
+    padding: 0 4px;
+    border: 0;
+    resize: vertical;
+    line-height: 32px;
+    color: inherit;
+    background: repeating-linear-gradient(transparent 0 30px, #e4d3b0 30px 32px) local;
+  }
+
+  & :is(input, textarea):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 5px rgb(242 200 121 / .55);
+  }
+
+  & .th-slots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  & .th-slots button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 6px;
+    border: 0;
+    border-radius: 40px 40px 14px 14px;
+    background: #2c3562;
+    color: #f7efdc;
+  }
+
+  & .th-slots span {
+    font-size: 12px;
+    opacity: .85;
+  }
+
+  & .th-slots button[aria-pressed="true"],
+  & .th-via input:checked + span {
+    background: #f2c879;
+    color: #33240f;
+  }
+
+  & .th-via {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 20px;
+    padding: 0;
+    border: 0;
+  }
+
+  & .th-via legend {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  & .th-via input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  & .th-via span {
+    display: block;
+    padding: 10px 18px;
+    border-radius: 99px;
+    background: #2c3562;
+    cursor: pointer;
+  }
+
+  & .th-via input:focus-visible + span {
+    box-shadow: 0 0 0 5px rgb(242 200 121 / .55);
+  }
+
+  & .th-booking > label {
+    display: block;
+    margin-bottom: 14px;
+    text-align: left;
+    font: 700 19px "Gaegu", cursive;
+  }
+
+  & .th-booking > label input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 6px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 14px;
+    background: #fbf3df;
+    color: #43352a;
+  }
+
+  & :is(.th-sent, .th-asked) {
+    min-height: 24px;
+    margin-block: 14px 0;
+    font: 700 19px "Gaegu", cursive;
+    color: #ffd98f;
+  }
+
+  & .demo-note {
+    margin-top: 34px;
+    font-size: 13px;
+    opacity: .85;
+  }
+
+  & .th-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(360px, calc(100vw - 48px));
+    height: fit-content;
+    margin: auto;
+    padding: 36px 28px 26px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff6d9;
+    color: #43352a;
+    text-align: center;
+    rotate: -1.5deg;
+    box-shadow: 0 24px 60px rgb(5 8 26 / .5);
+  }
+
+  & .th-dialog::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 46px);
+    width: 92px;
+    height: 24px;
+    background: #f4b8c4;
+    rotate: 3deg;
+  }
+
+  & .th-dialog::backdrop {
+    background: rgb(10 14 36 / .65);
+  }
+
+  & .th-note {
+    margin: 6px 0 24px;
+    font: 700 28px/1.35 "Gaegu", cursive;
+  }
+
+  & .th-dialog button {
+    margin: 4px;
+  }
+
+  & .th-stars circle { fill: #fff3c4; animation: th-twinkle 3s ease-in-out infinite; }
+  & .th-moon { fill: #fff0bd; }
+  & .th-rope { fill: #b9966f; }
+  & .th-heart { fill: #f07f8c; }
+  & .th-paper { fill: #fbf3df; }
+
+  & [role="button"] {
+    cursor: pointer;
+  }
+
+  & .th-pose {
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+
+  & .th-pose.on {
+    opacity: 1;
+  }
+
+  & :is(.th-pose, .th-cora image) {
+    filter: none;
+  }
+
+  & .th-halo { transition: opacity .7s ease; }
+  & .th-lit, & .th-awake { transition: opacity .6s ease; }
+  & .th-lamp.off .th-lit, & .th-lamp.off .th-halo { opacity: 0; }
+  & .th-awake { opacity: 0; }
+  & .th-owl.awake .th-awake { opacity: 1; }
+  & .th-jar .th-halo { opacity: .55; }
+  & .th-jar:is(:hover, :focus-visible) .th-halo { opacity: 1; }
+  & .th-bulb { animation: th-twinkle 3.2s ease-in-out infinite; }
+  & .th-porch { opacity: .5; animation: th-twinkle 6s ease-in-out infinite; }
+  & .th-hang { animation: th-swing 5.4s ease-in-out infinite alternate; }
+  & .th-swing { animation: th-rock 6.4s ease-in-out infinite alternate; }
+  & .th-fire { animation: th-float ease-in-out infinite; }
+  & .th-breathe { transform-origin: 52px 128px; animation: th-breathe 3.8s ease-in-out infinite; }
+  & .th-jiggle.shake { animation: th-jiggle .9s ease-in-out; }
+  & .th-nod.happy { transform-origin: 600px 646px; animation: th-happy 1.6s ease-in-out; }
+  & .th-mail:is(:hover, :focus-visible) .th-flag { animation: th-flag .5s ease-in-out 2 alternate; }
+
+  & .th-letter {
+    transform-origin: 50% 100%;
+    transition: transform .9s cubic-bezier(.55, 0, .3, 1), opacity .5s ease .4s;
+  }
+
+  & .th-letter.folding {
+    opacity: 0;
+    transform: translateY(-20px) scale(.16, .1) rotate(-6deg);
+    pointer-events: none;
+  }
+
+  & .th-dialog[open] {
+    animation: th-unfold .55s cubic-bezier(.2, .8, .3, 1.2);
+  }
+
+  & .th-dialog[open]::backdrop {
+    animation: th-fade .45s ease;
+  }
+
+  & .th-dialog[open].leaving {
+    animation: th-tuck .28s ease-in forwards;
+  }
+
+  & .th-dialog[open].leaving::backdrop {
+    animation: th-fade .28s ease-in reverse forwards;
+  }
+
+  & .th-note {
+    transition: opacity .24s ease, translate .24s ease;
+  }
+
+  & .th-note.turning {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  #treehouse .th-scene {
+    height: auto;
+    aspect-ratio: 620 / 700;
+  }
+
+  #treehouse .th-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes th-twinkle {
+  50% { opacity: .35; }
+}
+
+@keyframes th-swing {
+  from { rotate: -2.2deg; }
+  to { rotate: 2.2deg; }
+}
+
+@keyframes th-rock {
+  from { rotate: -1.6deg; }
+  to { rotate: 1.6deg; }
+}
+
+@keyframes th-float {
+  0%, 100% { translate: 0 0; opacity: .25; }
+  35% { translate: var(--dx) var(--dy); opacity: 1; }
+  70% { translate: calc(var(--dx) * -.4) calc(var(--dy) * 1.6); opacity: .5; }
+}
+
+@keyframes th-breathe {
+  50% { scale: 1.01 1.022; }
+}
+
+@keyframes th-jiggle {
+  18% { rotate: -8deg; }
+  38% { rotate: 7deg; }
+  56% { rotate: -4deg; }
+  74% { rotate: 2deg; }
+}
+
+@keyframes th-happy {
+  25% { scale: 1.02 .975; }
+  55% { scale: .99 1.025; translate: 0 -5px; }
+  80% { scale: 1.008 .992; translate: 0 0; }
+}
+
+@keyframes th-flag {
+  to { rotate: -26deg; }
+}
+
+@keyframes th-unfold {
+  from { opacity: 0; scale: .7 .35; translate: 0 40px; rotate: 4deg; }
+}
+
+@keyframes th-tuck {
+  to { opacity: 0; scale: .85; translate: 0 26px; }
+}
+
+@keyframes th-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #treehouse * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

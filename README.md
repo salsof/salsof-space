@@ -1,0 +1,50 @@
+# Salsof Space
+
+An interactive website portfolio inspired by SEVENTEEN's album cover concept. Every room has its own color and theme, made to help you get to know me better. Cora, my corgi, is there to show you around.
+
+## Take a peek
+
+- **Lobby**: ring the bell and grab your room key
+- **About Me**: my personality, favorites, and the people who inspire me
+- **The Study**: eight semesters, course by course
+- **The Workshop**: projects I've built
+- **Team Room**: the teams I've been part of
+- **Work Diary**: every job and lab shift, logged like a flight
+- **Little Classroom**: where I teach and learn with others
+- **Trophy Room**: every trophy and the lesson behind it
+- **Memory Gallery**: photos, films, an album, and a photobooth
+- **Message Bottles**: letters that open for the right person
+- **Renovation Room**: what I'm still working on
+- **Screening Room**: what I've been watching
+- **Reading Nook**: what I've read and what I took from it
+- **Mixtape Room**: a tape for every mood
+- **The Listening Treehouse**: a warm lamp and someone who listens
+- **Clay & Beads**: spin, string, and open a box
+- **Bites & Miles**: cafés and places, one train stop at a time
+- **Yoga Deck**: take a breath with Cora
+- **Little Trail**: small hikes and the stories along the way
+- **My Way Home**: a courtyard in Madinah for the moments that brought me closer
+- **The Café**: grab a drink and hear a story
+- **Rooftop**: balloons by day, lanterns by night, each one a dream
+- **Staff Only**: this door isn't for everyone
+
+...and many more little things to find.
+
+## Built with
+
+Next.js, JavaScript, and plain CSS. Supabase will come next.
+
+## Status
+
+Work in progress. The hotel currently runs as a static demo inside Next.js, and I'm moving it over one room at a time. Some letters and stories are still sample content.
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.

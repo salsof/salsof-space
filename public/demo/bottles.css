@@ -1,0 +1,846 @@
+#room[data-key="bottles"] {
+  --wine: #541329;
+  --blush: #fae0e9;
+  --mist: #deeaf8;
+  --rose: #a96674;
+  --olive: #7b7736;
+  --cocoa: #4e2825;
+  background: radial-gradient(circle, #f3cbd8 3px, transparent 3.5px) 0 0 / 34px 34px, radial-gradient(circle, #f3cbd8 3px, transparent 3.5px) 17px 17px / 34px 34px, var(--blush);
+  background-attachment: local;
+  color: var(--cocoa);
+}
+
+#room[data-key="bottles"] #scene {
+  display: none;
+}
+
+#room[data-key="bottles"] #back {
+  background: var(--wine);
+  color: var(--blush);
+}
+
+#room[data-key="bottles"] #room-title {
+  color: var(--wine);
+}
+
+#bottles {
+  margin-top: 22px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  & .bq-room {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 10 / 7.6;
+    overflow: hidden;
+    border-radius: 26px;
+    background: repeating-linear-gradient(90deg, #deeaf8 0 3.2cqw, #e6f0fa 3.2cqw 6.4cqw);
+    box-shadow: 0 18px 34px rgb(84 19 41 / .2);
+  }
+
+  & .bq-window {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: 7%;
+    height: 56%;
+    overflow: hidden;
+    border: 1.6cqw solid #fffaf6;
+    border-radius: 50% 50% 1cqw 1cqw / 34% 34% 1cqw 1cqw;
+    box-shadow: 0 .8cqw 1.6cqw rgb(84 19 41 / .16);
+  }
+
+  & .bq-sea {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  & .bq-bar {
+    position: absolute;
+    background: #fffaf6;
+  }
+
+  & .bq-bar.across {
+    left: 0;
+    right: 0;
+    top: 40%;
+    height: .8cqw;
+  }
+
+  & .bq-bar.down {
+    top: 0;
+    bottom: 0;
+    left: calc(50% - .4cqw);
+    width: .8cqw;
+  }
+
+  & .bq-curtain {
+    position: absolute;
+    top: 4.5%;
+    width: 17%;
+    height: 62%;
+    filter: drop-shadow(0 .6cqw .8cqw rgb(84 19 41 / .18));
+  }
+
+  & .bq-curtain.left {
+    left: 5%;
+  }
+
+  & .bq-curtain.right {
+    right: 5%;
+    scale: -1 1;
+  }
+
+  & .bq-rod {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 3.6%;
+    height: 1.3cqw;
+    border-radius: 99px;
+    background: var(--cocoa);
+  }
+
+  & .bq-sign {
+    position: absolute;
+    left: 50%;
+    top: 8.5%;
+    z-index: 1;
+    width: 25cqw;
+    margin: 0;
+    translate: -50% 0;
+    padding: .6cqw 0 1.4cqw;
+    border-radius: 2cqw;
+    background: #fffaf6;
+    box-shadow: 0 .8cqw 1.4cqw rgb(84 19 41 / .2);
+    color: var(--wine);
+    text-align: center;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      width: .35cqw;
+      height: 3.4cqw;
+      background: var(--cocoa);
+    }
+
+    &::before {
+      left: 3.6cqw;
+    }
+
+    &::after {
+      right: 3.6cqw;
+    }
+
+    & span {
+      display: block;
+      font: 400 6cqw/1 "Pinyon Script", cursive;
+    }
+
+    & em {
+      display: block;
+      font: 700 2.7cqw/1 "Gaegu", cursive;
+      letter-spacing: .18em;
+      color: var(--rose);
+    }
+  }
+
+  & .bq-pin {
+    position: absolute;
+    right: 3%;
+    top: 14%;
+    width: 16%;
+    margin: 0;
+    padding: 1.4cqw .8cqw;
+    rotate: 4deg;
+    background: #fffaf6;
+    box-shadow: 0 .6cqw 1cqw rgb(84 19 41 / .18);
+    color: var(--wine);
+    font: 700 1.9cqw/1.15 "Gaegu", cursive;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(50% - .8cqw);
+      top: -.8cqw;
+      width: 1.6cqw;
+      height: 1.6cqw;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+  }
+
+  & .bq-desk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66%;
+    bottom: 0;
+    background: linear-gradient(#8a514c, #6b3935 40%, #4e2825);
+    box-shadow: 0 -.5cqw 0 #a86b63;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 16%;
+      height: 34%;
+      border-radius: 1.4cqw;
+      background: #f6d3df;
+      opacity: .22;
+    }
+  }
+
+  & .bq-vase {
+    position: absolute;
+    left: 2.5%;
+    bottom: 20%;
+    width: 11%;
+    filter: drop-shadow(0 .6cqw .6cqw rgb(40 10 15 / .25));
+  }
+
+  & .bq-row {
+    position: absolute;
+    left: 15%;
+    right: 3%;
+    bottom: 23%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+  }
+
+  & .bq-bottle {
+    position: relative;
+    width: 13cqw;
+    padding: 0;
+    transition: translate .3s, rotate .3s;
+
+    &:hover,
+    &:focus-visible {
+      translate: 0 -1.4cqw;
+      rotate: -3deg;
+    }
+  }
+
+  & .bq-figure {
+    position: relative;
+    display: block;
+    isolation: isolate;
+  }
+
+  & .bq-bottle .bq-figure::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -4%;
+    right: -4%;
+    bottom: -3%;
+    height: 9%;
+    border-radius: 50%;
+    background: rgb(30 5 10 / .35);
+    filter: blur(3px);
+  }
+
+  & .bq-glass {
+    display: block;
+    position: relative;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 4px 4px rgb(40 10 15 / .28));
+  }
+
+  & .bq-body {
+    fill: rgb(218 236 255 / .84);
+  }
+
+  & .bq-empty .bq-body {
+    fill: rgb(250 224 233 / .88);
+  }
+
+  & .bq-cork {
+    position: absolute;
+    left: 35%;
+    top: 4.5%;
+    width: 30%;
+  }
+
+  & .bq-bottle .bq-tag {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    translate: -50% 0;
+    rotate: -3deg;
+    padding: .7cqw 1.2cqw;
+    border-radius: .8cqw;
+    background: #fffaf6;
+    box-shadow: 0 .4cqw .7cqw rgb(40 10 15 / .28);
+    color: var(--wine);
+    font: 700 2.3cqw/1.1 "Gaegu", cursive;
+    white-space: nowrap;
+
+    & small {
+      display: block;
+      color: var(--olive);
+      font-size: 1.8cqw;
+    }
+  }
+
+  & .bq-bottle .bq-tag.long {
+    bottom: -5%;
+  }
+
+  & .bq-props {
+    position: absolute;
+    left: 8%;
+    bottom: .5%;
+    width: 84%;
+    overflow: visible;
+    filter: drop-shadow(0 .5cqw .5cqw rgb(30 5 10 / .3));
+    pointer-events: none;
+  }
+
+  & .bq-wave {
+    animation: bq-wave 7s ease-in-out infinite alternate;
+  }
+
+  & .bq-wave.far {
+    animation-duration: 9s;
+    animation-direction: alternate-reverse;
+  }
+
+  & .bq-cloud {
+    animation: bq-cloud 24s ease-in-out infinite alternate;
+  }
+
+  & .bq-cloud.slow {
+    animation-duration: 36s;
+    animation-direction: alternate-reverse;
+  }
+
+  & .bq-boat,
+  & .bq-drift {
+    animation: bq-bob 4s ease-in-out infinite alternate;
+  }
+
+  & .bq-dialog {
+    width: min(440px, 94vw);
+    max-height: 94vh;
+    max-height: 94dvh;
+    margin: auto;
+    padding: 0 6px 14px;
+    border: 0;
+    background: none;
+    color: var(--cocoa);
+    text-align: center;
+    overscroll-behavior: contain;
+
+    &::backdrop {
+      background: rgb(63 14 32 / .72);
+      backdrop-filter: blur(3px);
+      animation: bq-veil .5s ease-out both;
+    }
+
+    &.leaving::backdrop {
+      animation: bq-unveil .56s ease-in both;
+    }
+  }
+
+  & .bq-fly {
+    position: fixed;
+    z-index: 2;
+    display: block;
+    margin: 0;
+    bottom: auto;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+
+  & .bq-dialog > .bq-fly.bq-figure,
+  & .bq-dialog > .bq-fly.bq-holder {
+    position: fixed;
+  }
+
+  & .bq-close {
+    display: block;
+    margin: 0 0 10px auto;
+    padding: 8px 16px;
+    border-radius: 99px;
+    background: #fffaf6;
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  & .bq-card {
+    padding: 22px 24px 18px;
+    border-radius: 24px;
+    background: var(--blush);
+
+    & .bq-figure {
+      width: 92px;
+      margin: 0 auto;
+      transform-origin: 50% 95%;
+    }
+
+    & .bq-glass .bq-body {
+      fill: rgb(196 220 246 / .62);
+    }
+  }
+
+  & .bq-which {
+    margin: 0 0 14px;
+    font: 700 22px "Gaegu", cursive;
+  }
+
+  & .bq-names {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-height: 46vh;
+    overflow-y: auto;
+    padding: 6px 0;
+  }
+
+  & .bq-name {
+    width: 96px;
+    padding: 10px 6px;
+    border-radius: 18px;
+    background: #fffaf6;
+    color: var(--wine);
+    font: 700 19px/1.1 "Gaegu", cursive;
+    transition: translate .25s;
+
+    &:hover,
+    &:focus-visible {
+      translate: 0 -5px;
+    }
+
+    & span:last-child {
+      display: block;
+      margin-top: 6px;
+    }
+  }
+
+  & .bq-card .bq-name .bq-figure {
+    width: 56px;
+  }
+
+  & .bq-back {
+    margin-top: 10px;
+    color: var(--wine);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  & h3 {
+    margin: 4px 0 10px;
+    color: var(--wine);
+    font: 400 40px/1.2 "Pinyon Script", cursive;
+  }
+
+  & label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  & input,
+  & textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border: 0;
+    background-color: #fbe6ee;
+    border-radius: 14px;
+    background: #fffaf6;
+    color: var(--cocoa);
+    font: 400 16px/1.5 "Poppins", system-ui, sans-serif;
+  }
+
+  & textarea {
+    resize: vertical;
+  }
+
+  & .bq-go {
+    padding: 10px 24px;
+    border-radius: 99px;
+    background: var(--wine);
+    color: var(--blush);
+    font-size: 14px;
+    font-weight: 600;
+
+    &:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+  }
+
+  & .bq-reply {
+    min-height: 20px;
+    margin: 10px 0 0;
+    color: var(--wine);
+    font: 700 19px/1.2 "Gaegu", cursive;
+  }
+
+  & .bq-hint {
+    margin: 8px 0 0;
+    font-size: 11px;
+    opacity: .7;
+  }
+
+  & .bq-stage {
+    position: relative;
+    height: 390px;
+    transform-origin: 50% 80%;
+  }
+
+  & .bq-holder {
+    position: absolute;
+    left: calc(50% - 62px);
+    bottom: 10px;
+    width: 124px;
+    transform-origin: 50% 90%;
+
+    & .bq-body {
+      fill: rgb(214 232 250 / .5);
+    }
+  }
+
+  & .bq-scroll {
+    position: absolute;
+    left: calc(50% - 11.5px);
+    bottom: 24px;
+    width: 27px;
+    height: 110px;
+    rotate: 14deg;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #ecd3c6, #fff8f1 45%, #fbeee6 70%, #e6c9bc);
+
+    & i {
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 44%;
+      height: 12px;
+      border-radius: 4px;
+    }
+  }
+
+  & .bq-sent {
+    min-height: 30px;
+    margin: 6px 0 0;
+    color: var(--blush);
+    font: 700 24px "Gaegu", cursive;
+  }
+
+  & .bq-letter {
+    position: relative;
+  }
+
+  & .bq-roll {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 24px;
+    border-radius: 99px;
+    background: linear-gradient(#fff8f1 20%, #f6e3d8 55%, #dcb9aa);
+    box-shadow: 0 5px 8px rgb(30 5 10 / .28);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      width: 12px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ribbon, var(--rose));
+    }
+
+    &::before {
+      left: -4px;
+    }
+
+    &::after {
+      right: -4px;
+    }
+  }
+
+  & .bq-sheet {
+    overflow: hidden;
+    margin: -6px 14px;
+    background: #fff6f0;
+  }
+
+  & .bq-paper {
+    padding: 24px 22px 26px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.75;
+
+    & .bq-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    & h3 {
+      margin: 2px 0 8px;
+    }
+
+    & p {
+      margin: 0 0 10px;
+    }
+
+    & .bq-go {
+      display: block;
+      margin: 0 auto;
+    }
+
+    & .bq-hint {
+      margin: 10px 0 0;
+      text-align: center;
+    }
+  }
+
+  & .bq-postmark {
+    width: 130px;
+    rotate: -8deg;
+    opacity: .75;
+  }
+
+  & .bq-stamp {
+    display: block;
+    padding: 6px;
+    rotate: 5deg;
+    background: radial-gradient(circle, transparent 3px, #fff 3.5px) -6px -6px / 12px 12px;
+    filter: drop-shadow(0 2px 3px rgb(78 40 37 / .35));
+
+    & span {
+      display: block;
+      padding: 5px 7px 2px;
+      background: var(--mist);
+      text-align: center;
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    & img {
+      width: 48px;
+    }
+
+    & em {
+      display: block;
+      color: var(--wine);
+      font: 700 12px "Gaegu", cursive;
+    }
+  }
+
+  & .bq-paper .bq-date {
+    margin: 10px 0 0;
+    text-align: right;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  & .bq-paper .bq-from {
+    margin-top: 14px;
+    text-align: right;
+    font: 700 19px "Gaegu", cursive;
+
+    & span {
+      display: block;
+      color: var(--wine);
+      font: 400 34px/1.2 "Pinyon Script", cursive;
+    }
+  }
+
+  & .bq-paper .bq-song {
+    margin-bottom: 4px;
+    color: var(--olive);
+    font: 700 18px "Gaegu", cursive;
+  }
+
+  & .bq-spotify {
+    width: 100%;
+    height: 80px;
+    border: 0;
+    border-radius: 14px;
+  }
+
+  & .bq-player {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--wine);
+    color: var(--blush);
+
+    & p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    & strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  & .bq-disc {
+    flex: 0 0 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fae0e9 0 4px, #a96674 4.5px 11px, #3d0d1e 11.5px 17px, #2b0814 17.5px 19px, #3d0d1e 19.5px);
+  }
+}
+
+#bottles .demo-note {
+  color: var(--cocoa);
+}
+
+@media (max-width: 640px) {
+  #bottles {
+    & .bq-room {
+      aspect-ratio: 10 / 15.4;
+    }
+
+    & .bq-window {
+      left: 12%;
+      right: 12%;
+      top: 5%;
+      height: 36%;
+      border-width: 2.6cqw;
+    }
+
+    & .bq-curtain {
+      top: 3.6%;
+      width: 19%;
+      height: 40%;
+    }
+
+    & .bq-curtain.left {
+      left: 1%;
+    }
+
+    & .bq-curtain.right {
+      right: 1%;
+    }
+
+    & .bq-rod {
+      top: 3%;
+      height: 2cqw;
+    }
+
+    & .bq-pin {
+      display: none;
+    }
+
+    & .bq-sign {
+      top: 7%;
+      width: 44cqw;
+      border-radius: 3.4cqw;
+
+      &::before,
+      &::after {
+        height: 6cqw;
+        width: .6cqw;
+      }
+
+      &::before {
+        left: 6cqw;
+      }
+
+      &::after {
+        right: 6cqw;
+      }
+
+      & span {
+        font-size: 11cqw;
+      }
+
+      & em {
+        font-size: 4.8cqw;
+      }
+    }
+
+    & .bq-desk {
+      top: 44%;
+
+      &::before {
+        top: 8%;
+        height: 72%;
+      }
+    }
+
+    & .bq-vase {
+      display: none;
+    }
+
+    & .bq-row {
+      left: 6%;
+      right: 6%;
+      bottom: 13%;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: 16cqw;
+      row-gap: 3cqw;
+    }
+
+    & .bq-bottle {
+      width: 23cqw;
+    }
+
+    & .bq-bottle .bq-tag {
+      padding: 1.2cqw 2.2cqw;
+      border-radius: 1.6cqw;
+      font-size: 4.4cqw;
+
+      & small {
+        font-size: 3.4cqw;
+      }
+    }
+
+    & .bq-props {
+      left: 2%;
+      width: 96%;
+    }
+  }
+}
+
+@keyframes bq-wave {
+  from { translate: -26px 0; }
+  to { translate: 26px 0; }
+}
+
+@keyframes bq-cloud {
+  from { translate: -30px 0; }
+  to { translate: 40px 0; }
+}
+
+@keyframes bq-bob {
+  from { translate: 0 -3px; }
+  to { translate: 0 4px; }
+}
+
+@keyframes bq-veil {
+  from { opacity: 0; }
+}
+
+@keyframes bq-unveil {
+  to { opacity: 0; }
+}
