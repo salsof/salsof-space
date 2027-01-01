@@ -13,10 +13,6 @@ export const legacyRooms = {
   bites: { sections: ["bites"], scripts: ["bites", "staff"], modules: ["Bites", "Staff"] },
   yoga: { sections: ["yoga"], scripts: ["yoga", "staff"], modules: ["Yoga", "Staff"] },
   trail: { sections: ["trail"], scripts: ["trail-life", "trail", "staff"], modules: ["Trail", "Staff"] },
-  journey: { sections: ["journey"], scripts: ["journey", "staff"], modules: ["Journey", "Staff"] },
   work: { sections: ["work"], scripts: ["work", "staff"], modules: ["Work", "Staff"] },
-  study: { sections: ["study"], scripts: ["study", "staff"], modules: ["Study", "Staff"] },
-  cafe: { sections: ["cafe"], scripts: ["cafe", "staff"], modules: ["Cafe", "Staff"] },
-  lobby: { sections: ["lobby"], scripts: ["lobby", "staff"], modules: ["Lobby", "Staff"] },
   staff: { sections: [], scripts: ["closet", "staff", "desk"], modules: ["Staff"] }
 };

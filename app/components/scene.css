@@ -1,0 +1,61 @@
+#room:is([data-key="lobby"], [data-key="cafe"]) {
+  padding-top: 0;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) .room-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  padding-top: 0;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) :is(#back, #room-title, #room-text) {
+  position: relative;
+  z-index: 2;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) #back {
+  grid-area: 1 / 1;
+  justify-self: start;
+  margin-top: 20px;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) #room-title {
+  grid-area: 2 / 1;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) #room-text {
+  grid-area: 3 / 1;
+  align-self: start;
+  background: none;
+  box-shadow: none;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) #scene {
+  position: relative;
+  grid-area: 1 / 1 / 4 / 2;
+  justify-self: start;
+  width: 100vw;
+  max-width: none;
+  height: 100svh;
+  margin: 0 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  z-index: 1;
+  animation-delay: .28s;
+}
+
+#room:is([data-key="lobby"], [data-key="cafe"]) #scene :is(#room-image, #hotspots) {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: max(100vw, min(calc(100svh * 2.5352), 400vw));
+  max-width: none;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3600 / 1420;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

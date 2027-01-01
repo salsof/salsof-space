@@ -1,11 +1,5 @@
-<section id="study" aria-label="Card catalog and yearbook" hidden>
-  <div class="st-room">
-    <p class="st-note first">pull a drawer,<br>any semester</p>
-    <div class="st-sign"><em>the</em><span>Study</span></div>
-    <p class="st-note second">you've got this!</p>
-    <div class="st-cabinet">
-      <svg class="st-topper" viewBox="0 0 600 232" aria-hidden="true">
-<defs><linearGradient id="st-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a3a55"/><stop offset="0.5" stop-color="#7b2740"/><stop offset="1" stop-color="#58192c"/></linearGradient><linearGradient id="st-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f8ead8"/></linearGradient><linearGradient id="st-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe4a2"/><stop offset="0.55" stop-color="#d8a94a"/><stop offset="1" stop-color="#a4741f"/></linearGradient><linearGradient id="st-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#c3c9d4"/><stop offset="1" stop-color="#8b93a3"/></linearGradient><linearGradient id="st-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c49c"/><stop offset="0.55" stop-color="#c4804f"/><stop offset="1" stop-color="#8d5128"/></linearGradient><linearGradient id="st-rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4a2"/><stop offset="0.5" stop-color="#d8a94a"/><stop offset="1" stop-color="#97691b"/></linearGradient><radialGradient id="st-sea" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#eaf4f2"/><stop offset="0.6" stop-color="#bcd6da"/><stop offset="1" stop-color="#86abb6"/></radialGradient><radialGradient id="st-shade" cx="38%" cy="34%" r="72%"><stop offset="0" stop-color="#2a4a58" stop-opacity="0"/><stop offset="1" stop-color="#2a4a58" stop-opacity=".32"/></radialGradient><linearGradient id="st-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d6a9"/><stop offset="1" stop-color="#739c6d"/></linearGradient><linearGradient id="st-ceramic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeef0"/><stop offset="0.55" stop-color="#f2c3cd"/><stop offset="1" stop-color="#c98798"/></linearGradient><linearGradient id="st-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4516f"/><stop offset="1" stop-color="#7b2740"/></linearGradient><linearGradient id="st-rose-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2f4b"/><stop offset="1" stop-color="#58192c"/></linearGradient><linearGradient id="st-blush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4d0"/><stop offset="1" stop-color="#e07a93"/></linearGradient><linearGradient id="st-blush-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98ca2"/><stop offset="1" stop-color="#c25f79"/></linearGradient><linearGradient id="st-mauve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a3b6"/><stop offset="1" stop-color="#9a5a73"/></linearGradient><linearGradient id="st-mauve-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0728a"/><stop offset="1" stop-color="#7d425a"/></linearGradient><linearGradient id="st-peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd4ae"/><stop offset="1" stop-color="#ee9a78"/></linearGradient><linearGradient id="st-peach-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a886"/><stop offset="1" stop-color="#d07a5c"/></linearGradient><linearGradient id="st-ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3cfa9"/></linearGradient><linearGradient id="st-ivory-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dcc0"/><stop offset="1" stop-color="#e0b48a"/></linearGradient></defs>
+export const topper = {
+  __html: `<defs><linearGradient id="st-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a3a55"/><stop offset="0.5" stop-color="#7b2740"/><stop offset="1" stop-color="#58192c"/></linearGradient><linearGradient id="st-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f8ead8"/></linearGradient><linearGradient id="st-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe4a2"/><stop offset="0.55" stop-color="#d8a94a"/><stop offset="1" stop-color="#a4741f"/></linearGradient><linearGradient id="st-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#c3c9d4"/><stop offset="1" stop-color="#8b93a3"/></linearGradient><linearGradient id="st-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c49c"/><stop offset="0.55" stop-color="#c4804f"/><stop offset="1" stop-color="#8d5128"/></linearGradient><linearGradient id="st-rod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4a2"/><stop offset="0.5" stop-color="#d8a94a"/><stop offset="1" stop-color="#97691b"/></linearGradient><radialGradient id="st-sea" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#eaf4f2"/><stop offset="0.6" stop-color="#bcd6da"/><stop offset="1" stop-color="#86abb6"/></radialGradient><radialGradient id="st-shade" cx="38%" cy="34%" r="72%"><stop offset="0" stop-color="#2a4a58" stop-opacity="0"/><stop offset="1" stop-color="#2a4a58" stop-opacity=".32"/></radialGradient><linearGradient id="st-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d6a9"/><stop offset="1" stop-color="#739c6d"/></linearGradient><linearGradient id="st-ceramic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeef0"/><stop offset="0.55" stop-color="#f2c3cd"/><stop offset="1" stop-color="#c98798"/></linearGradient><linearGradient id="st-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4516f"/><stop offset="1" stop-color="#7b2740"/></linearGradient><linearGradient id="st-rose-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e2f4b"/><stop offset="1" stop-color="#58192c"/></linearGradient><linearGradient id="st-blush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4d0"/><stop offset="1" stop-color="#e07a93"/></linearGradient><linearGradient id="st-blush-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98ca2"/><stop offset="1" stop-color="#c25f79"/></linearGradient><linearGradient id="st-mauve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a3b6"/><stop offset="1" stop-color="#9a5a73"/></linearGradient><linearGradient id="st-mauve-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0728a"/><stop offset="1" stop-color="#7d425a"/></linearGradient><linearGradient id="st-peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd4ae"/><stop offset="1" stop-color="#ee9a78"/></linearGradient><linearGradient id="st-peach-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a886"/><stop offset="1" stop-color="#d07a5c"/></linearGradient><linearGradient id="st-ivory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3cfa9"/></linearGradient><linearGradient id="st-ivory-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dcc0"/><stop offset="1" stop-color="#e0b48a"/></linearGradient></defs>
 <g transform="translate(-20 2) rotate(-3 236 56)">
   <rect x="171" y="10" width="134" height="96" rx="4" fill="#4e2a36" opacity=".14"/>
   <rect x="169" y="6" width="134" height="96" rx="4" fill="url(#st-frame)"/>
@@ -105,9 +99,9 @@
   <circle cx="101" cy="82" r="4" fill="url(#st-gold)"/>
 </g>
 <ellipse cx="262" cy="228" rx="68" ry="4.500" fill="#4e2a36" opacity=".16"/>
-<image href="img/plush-dino.webp" x="180" y="107" width="164" height="125"/>
+<image href="/demo/img/plush-dino.webp" x="180" y="107" width="164" height="125"/>
 <ellipse cx="385" cy="228" rx="38" ry="4.500" fill="#4e2a36" opacity=".16"/>
-<image href="img/plush-cake.webp" x="335" y="107" width="100" height="127"/>
+<image href="/demo/img/plush-cake.webp" x="335" y="107" width="100" height="127"/>
 <g transform="translate(-2 0)">
   <ellipse cx="521" cy="228" rx="42" ry="4.500" fill="#4e2a36" opacity=".16"/>
   <path d="M514 172C508 144 492 128 478 114" fill="none" stroke="#6d9468" stroke-width="3.200" stroke-linecap="round"/><path d="M521 172C522 140 520 112 519 92" fill="none" stroke="#6d9468" stroke-width="3.200" stroke-linecap="round"/><path d="M528 172C534 146 548 132 562 120" fill="none" stroke="#6d9468" stroke-width="3.200" stroke-linecap="round"/><path d="M518 172C512 140 502 120 497 100" fill="none" stroke="#6d9468" stroke-width="3.200" stroke-linecap="round"/><path d="M525 172C528 142 536 116 541 101" fill="none" stroke="#6d9468" stroke-width="3.200" stroke-linecap="round"/>
@@ -155,14 +149,11 @@
   <path d="M502 178q19 6 38 0" fill="none" stroke="#7b2740" stroke-width="3.500"/>
   <path d="M521 182c-8-9-17-4-14 2s10 3 14-2c4 5 11 8 14 2s-6-11-14-2zM519 184l-6 17 5-3 2 5 3-18zM523 184l8 16-6-2-2 5-2-18z" fill="#7b2740"/>
   <circle cx="521" cy="182" r="3.200" fill="#58192c"/>
-</g>
-</svg>
-      <div class="st-drawers"></div>
-      <span class="st-feet" aria-hidden="true"></span>
-    </div>
-    <div class="st-desk">
-      <button type="button" class="st-lamp" aria-label="Moon lamp" aria-pressed="true"><svg viewBox="0 0 110 140" aria-hidden="true">
-<defs><radialGradient id="st-moon" cx="34%" cy="36%" r="75%"><stop offset="0" stop-color="#fffdf2"/><stop offset="0.55" stop-color="#ffedb6"/><stop offset="1" stop-color="#f4c567"/></radialGradient><radialGradient id="st-halo"><stop offset=".35" stop-color="#ffdf85" stop-opacity=".7"/><stop offset="1" stop-color="#ffdf85" stop-opacity="0"/></radialGradient><linearGradient id="st-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4b983"/><stop offset="1" stop-color="#9c6b40"/></linearGradient><clipPath id="st-crescent"><path d="M66 12C36 14 14 36 14 64c0 28 24 48 52 46 14-1 25-7 32-18-8 4-18 5-28 2-20-6-32-22-31-42 1-18 11-32 27-40z"/></clipPath></defs>
+</g>`
+};
+
+export const lamp = {
+  __html: `<defs><radialGradient id="st-moon" cx="34%" cy="36%" r="75%"><stop offset="0" stop-color="#fffdf2"/><stop offset="0.55" stop-color="#ffedb6"/><stop offset="1" stop-color="#f4c567"/></radialGradient><radialGradient id="st-halo"><stop offset=".35" stop-color="#ffdf85" stop-opacity=".7"/><stop offset="1" stop-color="#ffdf85" stop-opacity="0"/></radialGradient><linearGradient id="st-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4b983"/><stop offset="1" stop-color="#9c6b40"/></linearGradient><clipPath id="st-crescent"><path d="M66 12C36 14 14 36 14 64c0 28 24 48 52 46 14-1 25-7 32-18-8 4-18 5-28 2-20-6-32-22-31-42 1-18 11-32 27-40z"/></clipPath></defs>
 <ellipse class="glow" cx="48" cy="66" rx="66" ry="68" fill="url(#st-halo)"/>
 <ellipse cx="55" cy="136" rx="42" ry="4" fill="#4e2a36" opacity=".16"/>
 <path d="M66 12C36 14 14 36 14 64c0 28 24 48 52 46 14-1 25-7 32-18-8 4-18 5-28 2-20-6-32-22-31-42 1-18 11-32 27-40z" fill="url(#st-moon)"/>
@@ -174,10 +165,11 @@
 <path d="M22 121h68v8c0 4-15 7-34 7s-34-3-34-7z" fill="url(#st-wood)"/>
 <ellipse cx="56" cy="121" rx="34" ry="6" fill="#edc996"/>
 <ellipse cx="56" cy="121" rx="13" ry="2.400" fill="#a97a28"/>
-<circle cx="76" cy="130" r="2.400" fill="#fff6ea"/>
-</svg></button>
-      <span class="st-laptop"><svg viewBox="0 0 140 108" aria-hidden="true">
-<defs><linearGradient id="st-case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dbe1"/><stop offset="0.6" stop-color="#e6aebb"/><stop offset="1" stop-color="#c4808f"/></linearGradient><linearGradient id="st-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9f0"/><stop offset="1" stop-color="#f6dde0"/></linearGradient></defs>
+<circle cx="76" cy="130" r="2.400" fill="#fff6ea"/>`
+};
+
+export const laptop = {
+  __html: `<defs><linearGradient id="st-case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dbe1"/><stop offset="0.6" stop-color="#e6aebb"/><stop offset="1" stop-color="#c4808f"/></linearGradient><linearGradient id="st-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9f0"/><stop offset="1" stop-color="#f6dde0"/></linearGradient></defs>
 <ellipse cx="66" cy="102" rx="66" ry="5" fill="#4e2a36" opacity=".14"/>
 <path d="M58 68h22l4 17H54z" fill="#c4808f"/><ellipse cx="69" cy="85" rx="25" ry="4.500" fill="url(#st-case)"/>
 <rect x="12" y="2" width="114" height="72" rx="8" fill="url(#st-case)"/>
@@ -194,12 +186,28 @@
 <path d="M17 88h88l6 14H11z" fill="url(#st-case)"/><path d="M11 102h100v3H11z" fill="#b4707f"/>
 <rect x="19.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="25.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="31.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="37.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="43.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="49.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="55.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="61.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="67.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="73.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="79.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="85.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="91.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="97.0" y="90.5" width="4.6" height="3.200" rx=".900" fill="#fff6ea"/><rect x="17.0" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="23.8" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="30.5" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="37.3" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="44.1" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="50.8" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="57.6" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="64.4" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="71.2" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="77.9" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="84.7" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="91.5" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="98.2" y="94.8" width="5.4" height="3.200" rx=".900" fill="#fff6ea"/><rect x="40" y="99" width="42" height="2.600" rx="1.200" fill="#fff6ea"/>
 <path d="M126 92c0-6 2-9 2-13s-3-5-6-5" fill="none" stroke="#b4707f" stroke-width="1"/>
-<ellipse cx="127" cy="98" rx="8" ry="8.500" fill="url(#st-case)"/><path d="M127 90v6" stroke="#b4707f" stroke-width="1.200" stroke-linecap="round"/>
-</svg></span>
-      <button type="button" class="st-book" aria-label="Open my yearbook"><strong>Yearbook</strong><em>my school journey</em></button>
-      <p class="st-hint">tap the lamp, or open the yearbook</p>
-    </div>
-  </div>
-  <p class="demo-note">Courses, impressions, reviews and school pages here are samples.</p>
-  <dialog class="st-dialog" aria-labelledby="st-title"></dialog>
-</section>
+<ellipse cx="127" cy="98" rx="8" ry="8.500" fill="url(#st-case)"/><path d="M127 90v6" stroke="#b4707f" stroke-width="1.200" stroke-linecap="round"/>`
+};
+
+const shade = "#4e2c13";
+const stroke = (d, width = 2.2) => `<path d="${d}" fill="none" stroke="${shade}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const eyes = `<circle cx="23" cy="34" r="2.8" fill="${shade}"/><circle cx="41" cy="34" r="2.8" fill="${shade}"/><circle cx="24" cy="33" r=".9" fill="#fff"/><circle cx="42" cy="33" r=".9" fill="#fff"/>`;
+const blush = '<ellipse cx="17" cy="41" rx="4" ry="2.6" fill="#f28ca6" opacity=".6"/><ellipse cx="47" cy="41" rx="4" ry="2.6" fill="#f28ca6" opacity=".6"/>';
+const tongue = `<path d="M26 46h12c-1 10-11 10-12 0z" fill="${shade}"/><path d="M29 51c1-3 5-3 6 0-1 3-5 3-6 0z" fill="#f28ca6"/>`;
+const heart = (x) => `<path d="M${x} 38c-9-5-5-12 0-7.500 5-4.500 9 2.500 0 7.500z" fill="#d93663"/>`;
+const corgi = (fill, expression) => `
+  <circle cx="32" cy="32" r="31" fill="${fill}"/>
+  <path d="M11 29L12 7q11 2 17 13zM53 29L52 7q-11 2-17 13z" fill="#e89a4f"/>
+  <path d="M15 23l.500-11q6 2 9 8zM49 23l-.500-11q-6 2-9 8z" fill="#f7bcc0"/>
+  <ellipse cx="32" cy="37" rx="23" ry="20" fill="#f0a85c"/>
+  <path d="M32 17c5 9 3 15 6 19 8 1 13 6 12 11-4 7-11 10-18 10s-14-3-18-10c-1-5 4-10 12-11 3-4 1-10 6-19z" fill="#fff6ea"/>
+  <path d="M28.500 41q3.500-2.500 7 0-1 4-3.500 4t-3.500-4z" fill="${shade}"/>
+  ${expression}
+`;
+export const moods = [
+  { name: "Loved it", line: "The one I still think about.", art: { __html: corgi("#ffd0db", heart(22) + heart(42) + tongue + blush) } },
+  { name: "Made me sweat", line: "Hard, but I am weirdly proud I made it.", art: { __html: corgi("#ffdcbb", eyes + stroke("M18 29l8-3M46 29l-8-3") + stroke("M25 50q3.500-4 7 0t7 0") + '<path d="M53 17c4 6 6 8 6 11a6 6 0 01-12 0c0-3 2-5 6-11z" fill="#8cc4ee"/>') } },
+  { name: "Surprisingly fun", line: "I did not expect to enjoy this so much.", art: { __html: corgi("#ffe8a0", stroke("M19 35q4-5.500 8 0M37 35q4-5.500 8 0", 2.6) + tongue + blush + '<path d="M55 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>') } },
+  { name: "Brain workout", line: "Slow to click, then it really clicked.", art: { __html: corgi("#ecd3dd", eyes + `<g fill="none" stroke="#4e2a36" stroke-width="2"><circle cx="23" cy="34" r="7.500"/><circle cx="41" cy="34" r="7.500"/><path d="M30.500 33q1.500-1.500 3 0"/></g>` + stroke("M32 45v3M28 50q4 2 8 0") + blush) } },
+  { name: "Calm and cozy", line: "A soft landing in a busy semester.", art: { __html: corgi("#cde6c4", stroke("M19 33q4 4.500 8 0M37 33q4 4.500 8 0", 2.4) + stroke("M32 45v2M27 48q2.500 3 5 0 2.500 3 5 0") + blush + `<path d="M50 9h7l-7 8h7" fill="none" stroke="#4f7a55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`) } }
+];

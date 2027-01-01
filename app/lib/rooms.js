@@ -18,9 +18,16 @@ export const rooms = {
   bites: { name: "Bites and Miles" },
   yoga: { name: "Yoga Deck" },
   trail: { name: "Little Trail" },
-  journey: { name: "My Way Home" },
+  journey: {
+    name: "My Way Home",
+    text: "A courtyard in Madinah, where I keep the moments that brought me a little closer."
+  },
   work: { name: "Work Diary" },
-  study: { name: "The Study" },
+  study: {
+    name: "The Study",
+    text: "Eight semesters, course by course, with notes I made myself.",
+    greeting: "Pull a drawer. I'll supervise."
+  },
   workshop: {
     name: "The Workshop",
     text: "Projects I've built: the problem, the solution, and the demo.",
@@ -31,8 +38,16 @@ export const rooms = {
     text: "Pick up a lanyard and see the teams I've been part of.",
     greeting: "Meet the teams!"
   },
-  cafe: { name: "The Café" },
-  lobby: { name: "Lobby" },
+  cafe: {
+    name: "The Café",
+    text: "Grab a drink and sit with me at the café to hear fun facts and stories about me.",
+    greeting: "What can I get you?"
+  },
+  lobby: {
+    name: "Lobby",
+    text: "Welcome to Salsof Space. Ring the bell, grab your room key, and let Cora show you around.",
+    greeting: "Welcome, welcome!"
+  },
   staff: { name: "Staff Only", thumb: "staff" }
 };
 
@@ -44,12 +59,12 @@ export const blurbs = {
   clay: "A warm little studio. Spin the wheel, string some beads and open a box.",
   bites: "Cafés I've hopped to and places I've wandered, one train stop at a time.",
   trail: "Small hikes and the stories from along the way.",
-  journey: "A courtyard in Madinah, where I keep the moments that brought me a little closer.",
+  journey: rooms.journey.text,
   work: "Every job and lab shift, logged like a flight. Pick one and tear your boarding pass.",
-  study: "Eight semesters, course by course, with notes I made myself.",
+  study: rooms.study.text,
   workshop: rooms.workshop.text,
   trophy: rooms.trophy.text,
-  cafe: "Grab a drink and sit with me at the café to hear fun facts and stories about me.",
+  cafe: rooms.cafe.text,
   team: rooms.team.text
 };
 

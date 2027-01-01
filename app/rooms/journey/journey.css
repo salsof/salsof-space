@@ -479,3 +479,21 @@ body:has(#room[data-key="journey"]:not([hidden])) :is(#cora, #bubble) {
     transition: none !important;
   }
 }
+
+#room[data-key="journey"] #journey {
+  animation-delay: .54s;
+}
+
+.c3 {
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  opacity: .35;
+}
+
+svg [tabindex]:focus {
+  outline: none;
+}
+
+svg [tabindex]:focus-visible {
+  filter: drop-shadow(0 0 6px #e2b84f);
+}

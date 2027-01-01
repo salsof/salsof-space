@@ -1,6 +1,6 @@
 import RoomShell from "../../components/RoomShell";
 import { rooms } from "../../lib/rooms";
-import GoldenKey from "./GoldenKey";
+import GoldenKey from "../../components/GoldenKey";
 import TrophyRoom from "./TrophyRoom";
 
 export const metadata = {
@@ -12,7 +12,7 @@ export default function TrophyPage() {
   return (
     <RoomShell id="trophy">
       <TrophyRoom />
-      <GoldenKey />
+      <GoldenKey room="trophy" />
     </RoomShell>
   );
 }

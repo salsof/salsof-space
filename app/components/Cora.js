@@ -80,6 +80,26 @@ export default function Cora({ greeting }) {
   }, [act, greeting, say, wake]);
 
   useEffect(() => {
+    let hello = 0;
+    const speak = (event) => say(event.detail);
+    const greet = () => {
+      wake();
+      setScreen(null);
+      act("run", 700);
+      setJumps((count) => count + 1);
+      clearTimeout(hello);
+      hello = setTimeout(() => say(greeting, 3200), 720);
+    };
+    addEventListener("salsof-cora-say", speak);
+    addEventListener("salsof-cora-greet", greet);
+    return () => {
+      clearTimeout(hello);
+      removeEventListener("salsof-cora-say", speak);
+      removeEventListener("salsof-cora-greet", greet);
+    };
+  }, [act, greeting, say, wake]);
+
+  useEffect(() => {
     if (!screen) return;
     const escape = (event) => {
       if (event.key !== "Escape") return;

@@ -103,3 +103,18 @@ export function soften(section) {
     if (!element.closest("svg, dialog")) softenElement(element, limit);
   });
 }
+
+export function watchSoft(section) {
+  let timer = 0;
+  const frame = requestAnimationFrame(() => soften(section));
+  const watcher = new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => soften(section), 120);
+  });
+  watcher.observe(section, { childList: true, characterData: true, subtree: true });
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    watcher.disconnect();
+  };
+}

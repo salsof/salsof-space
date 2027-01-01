@@ -885,3 +885,13 @@
     }
   }
 }
+
+#room[data-key="study"] #study {
+  animation-delay: .54s;
+}
+
+.c3 {
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  opacity: .35;
+}
