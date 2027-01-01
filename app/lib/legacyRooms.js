@@ -16,7 +16,6 @@ export const legacyRooms = {
   journey: { sections: ["journey"], scripts: ["journey", "staff"], modules: ["Journey", "Staff"] },
   work: { sections: ["work"], scripts: ["work", "staff"], modules: ["Work", "Staff"] },
   study: { sections: ["study"], scripts: ["study", "staff"], modules: ["Study", "Staff"] },
-  workshop: { sections: ["workshop"], scripts: ["workshop", "staff"], modules: ["Workshop", "Staff"] },
   team: { sections: ["team"], scripts: ["team", "staff"], modules: ["Team", "Staff"] },
   cafe: { sections: ["cafe"], scripts: ["cafe", "staff"], modules: ["Cafe", "Staff"] },
   lobby: { sections: ["lobby"], scripts: ["lobby", "staff"], modules: ["Lobby", "Staff"] },

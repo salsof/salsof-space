@@ -21,7 +21,11 @@ export const rooms = {
   journey: { name: "My Way Home" },
   work: { name: "Work Diary" },
   study: { name: "The Study" },
-  workshop: { name: "The Workshop" },
+  workshop: {
+    name: "The Workshop",
+    text: "Projects I've built: the problem, the solution, and the demo.",
+    greeting: "Lift a dome, peek inside!"
+  },
   team: { name: "Team Room" },
   cafe: { name: "The Café" },
   lobby: { name: "Lobby" },
@@ -39,7 +43,7 @@ export const blurbs = {
   journey: "A courtyard in Madinah, where I keep the moments that brought me a little closer.",
   work: "Every job and lab shift, logged like a flight. Pick one and tear your boarding pass.",
   study: "Eight semesters, course by course, with notes I made myself.",
-  workshop: "Projects I've built: the problem, the solution, and the demo.",
+  workshop: rooms.workshop.text,
   trophy: rooms.trophy.text,
   cafe: "Grab a drink and sit with me at the café to hear fun facts and stories about me.",
   team: "Pick up a lanyard and see the teams I've been part of."

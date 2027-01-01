@@ -114,6 +114,8 @@ export const sound = {
   clap,
   bark,
   click: () => sweep(880, 1320, 0.09, 0.12),
+  pop: () => sweep(620, 140, 0.13, 0.24),
+  zoomOut: () => sweep(1040, 260, 0.38, 0.12),
   enterRoom: () => {
     start();
     setTimeout(() => audio?.state === "running" && sweep(260, 1040, 0.45, 0.14), 80);

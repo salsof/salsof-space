@@ -3,7 +3,6 @@ export const styles = [
   "gallery",
   "bottles",
   "team",
-  "workshop",
   "study",
   "mixtape",
   "screening",
