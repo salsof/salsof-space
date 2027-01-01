@@ -1,6 +1,6 @@
 # Salsof Space
 
-An interactive website portfolio inspired by SEVENTEEN's album cover concept. Every room has its own color and theme, made to help you get to know me better. Cora, my corgi, is there to show you around.
+An interactive website portfolio inspired by SEVENTEEN's 17 Is Right Here album cover concept. Every room has its own color and theme, made to help you get to know me better. Cora, my corgi, is there to show you around.
 
 ## Take a peek
 
