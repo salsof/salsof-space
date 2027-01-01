@@ -1,0 +1,85 @@
+#room {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.room-inner {
+  min-height: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 18px 140px;
+  text-align: center;
+}
+
+#back {
+  display: block;
+  margin-bottom: 18px;
+  padding: 10px 22px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#room-title {
+  font-size: clamp(34px, 7vw, 60px);
+}
+
+#room-text {
+  font-size: clamp(15px, 2.2vw, 18px);
+  line-height: 1.6;
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+.room-inner > * {
+  animation: rise .5s both;
+}
+
+.room-inner > #room-title {
+  animation-delay: .18s;
+}
+
+.room-inner > #room-text {
+  animation-delay: .38s;
+}
+
+#queue {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 24px 4px 8px;
+}
+
+#queue a {
+  display: flex;
+  flex: 0 0 120px;
+  flex-direction: column;
+  justify-content: center;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#queue a:focus-visible {
+  outline: 3px solid #e0607e;
+  outline-offset: 4px;
+}
+
+#queue img {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px; }
+}

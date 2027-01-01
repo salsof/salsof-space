@@ -26,6 +26,9 @@ const Sound = (() => {
     effects.connect(audio.destination);
     music = load("sound/bgm.mp3", 0.35);
     music.loop = true;
+    try {
+      music.currentTime = Number(sessionStorage.getItem("salsof-music-time")) || 0;
+    } catch {}
     woof = load("sound/bark.mp3", 0.7);
     woof.muted = true;
     priming = true;
@@ -44,6 +47,13 @@ const Sound = (() => {
     audio.resume();
     music.play().catch(() => {});
   }
+
+  addEventListener("pagehide", () => {
+    if (!music) return;
+    try {
+      sessionStorage.setItem("salsof-music-time", String(music.currentTime));
+    } catch {}
+  });
 
   function stop() {
     music?.pause();
@@ -393,6 +403,10 @@ const Sound = (() => {
     },
     zoomIn: () => sweep(260, 1040, 0.45, 0.14),
     zoomOut: () => sweep(1040, 260, 0.38, 0.12),
+    backFromRoom: () => {
+      start();
+      setTimeout(() => audio?.state === "running" && sweep(1040, 260, 0.38, 0.12), 80);
+    },
     toot: () => {
       sweep(740, 760, .6, .12);
       sweep(932, 950, .6, .08);

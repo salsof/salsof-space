@@ -1,0 +1,13 @@
+@view-transition {
+  navigation: auto;
+}
+
+html[data-zoom]::view-transition-old(root),
+html[data-zoom]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-zoom="out"]::view-transition-old(root) {
+  z-index: 1;
+}

@@ -179,7 +179,16 @@ function fill(key) {
   }));
 }
 
+const moved = { trophy: "/rooms/trophy" };
+
+function handoff(spot, key) {
+  const clip = clipFrom(spot);
+  Zoom.write("salsof-from", { clip, scroll: scrollY });
+  Zoom.go(moved[key], { way: "in", clip });
+}
+
 function go(key) {
+  if (moved[key]) return handoff(document.querySelector(`.spot[data-room="${key}"]`), key);
   origin = document.querySelector(`[data-room="${key}"]`);
   room.hidden = true;
   room.hidden = false;
@@ -192,6 +201,7 @@ function go(key) {
 function enter(spot) {
   clearTimeout(hideTimer);
   close();
+  if (moved[spot.dataset.room]) return handoff(spot, spot.dataset.room);
   origin = spot;
   fill(spot.dataset.room);
   room.hidden = false;
@@ -237,7 +247,10 @@ document.querySelectorAll(".spot").forEach((spot) => {
 
 $("#card-enter").addEventListener("click", () => current && enter(current));
 $("#back").addEventListener("click", leave);
-$("#theme").addEventListener("click", () => setTheme(root.dataset.theme !== "night"));
+$("#theme").addEventListener("click", () => {
+  setTheme(root.dataset.theme !== "night");
+  Zoom.write("salsof-night", root.dataset.theme === "night");
+});
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".spot, #card, #room, #cora, #chat")) close();
@@ -264,6 +277,22 @@ $("#theme").addEventListener("click", Sound.click);
 label();
 
 const hour = new Date().getHours();
-setTheme(hour < 6 || hour >= 18);
+setTheme(Zoom.read("salsof-night") ?? (hour < 6 || hour >= 18));
 Cora.reset();
 Cora.greet();
+
+function arrive() {
+  const [, way, key] = location.hash.match(/^#(room|at)=(\w+)$/) || [];
+  const spot = key && document.querySelector(`.spot[data-room="${key}"]`);
+  if (!spot) return;
+  history.replaceState(null, "", location.pathname);
+  if (way === "room") return enter(spot);
+  const from = Zoom.read("salsof-from");
+  Zoom.write("salsof-from", null);
+  if (from) scrollTo(0, from.scroll);
+  else spot.scrollIntoView({ block: "center" });
+  Sound.backFromRoom();
+}
+
+arrive();
+addEventListener("hashchange", arrive);

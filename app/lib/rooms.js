@@ -1,0 +1,53 @@
+export const rooms = {
+  rooftop: { name: "Rooftop" },
+  memory: { name: "Memory Gallery" },
+  bottles: { name: "Message Bottles", thumb: "bottles" },
+  renovation: { name: "Renovation Room" },
+  trophy: {
+    name: "Trophy Room",
+    text: "Every trophy has a story, a team, and a lesson behind it.",
+    greeting: "Shiny! Ask for the stories.",
+    href: "/rooms/trophy"
+  },
+  about: { name: "About Me" },
+  classroom: { name: "Little Classroom" },
+  screening: { name: "Screening Room" },
+  reading: { name: "Reading Nook" },
+  mixtape: { name: "Mixtape Room" },
+  treehouse: { name: "The Listening Treehouse" },
+  clay: { name: "Clay and Beads" },
+  bites: { name: "Bites and Miles" },
+  yoga: { name: "Yoga Deck" },
+  trail: { name: "Little Trail" },
+  journey: { name: "My Way Home" },
+  work: { name: "Work Diary" },
+  study: { name: "The Study" },
+  workshop: { name: "The Workshop" },
+  team: { name: "Team Room" },
+  cafe: { name: "The Café" },
+  lobby: { name: "Lobby" },
+  staff: { name: "Staff Only", thumb: "staff" }
+};
+
+export const blurbs = {
+  rooftop: "Sit by the fire and look up. Balloons by day, lanterns by night, each one a dream I am reaching for.",
+  about: "Come meet me: my personality, my favorites, and the people who inspire me.",
+  screening: "Dim the lights, slide the film, and see what I have been watching.",
+  mixtape: "Pick a tape for your mood, turn it around, and read why it is on my shelf.",
+  clay: "A warm little studio. Spin the wheel, string some beads and open a box.",
+  bites: "Cafés I've hopped to and places I've wandered, one train stop at a time.",
+  trail: "Small hikes and the stories from along the way.",
+  journey: "A courtyard in Madinah, where I keep the moments that brought me a little closer.",
+  work: "Every job and lab shift, logged like a flight. Pick one and tear your boarding pass.",
+  study: "Eight semesters, course by course, with notes I made myself.",
+  workshop: "Projects I've built: the problem, the solution, and the demo.",
+  trophy: rooms.trophy.text,
+  cafe: "Grab a drink and sit with me at the café to hear fun facts and stories about me.",
+  team: "Pick up a lanyard and see the teams I've been part of."
+};
+
+export const roomUrl = (key) => rooms[key].href || `/demo/index.html#room=${key}`;
+
+export const thumbnail = (key) => `/demo/img/${rooms[key].thumb || `${key}-peek`}.webp`;
+
+export const hotelUrl = (key) => `/demo/index.html#at=${key}`;
