@@ -33,3 +33,34 @@ export function dress(svg, pieces) {
     else anchor.after(holder);
   });
 }
+
+export function watchDress(root, stages) {
+  let timer = 0;
+  let later = 0;
+  const run = () => stages.forEach(({ selector, pieces, query, want }) => {
+    if (query && matchMedia(query).matches !== want) return;
+    dress(root.querySelector(selector), pieces);
+  });
+  const watcher = new MutationObserver((records) => {
+    if (!records.some((record) => record.addedNodes.length)) return;
+    clearTimeout(timer);
+    timer = setTimeout(run, 120);
+  });
+  const queries = [...new Set(stages.map((stage) => stage.query).filter(Boolean))].map((query) => matchMedia(query));
+  const redo = () => {
+    clearTimeout(later);
+    later = setTimeout(() => {
+      stages.filter((stage) => stage.query).forEach((stage) => root.querySelectorAll(`${stage.selector} .c3-holder`).forEach((holder) => holder.remove()));
+      run();
+    }, 300);
+  };
+  run();
+  watcher.observe(root, { childList: true, subtree: true });
+  queries.forEach((query) => query.addEventListener("change", redo));
+  return () => {
+    clearTimeout(timer);
+    clearTimeout(later);
+    watcher.disconnect();
+    queries.forEach((query) => query.removeEventListener("change", redo));
+  };
+}

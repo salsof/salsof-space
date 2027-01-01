@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import Cora from "./Cora";
-import { hotelUrl, roomUrl, rooms, thumbnail } from "../lib/rooms";
+import { leaveRoom } from "../lib/go";
+import { roomUrl, rooms, thumbnail } from "../lib/rooms";
 import { sound } from "../lib/sound";
 import "./room.css";
 
 function useHotelTheme() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hour = new Date().getHours();
     const stored = window.Zoom?.read("salsof-night");
     const night = stored ?? (hour < 6 || hour >= 18);
@@ -42,13 +43,7 @@ export default function RoomShell({ id, children }) {
   useHotelTheme();
   useHotelSound();
 
-  const leave = useCallback(() => {
-    const from = window.Zoom?.read("salsof-from");
-    sound.remember();
-    const url = hotelUrl(id);
-    if (window.Zoom) window.Zoom.go(url, from && { way: "out", clip: from.clip });
-    else location.assign(url);
-  }, [id]);
+  const leave = useCallback(() => leaveRoom(id), [id]);
 
   useEffect(() => {
     back.current.focus({ preventScroll: true });

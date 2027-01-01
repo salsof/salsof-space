@@ -60,7 +60,7 @@ function light(width, height, radius, bevel, wood) {
 }
 
 function softenElement(element, limit) {
-  if (done.has(element) || element instanceof SVGElement || element.matches("img, video, canvas, input, textarea, select, option")) return;
+  if (done.has(element) || element instanceof SVGElement || element.matches("img, video, canvas, input, textarea, select, option, .c3-skip")) return;
   const width = element.offsetWidth;
   const height = element.offsetHeight;
   if (width < 16 || height < 10) return;
@@ -100,7 +100,7 @@ function softenElement(element, limit) {
 export function soften(section) {
   const limit = section.offsetWidth;
   section.querySelectorAll("*").forEach((element) => {
-    if (!element.closest("svg, dialog")) softenElement(element, limit);
+    if (!element.closest("svg, dialog, .c3-skip")) softenElement(element, limit);
   });
 }
 

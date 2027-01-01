@@ -217,6 +217,184 @@ function furin(level) {
   });
 }
 
+function chime() {
+  if (muted() || !audio) return;
+  [0, .16, .32, .48, .64, .8].forEach((delay) => [[1046, .13], [2637, .06], [3520, .03]].forEach(([pitch, level]) => {
+    const at = audio.currentTime + delay;
+    const source = audio.createOscillator();
+    const gain = audio.createGain();
+    source.frequency.value = pitch;
+    gain.gain.setValueAtTime(level, at);
+    gain.gain.exponentialRampToValueAtTime(0.001, at + 0.5);
+    source.connect(gain).connect(effects);
+    source.start(at);
+    source.stop(at + 0.5);
+  }));
+}
+
+function pouring() {
+  if (muted() || !audio) return;
+  const length = 1.5;
+  const water = audio.createBuffer(1, Math.round(audio.sampleRate * length), audio.sampleRate);
+  const data = water.getChannelData(0);
+  for (let at = 0; at < data.length; at += 1) {
+    const share = at / data.length;
+    data[at] = (Math.random() * 2 - 1) * Math.sin(Math.PI * share) * (.65 + .35 * Math.sin(at / audio.sampleRate * 70));
+  }
+  const source = audio.createBufferSource();
+  const filter = audio.createBiquadFilter();
+  const gain = audio.createGain();
+  source.buffer = water;
+  filter.type = "bandpass";
+  filter.Q.value = 2.5;
+  filter.frequency.setValueAtTime(700, audio.currentTime + .4);
+  filter.frequency.linearRampToValueAtTime(1800, audio.currentTime + .4 + length);
+  gain.gain.value = .22;
+  source.connect(filter).connect(gain).connect(effects);
+  source.start(audio.currentTime + .4);
+}
+
+function piano(pitch, level) {
+  if (muted() || !audio || document.hidden) return;
+  const now = audio.currentTime;
+  const soften = audio.createBiquadFilter();
+  soften.type = "lowpass";
+  soften.frequency.value = 2200;
+  soften.connect(effects);
+  [["triangle", 1, 1], ["sine", 2, .3], ["sine", 3, .1]].forEach(([shape, times, share]) => {
+    const source = audio.createOscillator();
+    const gain = audio.createGain();
+    source.type = shape;
+    source.frequency.value = pitch * times;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(level * share, now + .025);
+    gain.gain.exponentialRampToValueAtTime(level * share * .35, now + .5);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+    source.connect(gain).connect(soften);
+    source.start(now);
+    source.stop(now + 2.6);
+  });
+}
+
+function shutter() {
+  if (muted() || !audio) return;
+  [0, .08].forEach((delay) => {
+    const source = noise(.05);
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+    const at = audio.currentTime + delay;
+    source.loop = false;
+    filter.type = "bandpass";
+    filter.frequency.value = delay ? 1900 : 3200;
+    gain.gain.setValueAtTime(.55, at);
+    gain.gain.exponentialRampToValueAtTime(.001, at + .05);
+    source.connect(filter).connect(gain).connect(effects);
+    source.start(at);
+  });
+}
+
+function cheer() {
+  if (muted() || !audio) return;
+  clap();
+  [[523, 0], [659, .09], [784, .18], [1046, .3], [784, .42], [1046, .52]].forEach(([pitch, delay]) => {
+    const at = audio.currentTime + delay;
+    const source = audio.createOscillator();
+    const gain = audio.createGain();
+    source.type = "triangle";
+    source.frequency.setValueAtTime(pitch, at);
+    source.frequency.exponentialRampToValueAtTime(pitch * 1.12, at + .3);
+    gain.gain.setValueAtTime(.001, at);
+    gain.gain.exponentialRampToValueAtTime(.09, at + .04);
+    gain.gain.exponentialRampToValueAtTime(.001, at + .42);
+    source.connect(gain).connect(effects);
+    source.start(at);
+    source.stop(at + .44);
+  });
+}
+
+function burstNoise(at, length, type, pitch, level) {
+  const source = noise(length);
+  const filter = audio.createBiquadFilter();
+  const gain = audio.createGain();
+  source.loop = false;
+  filter.type = type;
+  filter.frequency.value = pitch;
+  gain.gain.setValueAtTime(level, at);
+  gain.gain.exponentialRampToValueAtTime(.001, at + length);
+  source.connect(filter).connect(gain).connect(effects);
+  source.start(at);
+}
+
+function step(wood) {
+  if (muted() || !audio || document.hidden) return;
+  const now = audio.currentTime;
+  if (wood) {
+    sweep(210 + Math.random() * 30, 95, .1, .2);
+    burstNoise(now, .05, "bandpass", 900, .16);
+    return;
+  }
+  burstNoise(now, .09, "lowpass", 650 + Math.random() * 250, .34);
+  burstNoise(now + .045, .07, "highpass", 3200, .045);
+}
+
+function crackle(share = 1) {
+  if (muted() || !audio || document.hidden) return;
+  for (let n = 0; n < 16; n += 1) burstNoise(audio.currentTime + Math.random() * 1.1, .012 + Math.random() * .03, "bandpass", 1400 + Math.random() * 2600, (.08 + Math.random() * .24) * share);
+}
+
+function splash() {
+  if (muted() || !audio || document.hidden) return;
+  const now = audio.currentTime;
+  burstNoise(now + .05, .16, "bandpass", 1300, .12);
+  burstNoise(now + .8, .3, "bandpass", 900, .18);
+}
+
+function swish() {
+  if (muted() || !audio || document.hidden) return;
+  burstNoise(audio.currentTime, .17, "bandpass", 1500 + Math.random() * 900, .15);
+}
+
+function knock(level = 0) {
+  if (muted() || !audio || document.hidden) return;
+  sweep(250 + level * 45, 120 + level * 25, .12, .24);
+  burstNoise(audio.currentTime, .05, "bandpass", 1100, .18);
+}
+
+function note(pitch, level) {
+  if (muted() || !audio || document.hidden) return;
+  const now = audio.currentTime;
+  [[1, 1, 1.5], [2, .22, .8], [3, .07, .4]].forEach(([times, share, length]) => {
+    const source = audio.createOscillator();
+    const gain = audio.createGain();
+    source.frequency.value = pitch * times;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(level * share, now + .012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
+    source.connect(gain).connect(effects);
+    source.start(now);
+    source.stop(now + length);
+  });
+}
+
+function strum(notes) {
+  if (muted() || !audio) return;
+  const rate = audio.sampleRate;
+  notes.forEach((pitch, index) => {
+    const length = Math.floor(rate * 1.8);
+    const buffer = audio.createBuffer(1, length, rate);
+    const wave = buffer.getChannelData(0);
+    const period = Math.round(rate / pitch);
+    for (let at = 0; at < length; at += 1) wave[at] = at < period ? Math.random() * 2 - 1 : 0.498 * (wave[at - period] + wave[at - period + 1]);
+    const source = audio.createBufferSource();
+    const gain = audio.createGain();
+    source.buffer = buffer;
+    gain.gain.setValueAtTime(0.16, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 1.8);
+    source.connect(gain).connect(effects);
+    source.start(audio.currentTime + index * 0.035);
+  });
+}
+
 export const sound = {
   muted,
   start,
@@ -228,6 +406,31 @@ export const sound = {
   ambient,
   hush,
   furin,
+  bell: chime,
+  pour: pouring,
+  piano,
+  shutter,
+  cheer,
+  step,
+  crackle,
+  splash,
+  swish,
+  knock,
+  note,
+  strum,
+  toot: () => {
+    sweep(740, 760, .6, .12);
+    sweep(932, 950, .6, .08);
+  },
+  yawn: () => sweep(520, 230, .9, .1),
+  toggle: () => {
+    const next = !muted();
+    try {
+      localStorage.setItem("salsof-muted", next ? "yes" : "no");
+    } catch {}
+    if (next) pause();
+    else start();
+  },
   click: () => sweep(880, 1320, 0.09, 0.12),
   pop: () => sweep(620, 140, 0.13, 0.24),
   zoomOut: () => sweep(1040, 260, 0.38, 0.12),

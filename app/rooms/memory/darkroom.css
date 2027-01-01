@@ -1,0 +1,863 @@
+#room[data-key="memory"] {
+  --words: #ffe3a6;
+  background: linear-gradient(#141c36, #1f2a4a 60%, #141c36);
+  color: var(--words);
+}
+
+#room[data-key="memory"] #scene {
+  display: none;
+}
+
+#room[data-key="memory"] #back {
+  background: #f2b84b;
+  color: #1f2a4a;
+}
+
+#room[data-key="memory"] :is(#room-title, #room-text, #queue button) {
+  color: var(--words);
+}
+
+#darkroom {
+  width: min(100%, 880px);
+  margin: 8px auto 0;
+  color: #1f2a4a;
+  font-family: "Poppins", sans-serif;
+
+  &[hidden],
+  & [hidden] {
+    display: none;
+  }
+
+  & .dk-defs {
+    position: absolute;
+  }
+
+  & button,
+  & input {
+    font-family: inherit;
+  }
+
+  & button {
+    cursor: pointer;
+  }
+
+  & .dk-places,
+  & .dk-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  & .dk-places button,
+  & .dk-row button,
+  & .dk-foot button,
+  & .dk-upload {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 7px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: #fdf3e3;
+    color: #1f2a4a;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 0 #b58a45;
+  }
+
+  & .dk-places button[aria-current="true"],
+  & .dk-row button[aria-pressed="true"] {
+    background: #f2b84b;
+    box-shadow: 0 4px 0 #a9741c;
+  }
+
+  & .dk-places {
+    margin-bottom: 12px;
+  }
+
+  & .dk-hall {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  & .dk-strip {
+    overflow-x: auto;
+    cursor: grab;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+
+  & .dk-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  & .dk-strip.grabbing {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  & .dk-scene {
+    display: block;
+    width: auto;
+    height: clamp(470px, 100vh - 320px, 600px);
+    aspect-ratio: 4760 / 620;
+    margin: 0 auto;
+  }
+
+  & .dk-scene text {
+    font-family: "Gaegu", cursive;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  & .dk-scene .dk-title {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+  }
+
+  & image {
+    -webkit-user-drag: none;
+    pointer-events: auto;
+  }
+
+  & [role="button"] {
+    cursor: pointer;
+    outline: none;
+  }
+
+  & .dk-light {
+    pointer-events: none;
+    transition: opacity .45s;
+  }
+
+  & .dk-lamp.off .dk-light,
+  & .dk-pool.off {
+    opacity: 0;
+  }
+
+  & .dk-lamp.off .dk-bulb {
+    opacity: .2;
+  }
+
+  & .dk-pool {
+    transition: opacity .45s;
+  }
+
+  & .dk-hit:hover {
+    filter: brightness(1.25);
+  }
+
+  & .dk-mote {
+    animation: dk-mote 7s ease-in-out infinite;
+  }
+
+  & .dk-dim {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s;
+  }
+
+  & .dk-dim.on {
+    opacity: .66;
+  }
+
+  & .dk-card {
+    cursor: pointer;
+  }
+
+  & .dk-glint {
+    animation: dk-blink 2.5s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  & .dk-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: dk-sway 4.6s ease-in-out infinite alternate;
+  }
+
+  & .dk-nudge {
+    animation: dk-nudge 1.1s ease-in-out infinite alternate;
+  }
+
+  & .dk-spot {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), filter .3s;
+  }
+
+  & .dk-spot:hover {
+    scale: 1.035;
+    filter: brightness(1.07);
+  }
+
+  & [data-act="screen"]:hover,
+  & [data-act="booth"]:hover {
+    scale: 1.01;
+  }
+
+  & [role="button"]:focus-visible {
+    filter: drop-shadow(0 0 9px #ffd27a) brightness(1.08);
+  }
+
+  & .dk-walk {
+    position: absolute;
+    top: -8px;
+    right: 14px;
+    left: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  & .dk-walk button {
+    border: 0;
+    background: #f2b84b;
+    color: #1f2a4a;
+    pointer-events: auto;
+    box-shadow: 0 5px 14px rgb(5 8 20 / .5);
+  }
+
+  & .dk-back {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    transition: opacity .3s;
+  }
+
+  & .dk-back:disabled {
+    visibility: hidden;
+  }
+
+  & .dk-next {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 5px 14px 5px 18px;
+    border-radius: 999px;
+    text-align: right;
+  }
+
+  & .dk-next span {
+    display: grid;
+  }
+
+  & .dk-next small {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  & .dk-next b {
+    font: 700 19px/1.2 "Gaegu", cursive;
+  }
+
+  & .dk-next i {
+    font-size: 30px;
+    font-style: normal;
+    line-height: 1;
+    animation: dk-nudge 1.1s ease-in-out infinite alternate;
+  }
+
+  & .dk-next.home i {
+    rotate: 180deg;
+  }
+
+  &.dk-flashing::after {
+    content: "";
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    background: #fff8ec;
+    pointer-events: none;
+    animation: dk-flash .42s ease-out forwards;
+  }
+
+  & .dk-say {
+    min-height: 26px;
+    margin: 4px 0 10px;
+    color: #ffe3a6;
+    font: 700 19px/1.35 "Gaegu", cursive;
+    text-align: center;
+  }
+
+  & .demo-note {
+    color: #ffe3a6;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  & .dk-notes path {
+    animation: dk-float 2.6s ease-out infinite both;
+  }
+
+  & .dk-film * {
+    transform-box: view-box;
+  }
+
+  & .dk-film.paused * {
+    animation-play-state: paused !important;
+  }
+
+  & .dk-timeline {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: dk-fill 12s linear infinite;
+  }
+
+  & .dk-film .dk-timeline {
+    transform-box: fill-box;
+  }
+
+  & .dk-drift {
+    animation: dk-drift linear infinite alternate;
+  }
+
+  & .dk-drive {
+    animation: dk-drive 7s linear infinite;
+  }
+
+  & .dk-drive.slow {
+    animation-duration: 16s;
+  }
+
+  & .dk-rise {
+    animation: dk-rise 12s ease-in-out infinite alternate;
+  }
+
+  & .dk-bob {
+    animation: dk-bob 2.6s ease-in-out infinite alternate;
+  }
+
+  & .dk-wave {
+    animation: dk-wave 3s linear infinite;
+  }
+
+  & .dk-wave.back {
+    animation-duration: 4.4s;
+    animation-direction: reverse;
+  }
+
+  & .dk-blink {
+    animation: dk-blink 2.2s ease-in-out infinite alternate;
+  }
+
+  & dialog {
+    width: min(430px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    margin: auto;
+    padding: 12px;
+    border: 0;
+    border-radius: 28px;
+    background: #f2b84b;
+    color: #1f2a4a;
+    text-align: center;
+  }
+
+  & dialog::backdrop {
+    background: rgb(10 14 32 / .76);
+  }
+
+  & dialog[open] {
+    animation: dk-up .45s cubic-bezier(.2, .9, .3, 1.15);
+  }
+
+  & .dk-leaf {
+    padding: 16px 14px;
+    border-radius: 20px;
+    background: #fdf3e3;
+  }
+
+  & .dk-stage {
+    display: grid;
+    overflow: hidden;
+    border-radius: 20px;
+    touch-action: pan-y;
+  }
+
+  & .dk-stage > .dk-leaf {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(440px, 66vh);
+    user-select: none;
+  }
+
+  & .dk-leaf h3,
+  & .dk-leaf h4,
+  & .dk-leaf p {
+    margin: 0;
+  }
+
+  & .dk-leaf h3 {
+    font: 400 36px/1.2 "Pinyon Script", cursive;
+  }
+
+  & .dk-leaf h4 {
+    margin: 10px 0 6px;
+    font: 700 18px "Gaegu", cursive;
+  }
+
+  & .dk-print {
+    display: block;
+    width: 100%;
+    height: min(300px, 40vh);
+    margin-bottom: 8px;
+  }
+
+  & .dk-leaf p {
+    font-size: 13px;
+  }
+
+  & .dk-small {
+    margin-top: 8px !important;
+    font-size: 11px !important;
+    opacity: .7;
+  }
+
+  & .dk-foot {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 0 6px;
+  }
+
+  & .dk-row.dk-frames {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 6px;
+  }
+
+  & .dk-row.dk-frames button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 6px 4px;
+    border-radius: 14px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  & .dk-frames i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  & .dk-view {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: 12px auto 8px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--rim, #1f2a4a);
+    aspect-ratio: var(--ratio);
+  }
+
+  & .dk-view video {
+    position: absolute;
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    border-radius: 10px;
+    object-fit: cover;
+    scale: -1 1;
+    filter: var(--look);
+    visibility: hidden;
+  }
+
+  & dialog.live video {
+    visibility: visible;
+  }
+
+  & .dk-idle {
+    position: absolute;
+    inset: 8px;
+    display: grid;
+    place-content: center;
+    border-radius: 10px;
+    background: #10152a;
+    color: #fdf3e3;
+    font: 700 19px "Gaegu", cursive;
+  }
+
+  & dialog.live .dk-idle {
+    display: none;
+  }
+
+  & .dk-count {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff8ec;
+    font: 700 96px "Gaegu", cursive;
+    text-shadow: 0 4px 18px rgb(0 0 0 / .65);
+  }
+
+  & .dk-count.cheese {
+    font-size: 64px;
+    animation: dk-pop .5s cubic-bezier(.2, 1.7, .4, 1);
+  }
+
+  & .dk-blitz {
+    position: fixed;
+    z-index: 5;
+    inset: 0;
+    background: #fffdf4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & .dk-rain {
+    position: fixed;
+    z-index: 6;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  & .dk-rain i {
+    position: absolute;
+    top: -16px;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    animation: dk-fall 2.4s cubic-bezier(.3, .4, .6, 1) both;
+  }
+
+  & .dk-thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  & .dk-thumbs canvas {
+    width: 62px;
+    height: auto;
+    border-radius: 6px;
+    animation: dk-up .35s ease;
+  }
+
+  & .dk-note {
+    min-height: 40px;
+    margin: 8px 0 !important;
+    font-weight: 500;
+  }
+
+  & .dk-upload {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  & .dk-upload input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  & .dk-upload:focus-within {
+    background: #f2b84b;
+  }
+
+  & .dk-result,
+  & .dk-keep {
+    display: none;
+    width: auto;
+    max-width: 100%;
+    max-height: 46vh;
+    margin: 4px auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgb(10 14 32 / .35);
+  }
+
+  & dialog.done .dk-result {
+    display: block;
+  }
+
+  & dialog.done .dk-leaf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  & dialog.done .dk-leaf > :is(h4, .dk-frames, .dk-filters) {
+    order: 1;
+  }
+
+  & dialog.done.byhand .dk-result {
+    display: none;
+  }
+
+  & dialog.done.byhand .dk-keep {
+    display: block;
+  }
+
+  & dialog:not(.live) .dk-shoot,
+  & dialog.live .dk-camera,
+  & dialog.done .dk-take,
+  & dialog.done .dk-view,
+  & dialog.done .dk-thumbs,
+  & dialog.done .dk-formats-head,
+  & dialog.done .dk-formats,
+  & dialog:not(.done) .dk-after {
+    display: none;
+  }
+
+  & dialog.working :is(.dk-take, .dk-row button) {
+    opacity: .5;
+    pointer-events: none;
+  }
+
+  & .dk-row.dk-take,
+  & .dk-row.dk-after {
+    margin-bottom: 4px;
+  }
+}
+
+@keyframes dk-flash {
+  from {
+    opacity: .9;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dk-float {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    translate: 8px -24px;
+    opacity: 0;
+  }
+}
+
+@keyframes dk-fill {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes dk-drift {
+  to {
+    translate: 46px 0;
+  }
+}
+
+@keyframes dk-drive {
+  from {
+    translate: -40px 0;
+  }
+
+  to {
+    translate: 190px 0;
+  }
+}
+
+@keyframes dk-rise {
+  from {
+    translate: 0 24px;
+  }
+
+  to {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes dk-bob {
+  from {
+    translate: 0 -1px;
+    rotate: -2deg;
+  }
+
+  to {
+    translate: 0 3px;
+    rotate: 2deg;
+  }
+}
+
+@keyframes dk-wave {
+  to {
+    translate: -40px 0;
+  }
+}
+
+@keyframes dk-blink {
+  to {
+    opacity: .25;
+  }
+}
+
+@keyframes dk-up {
+  from {
+    translate: 0 30px;
+    scale: .94;
+  }
+}
+
+@keyframes dk-pop {
+  from {
+    scale: .3;
+  }
+}
+
+@keyframes dk-fall {
+  to {
+    translate: var(--drift) 105vh;
+    rotate: var(--turn);
+  }
+}
+
+@keyframes dk-nudge {
+  to {
+    translate: 6px 0;
+  }
+}
+
+@keyframes dk-sway {
+  from {
+    rotate: -1.1deg;
+  }
+
+  to {
+    rotate: 1.1deg;
+  }
+}
+
+@keyframes dk-mote {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: .1;
+  }
+
+  50% {
+    translate: 12px -26px;
+    opacity: .9;
+  }
+}
+
+@media (max-width: 640px) {
+  #darkroom {
+    & .dk-scene {
+      height: 500px;
+    }
+
+    & .dk-walk {
+      right: 10px;
+      left: 10px;
+    }
+
+    & .dk-back {
+      width: 40px;
+      height: 40px;
+    }
+
+    & .dk-next {
+      min-height: 42px;
+      padding: 4px 12px 4px 14px;
+    }
+
+    & .dk-next b {
+      font-size: 17px;
+    }
+
+    & .dk-places button {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #darkroom * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#room[data-key="memory"] #memory {
+  width: 100vw;
+  margin: 26px calc(50% - 50vw) 14px;
+  padding: 30px max(12px, calc(50vw - 440px)) 24px;
+  box-sizing: border-box;
+  border-block: 6px solid #cfae6b;
+  box-shadow: 0 -5px 0 #fffdf8, 0 -8px 0 #cfae6b, 0 5px 0 #fffdf8, 0 8px 0 #cfae6b;
+  background: url("/demo/img/oak.webp") repeat;
+  background-size: 640px 640px;
+  color: #3d1a18;
+}
+
+#darkroom .dk-hall {
+  box-sizing: border-box;
+  border-block: 6px solid #cfae6b;
+  box-shadow: 0 -5px 0 #fffdf8, 0 -8px 0 #cfae6b, 0 5px 0 #fffdf8, 0 8px 0 #cfae6b;
+}
+
+#darkroom .dk-hall {
+  margin-block: 14px;
+}
+#room[data-key="memory"] #darkroom {
+  animation-delay: .54s;
+}
+
+#room[data-key="memory"] #memory {
+  animation-delay: 0s;
+}
+
+.c3 {
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  opacity: .35;
+}
+
+svg [tabindex]:focus {
+  outline: none;
+}
+
+svg [tabindex]:focus-visible {
+  filter: drop-shadow(0 0 6px #e2b84f);
+}
+
+.dk-note {
+  flex: 1;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .dk-note {
+    visibility: hidden;
+  }
+}
