@@ -403,6 +403,10 @@ const Sound = (() => {
     },
     zoomIn: () => sweep(260, 1040, 0.45, 0.14),
     zoomOut: () => sweep(1040, 260, 0.38, 0.12),
+    intoRoom: () => {
+      start();
+      setTimeout(() => audio?.state === "running" && sweep(260, 1040, 0.45, 0.14), 80);
+    },
     backFromRoom: () => {
       start();
       setTimeout(() => audio?.state === "running" && sweep(1040, 260, 0.38, 0.12), 80);

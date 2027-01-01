@@ -49,8 +49,8 @@ const Trail = (() => {
   const salsaLines = ["One step at a time.", "The air smells like pine.", "Water break, then we go."];
   const chatter = ["Sniff sniff...", "Sniff! Something is here!", "My nose says: over there."];
 
-  const stamps = new Set();
-  const pocket = new Set();
+  const stamps = kept("salsof-trail-stamps", new Set());
+  const pocket = kept("salsof-trail-pocket", new Set());
   const shown = new Set();
   let scale = 1;
   let viewW = 1000;
@@ -324,6 +324,13 @@ const Trail = (() => {
       hops: [scene.querySelector(".tl-salsa .tl-hop"), scene.querySelector(".tl-cora .tl-hop")],
       signs: [...scene.querySelectorAll(".tl-sign")]
     };
+    pocket.forEach((index) => {
+      const node = parts.finds[index];
+      if (!node) return;
+      shown.add(index);
+      node.classList.add("out", "taken");
+      node.setAttribute("tabindex", "-1");
+    });
   }
 
   function speak(words, time = 3800) {

@@ -118,5 +118,9 @@ export const sound = {
     start();
     setTimeout(() => audio?.state === "running" && sweep(260, 1040, 0.45, 0.14), 80);
   },
-  zoomIn: () => sweep(260, 1040, 0.45, 0.14)
+  zoomIn: () => sweep(260, 1040, 0.45, 0.14),
+  ding: () => {
+    sweep(1568, 1560, 0.9, 0.16);
+    sweep(2349, 2340, 0.6, 0.07);
+  }
 };

@@ -6,8 +6,7 @@ export const rooms = {
   trophy: {
     name: "Trophy Room",
     text: "Every trophy has a story, a team, and a lesson behind it.",
-    greeting: "Shiny! Ask for the stories.",
-    href: "/rooms/trophy"
+    greeting: "Shiny! Ask for the stories."
   },
   about: { name: "About Me" },
   classroom: { name: "Little Classroom" },
@@ -46,7 +45,7 @@ export const blurbs = {
   team: "Pick up a lanyard and see the teams I've been part of."
 };
 
-export const roomUrl = (key) => rooms[key].href || `/demo/index.html#room=${key}`;
+export const roomUrl = (key) => `/rooms/${key}`;
 
 export const thumbnail = (key) => `/demo/img/${rooms[key].thumb || `${key}-peek`}.webp`;
 

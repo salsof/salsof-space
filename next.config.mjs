@@ -1,8 +1,13 @@
+const assets = ["img", "sound", "fonts"];
+
 const nextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   async redirects() {
     return [{ source: "/", destination: "/demo/index.html", permanent: false }];
+  },
+  async rewrites() {
+    return assets.map((folder) => ({ source: `/rooms/${folder}/:path*`, destination: `/demo/${folder}/:path*` }));
   }
 };
 

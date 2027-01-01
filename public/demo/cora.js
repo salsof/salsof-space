@@ -137,7 +137,7 @@ const Cora = (() => {
   function visit(key) {
     shut();
     const open = document.querySelector("#room");
-    if (open.hidden) enter(document.querySelector(`.spot[data-room="${key}"]`));
+    if (!open) enter(document.querySelector(`.spot[data-room="${key}"]`));
     else go(key);
   }
 

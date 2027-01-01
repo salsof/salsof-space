@@ -52,8 +52,19 @@ const Staff = (() => {
   };
 
   const choices = Object.keys(places).filter((key) => key !== recall("salsof-key-place"));
-  const hiding = choices[Math.floor(Math.random() * choices.length)];
-  keep("salsof-key-place", hiding);
+  const visit = (name, value) => {
+    try {
+      if (value === undefined) return sessionStorage.getItem(name);
+      sessionStorage.setItem(name, value);
+    } catch {}
+    return null;
+  };
+
+  const hiding = visit("salsof-key-now") || choices[Math.floor(Math.random() * choices.length)];
+  if (!visit("salsof-key-now")) {
+    visit("salsof-key-now", hiding);
+    keep("salsof-key-place", hiding);
+  }
 
   const sample = () => ({
     day: new Date().toDateString(),
@@ -80,8 +91,8 @@ const Staff = (() => {
   };
 
   let data = load();
-  let found = false;
-  let inside = false;
+  let found = visit("salsof-key-found") === "yes";
+  let inside = visit("salsof-staff-open") === "yes";
   let asking = false;
   let hint = 0;
   let opened = null;
@@ -536,6 +547,7 @@ const Staff = (() => {
     Sound.swish();
     const arrive = () => {
       inside = true;
+      visit("salsof-staff-open", "yes");
       asking = false;
       show(true);
     };
@@ -554,6 +566,8 @@ const Staff = (() => {
     foot.append(el("small", "", "Sample data. Anything you add stays in this browser only."), press("Lock the garden", "st-soft", () => {
       inside = false;
       found = true;
+      visit("salsof-staff-open", "no");
+      visit("salsof-key-found", "yes");
       Sound.click();
       entrance();
       room.scrollTo({ top: 0, behavior: "smooth" });
@@ -700,7 +714,7 @@ const Staff = (() => {
           habit[2] = true;
           habit[1] += 1;
           save();
-          water();
+          Sound.pour();
           const flowerbed = box.querySelector(`[data-bloom="${i}"]`);
           if (flowerbed) later(() => (flowerbed.innerHTML = bloom(i, habit[1])), 600);
           fill(false);
@@ -807,6 +821,7 @@ const Staff = (() => {
     if (nook.hidden) return;
     const pot = press("", "st-pot", () => {
       found = true;
+      visit("salsof-key-found", "yes");
       pot.disabled = true;
       pot.classList.add("tipped");
       Sound.ding();

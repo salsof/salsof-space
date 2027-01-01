@@ -1,0 +1,46 @@
+<section id="trail" aria-label="The Little Trail" hidden>
+  <div class="tl-climb">
+    <div class="tl-view">
+      <svg class="tl-scene" role="group" aria-label="A pine forest trail: Salsa hikes uphill with Cora, past four story boards to the summit"></svg>
+      <div class="tl-rays" aria-hidden="true"></div>
+      <div class="tl-wind" aria-hidden="true"><svg style="top:16%;animation-delay:0s;scale:1;opacity:0.75" viewBox="0 0 150 34"><path d="M0 26Q50 16 100 18Q138 20 138 8Q137 1 128 3Q122 6 126 11Q120 6 124 1Q133 -3 142 3Q150 14 134 22Q118 27 90 23Q46 21 0 26Z"/></svg><svg style="top:37%;animation-delay:-5.2s;scale:0.7;opacity:0.6" viewBox="0 0 150 34"><path d="M0 26Q50 16 100 18Q138 20 138 8Q137 1 128 3Q122 6 126 11Q120 6 124 1Q133 -3 142 3Q150 14 134 22Q118 27 90 23Q46 21 0 26Z"/></svg><svg style="top:58%;animation-delay:-2.4s;scale:0.9;opacity:0.7" viewBox="0 0 150 34"><path d="M0 26Q50 16 100 18Q138 20 138 8Q137 1 128 3Q122 6 126 11Q120 6 124 1Q133 -3 142 3Q150 14 134 22Q118 27 90 23Q46 21 0 26Z"/></svg><svg style="top:79%;animation-delay:-6.4s;scale:0.6;opacity:0.55" viewBox="0 0 150 34"><path d="M0 26Q50 16 100 18Q138 20 138 8Q137 1 128 3Q122 6 126 11Q120 6 124 1Q133 -3 142 3Q150 14 134 22Q118 27 90 23Q46 21 0 26Z"/></svg><i style="top:8%;animation-delay:-1s"></i><i style="top:24%;animation-delay:-7s"></i><i style="top:40%;animation-delay:-3.5s"></i><i style="top:55%;animation-delay:-9s"></i><i style="top:68%;animation-delay:-5s"></i><i style="top:82%;animation-delay:-10.5s"></i><i style="top:32%;animation-delay:-12s"></i></div>
+      <div class="tl-hud">
+        <ul class="tl-stamps" aria-label="Stamp card"></ul>
+        <button type="button" class="tl-bag">Pocket <b>0/6</b></button>
+        <button type="button" class="tl-voice">Forest sounds on</button>
+      </div>
+      <p class="tl-say" aria-live="polite"></p>
+      <div class="tl-walk">
+        <button type="button" class="tl-down" aria-label="Walk down to the last stop">&#8595;</button>
+        <button type="button" class="tl-up"><span>Climb to post 1</span><i aria-hidden="true">&#8593;</i></button>
+      </div>
+    </div>
+  </div>
+  <p class="demo-note">Hikes, peaks and finds are samples until I add my own.</p>
+  <dialog data-name="board" aria-label="Hike story">
+    <div class="tl-board">
+      <div class="tl-page"></div>
+      <div class="tl-door left" aria-hidden="true"></div>
+      <div class="tl-door right" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="tl-close">Back to the trail</button>
+  </dialog>
+  <dialog data-name="pocket" aria-label="Pocket">
+    <div class="tl-sheet">
+      <h3>My pocket</h3>
+      <ul class="tl-slots"></ul>
+      <button type="button" class="tl-close">Close</button>
+    </div>
+  </dialog>
+  <dialog data-name="scope" aria-label="Telescope">
+    <div class="tl-glass"><div class="tl-pan"></div></div>
+    <h3></h3>
+    <p class="tl-wish" aria-live="polite"></p>
+    <p class="tl-count"></p>
+    <div class="tl-turns">
+      <button type="button" class="tl-turn" data-turn="-1" aria-label="Previous mountain">&#8249;</button>
+      <button type="button" class="tl-close">Close</button>
+      <button type="button" class="tl-turn" data-turn="1" aria-label="Next mountain">&#8250;</button>
+    </div>
+  </dialog>
+</section>

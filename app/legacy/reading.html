@@ -1,0 +1,55 @@
+<section id="reading" aria-label="Reading Nook" hidden>
+  <svg class="rn-defs" width="0" height="0" aria-hidden="true"><defs></defs></svg>
+  <div class="rn-stage">
+    <svg class="rn-scene" viewBox="0 -60 900 580" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Salsa reading with tea in a greenhouse, beside a jar of bookmarks, while Cora naps"></svg>
+    <div class="rn-petals" aria-hidden="true"></div>
+  </div>
+  <div class="rn-controls">
+    <button type="button" class="rn-pick">Pick a book for me</button>
+    <button type="button" class="rn-pour">Pour the tea</button>
+    <button type="button" class="rn-lamp" aria-pressed="false">Reading lamp: off</button>
+    <button type="button" class="rn-birds" aria-pressed="true">Birdsong: on</button>
+  </div>
+  <p class="rn-say" aria-live="polite"></p>
+  <div class="rn-now">
+    <h3>Currently reading</h3>
+    <div class="rn-reading">
+      <span class="rn-cover" style="--tone:#b9d3ea"><b>The Lantern Month</b></span>
+      <div class="rn-progress">
+        <h4>The Lantern Month</h4>
+        <p>Sample novel. Sipping chamomile with this one.</p>
+        <div class="rn-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="320" aria-valuenow="128"><span></span><i></i></div>
+        <p>Page 128 of 320, 40 percent in</p>
+      </div>
+    </div>
+  </div>
+  <div class="rn-wish">
+    <h3>Wishlist</h3>
+    <ul class="rn-wishes"></ul>
+    <form class="rn-form">
+      <h3>Recommend me a book</h3>
+      <label>Book title<input name="title" maxlength="80" required></label>
+      <label>Why should I read it?<textarea name="why" rows="2" maxlength="200"></textarea></label>
+      <label>Your name, if you like<input name="who" maxlength="40"></label>
+      <button type="submit">Slip it into the jar</button>
+    </form>
+    <p class="rn-count" aria-live="polite"></p>
+  </div>
+  <p class="demo-note">Every book and note here is sample data.</p>
+  <dialog class="rn-card-dialog" aria-labelledby="rn-title">
+    <div class="rn-paper">
+      <span class="rn-ribbon" aria-hidden="true"></span>
+      <p class="rn-kind"></p>
+      <h3 id="rn-title"></h3>
+      <div class="rn-rating" role="img"></div>
+      <dl>
+        <div><dt>What I learned</dt><dd class="rn-learned"></dd></div>
+        <div><dt>Tea for this book</dt><dd class="rn-tea-match"></dd></div>
+      </dl>
+      <div class="rn-buttons">
+        <button type="button" class="rn-again">Pick another</button>
+        <button type="button" class="rn-close">Back to the jar</button>
+      </div>
+    </div>
+  </dialog>
+</section>

@@ -1,0 +1,42 @@
+<section id="cafe" aria-label="Café menu" hidden>
+  <h3>What would you like today?</h3>
+  <p class="pick-hint">Pick a postcard from the table</p>
+  <div class="table">
+    <div id="menu"></div>
+    <button id="shuffle" type="button">Shuffle the cards</button>
+  </div>
+  <div id="brewing" hidden>
+    <div id="brewing-cup"></div>
+    <p id="brewing-text" aria-live="polite"></p>
+  </div>
+  <div id="served" hidden>
+    <div id="story-side">
+      <article id="story" aria-live="polite"></article>
+      <div class="react">
+        <div id="reactions" role="group" aria-label="React to this story"></div>
+        <div id="burst" aria-hidden="true"></div>
+      </div>
+      <form id="note-form">
+        <label for="note">Leave a comment, emoji welcome (optional)</label>
+        <textarea id="note" rows="2" maxlength="120"></textarea>
+        <button type="submit">Pin to my receipt</button>
+        <p>In this demo reactions and comments stay on your screen and aren’t sent yet.</p>
+      </form>
+    </div>
+    <div id="receipt">
+      <p class="shop-name">Salsof Café</p>
+      <p id="receipt-number"></p>
+      <p id="receipt-time"></p>
+      <hr>
+      <p id="receipt-item"></p>
+      <p id="receipt-kind"></p>
+      <p id="receipt-reactions" hidden></p>
+      <p id="receipt-note" hidden></p>
+      <hr>
+      <p>Guest: <span id="receipt-guest"></span></p>
+      <label for="initials">Your initials, or leave blank to stay anonymous</label>
+      <input id="initials" type="text" maxlength="4" autocomplete="off" placeholder="e.g. AB">
+      <p>Thank you for stopping by.</p>
+    </div>
+  </div>
+</section>

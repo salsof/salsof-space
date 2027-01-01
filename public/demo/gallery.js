@@ -55,7 +55,7 @@ const Gallery = (() => {
   const book = $("#pages");
   const viewer = $("#viewer");
   const flip = $("#flip");
-  const reactions = new Map();
+  const reactions = kept("salsof-gallery-reactions", new Map());
   let leaf = 0;
   let turning = null;
   let shown = 0;

@@ -1,0 +1,50 @@
+<section id="memory" aria-label="Memory albums" hidden>
+  <div id="album" data-open="false">
+    <button id="album-cover" type="button" aria-label="Open the album">
+      <span class="cover-face">
+        <span class="cover-spine"></span>
+        <span class="cover-lace">
+          <span class="cover-small">Salsof’s album of</span>
+          <span class="cover-script">Memory</span>
+          <span class="cover-hand">Gallery</span>
+          <span class="cover-photo"><img src="img/mem-campus-1.webp" alt=""></span>
+          <span class="cover-tag">little moments, kept</span>
+        </span>
+      </span>
+      <span class="cover-open">Open the album</span>
+    </button>
+    <div id="album-inside" hidden>
+      <nav id="album-tabs" class="album-extra" aria-label="Moments"></nav>
+      <div id="book"><div id="pages"></div></div>
+      <div class="turner album-extra">
+        <button id="page-prev" type="button">Previous</button>
+        <span id="page-count" aria-live="polite"></span>
+        <button id="page-next" type="button">Next</button>
+      </div>
+      <button id="album-close" class="album-extra" type="button">Close the album</button>
+    </div>
+  </div>
+  <p class="demo-note">These are sample photos and captions. Your own go in through the admin panel.</p>
+  <dialog id="viewer" aria-label="Photo">
+    <button id="viewer-close" type="button">Close</button>
+    <div id="flip">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <img id="viewer-image" src="img/mem-campus-1.webp" alt="">
+          <span class="film" id="viewer-film"></span>
+        </div>
+        <div class="flip-face flip-back">
+          <p id="viewer-caption"></p>
+          <p id="viewer-time"></p>
+          <p id="viewer-moment"></p>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-controls">
+      <button id="viewer-prev" type="button">Previous</button>
+      <button id="viewer-turn" type="button">Turn it over</button>
+      <button id="viewer-next" type="button">Next</button>
+    </div>
+    <div id="viewer-reactions"></div>
+  </dialog>
+</section>

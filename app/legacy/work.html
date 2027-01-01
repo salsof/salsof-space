@@ -1,0 +1,54 @@
+<section id="work" aria-label="Work Diary" hidden>
+  <div class="wk-stage">
+    <svg class="wk-scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax meet" role="group" aria-label="An airport terminal with a big window"></svg>
+  </div>
+  <div class="wk-board">
+    <div class="wk-head">
+      <h3>Departures</h3>
+      <span class="wk-clock"></span>
+    </div>
+    <div class="wk-cols" aria-hidden="true"><span>Flight</span><span>Destination</span><span>Year</span><span>Status</span></div>
+    <div class="wk-rows"></div>
+  </div>
+  <div class="wk-pass" hidden>
+    <div class="wk-main c3-skip">
+      <div class="wk-band"><span>Boarding pass</span><span>Salsof Air</span></div>
+      <div class="wk-route">
+        <p class="wk-from"></p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12q0 1.6-2 1.6h-5L10 22H7.6l2.6-8.4H6l-2 2.6H2l1.2-4.2L2 7.8h2l2 2.6h4.2L7.600 2H10l5 8.400h5q2 0 2 1.600z"/></svg>
+        <p class="wk-to"></p>
+      </div>
+      <dl>
+        <div><dt>Passenger</dt><dd>Salsa S.</dd></div>
+        <div><dt>Flight</dt><dd data-pass="code"></dd></div>
+        <div><dt>Gate</dt><dd data-pass="gate"></dd></div>
+        <div><dt>Seat</dt><dd data-pass="seat"></dd></div>
+        <div><dt>Year</dt><dd data-pass="year"></dd></div>
+      </dl>
+    </div>
+    <div class="wk-stub c3-skip">
+      <b data-pass="code"></b>
+      <small>Pull me or press the button</small>
+      <button type="button" class="wk-tear">Tear here</button>
+    </div>
+  </div>
+  <div class="wk-story" aria-live="polite" hidden></div>
+  <div class="wk-soon" hidden>
+    <h3>Not boarded yet</h3>
+    <p>This seat is still open. If you think we would fit, say hi.</p>
+    <button type="button" class="wk-team">Find me in the Team Room</button>
+  </div>
+  <div class="wk-passport">
+    <h3>Passport</h3>
+    <ul class="wk-slots"></ul>
+    <div class="wk-passfoot"><span class="wk-count" role="status"></span><button type="button" class="wk-reset">Start over</button></div>
+  </div>
+  <div class="wk-carry">
+    <div class="wk-bag">
+      <h3>Carry-on</h3>
+      <button type="button" class="wk-unpack" aria-expanded="false">Unpack the carry-on</button>
+      <ul class="wk-items"></ul>
+    </div>
+  </div>
+  <p class="demo-note wk-note">These flights are samples until I add my real ones.</p>
+</section>

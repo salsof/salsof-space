@@ -55,9 +55,9 @@ const Bottles = (() => {
     }
   ];
 
-  const opened = new Set();
-  const tries = new Map();
-  const locked = new Map();
+  const opened = kept("salsof-bottles-opened", new Set());
+  const tries = kept("salsof-bottles-tries", new Map());
+  const locked = kept("salsof-bottles-locked", new Map());
   let run = 0;
   let ticker = 0;
 

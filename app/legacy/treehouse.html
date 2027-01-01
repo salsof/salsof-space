@@ -1,0 +1,46 @@
+<section id="treehouse" aria-label="The Listening Treehouse" hidden>
+  <div class="th-stage">
+    <svg class="th-scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet" role="group" aria-label="A lantern-lit treehouse at night, where Salsa waits to listen and Cora carries the letters"></svg>
+  </div>
+  <p class="th-care"><strong>I listen as a friend, not a psychologist.</strong>If you are in crisis or thinking about hurting yourself, please call <a href="tel:119">119 ext 8</a> or visit <a href="https://healing119.id" target="_blank" rel="noopener">healing119.id</a>. You deserve real help, right away.</p>
+  <div class="th-ways">
+    <button type="button" data-go="write">Write me a letter</button>
+    <button type="button" data-go="meet">Book 30 minutes</button>
+    <button type="button" class="th-pull">Pull a little note</button>
+  </div>
+  <div class="th-part write">
+    <h3>An anonymous letter</h3>
+    <p class="th-lead">No name needed. Only I read these, and I can't write back.</p>
+    <form class="th-letter" novalidate>
+      <label for="th-message">Dear Salsa,</label>
+      <textarea id="th-message" name="message" maxlength="3000"></textarea>
+      <button type="submit" class="th-send">Give it to Cora</button>
+    </form>
+    <p class="th-sent" role="status"></p>
+  </div>
+  <div class="th-part meet">
+    <h3>Sit with me for 30 minutes</h3>
+    <p class="th-lead">Pick a time. I say yes first, then I reach out to you. Your contact is only for me.</p>
+    <form class="th-booking" novalidate>
+      <div class="th-slots" role="group" aria-label="Open times"></div>
+      <fieldset class="th-via">
+        <legend>How we talk</legend>
+        <label><input type="radio" name="via" value="Chat" checked><span>Chat</span></label>
+        <label><input type="radio" name="via" value="Video call"><span>Video call</span></label>
+        <label><input type="radio" name="via" value="Meet in Bandung"><span>Meet in Bandung</span></label>
+      </fieldset>
+      <label>What should I call you?<input name="nickname" maxlength="40" autocomplete="off"></label>
+      <label>What would you like to talk about?<input name="topic" maxlength="160" autocomplete="off"></label>
+      <label>How do you know me?<input name="known" maxlength="120" autocomplete="off"></label>
+      <label>Email or LINE ID<input name="contact" maxlength="120" autocomplete="off"></label>
+      <button type="submit" class="th-send">Ask for this time</button>
+    </form>
+    <p class="th-asked" role="status"></p>
+  </div>
+  <p class="demo-note">This is a demo: letters and requests stay on your screen and never reach me. The times and jar notes are samples.</p>
+  <dialog class="th-dialog" aria-label="A little note">
+    <p class="th-note"></p>
+    <button type="button" class="th-another">Another one</button>
+    <button type="button" class="th-close">Keep it</button>
+  </dialog>
+</section>
