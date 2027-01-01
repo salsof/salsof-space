@@ -26,7 +26,11 @@ export const rooms = {
     text: "Projects I've built: the problem, the solution, and the demo.",
     greeting: "Lift a dome, peek inside!"
   },
-  team: { name: "Team Room" },
+  team: {
+    name: "Team Room",
+    text: "Pick up a lanyard and see the teams I've been part of.",
+    greeting: "Meet the teams!"
+  },
   cafe: { name: "The Café" },
   lobby: { name: "Lobby" },
   staff: { name: "Staff Only", thumb: "staff" }
@@ -46,7 +50,7 @@ export const blurbs = {
   workshop: rooms.workshop.text,
   trophy: rooms.trophy.text,
   cafe: "Grab a drink and sit with me at the café to hear fun facts and stories about me.",
-  team: "Pick up a lanyard and see the teams I've been part of."
+  team: rooms.team.text
 };
 
 export const roomUrl = (key) => `/rooms/${key}`;

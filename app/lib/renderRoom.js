@@ -13,7 +13,7 @@ const script = (name) => `<script src="/demo/${name}.js"></script>`;
 export async function renderRoom(key) {
   const room = legacyRooms[key];
   const sections = await Promise.all(room.sections.map(markup));
-  const charm = ["memory", "team"].includes(key) ? `<div hidden>${await markup("charm")}</div>` : "";
+  const charm = key === "memory" ? `<div hidden>${await markup("charm")}</div>` : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
