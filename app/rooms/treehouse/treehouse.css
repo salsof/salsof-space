@@ -1,3 +1,11 @@
+svg [tabindex]:focus {
+  outline: none;
+}
+
+svg [tabindex]:focus-visible {
+  filter: drop-shadow(0 0 6px #e2b84f);
+}
+
 #room[data-key="treehouse"] {
   background: #171d3d !important;
   color: #f7efdc;
@@ -432,4 +440,8 @@ body:has(#room[data-key="treehouse"]:not([hidden])) :is(#cora, #bubble) {
     animation: none !important;
     transition: none !important;
   }
+}
+
+#room[data-key="treehouse"] #treehouse {
+  animation-delay: .54s;
 }

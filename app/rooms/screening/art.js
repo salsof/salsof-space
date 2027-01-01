@@ -1,7 +1,5 @@
-<section id="screening" aria-label="Screening room" hidden>
-  <div class="sc-stage">
-    <div class="sc-machine"><svg class="sc-projector" viewBox="0 0 280 300" aria-hidden="true">
-<defs>
+export const projector = {
+  __html: `<defs>
 <linearGradient id="sc-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9a63"/><stop offset=".45" stop-color="#6a7747"/><stop offset="1" stop-color="#454f2e"/></linearGradient>
 <linearGradient id="sc-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaeb"/><stop offset=".5" stop-color="#d9c9ae"/><stop offset="1" stop-color="#9c8566"/></linearGradient>
 <linearGradient id="sc-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3df"/><stop offset=".5" stop-color="#c9ad7d"/><stop offset="1" stop-color="#8a6e45"/></linearGradient>
@@ -25,32 +23,5 @@
 <rect x="206" y="152" width="26" height="46" rx="6" fill="url(#sc-metal)"/>
 <rect x="228" y="146" width="22" height="58" rx="7" fill="url(#sc-body)"/>
 <path d="M234 147v56M242 147v56" stroke="#fffaeb" stroke-width="1.5" opacity=".5"/>
-<ellipse cx="253" cy="175" rx="10" ry="27" fill="url(#sc-glass)"/>
-</svg><span class="sc-beam" aria-hidden="true"></span></div>
-    <div class="sc-screen">
-      <span class="sc-valance" aria-hidden="true"></span>
-      <div class="sc-picture"></div>
-      <div class="sc-count" aria-hidden="true" hidden><b>3</b></div>
-    </div>
-  </div>
-  <div class="sc-buttons">
-    <button type="button" class="sc-roll">Roll the film</button>
-    <button type="button" class="sc-lights" aria-pressed="false">Lights off</button>
-  </div>
-  <div class="sc-tins" role="group" aria-label="Choose a reel"></div>
-  <div class="sc-reelbar">
-    <button type="button" class="sc-arrow" data-turn="-1" aria-label="Previous title">&#8249;</button>
-    <div class="sc-film"><div class="sc-strip"></div></div>
-    <button type="button" class="sc-arrow" data-turn="1" aria-label="Next title">&#8250;</button>
-  </div>
-  <p class="sc-hint">slide the film to change what is on screen</p>
-  <div class="sc-credits" aria-live="polite"></div>
-  <form class="sc-form" novalidate>
-    <h4>Recommend me something</h4>
-    <label>Title<input name="title" maxlength="80" autocomplete="off"></label>
-    <label>Your name (optional)<input name="from" maxlength="30" autocomplete="off"></label>
-    <button type="submit">Add to movie night</button>
-  </form>
-  <div class="sc-thanks" hidden>On my list<strong></strong><span></span></div>
-  <p class="demo-note">Ratings, reviews and the watchlist are samples, and nothing you type is sent.</p>
-</section>
+<ellipse cx="253" cy="175" rx="10" ry="27" fill="url(#sc-glass)"/>`
+};

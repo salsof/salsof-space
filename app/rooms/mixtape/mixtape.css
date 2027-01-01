@@ -1,3 +1,8 @@
+:where(#mixtape) .back {
+  transform: rotateY(180deg);
+  background: #fdf2cc;
+}
+
 #room[data-key="mixtape"],
 #mixtape {
   --indigo: #282b4a;
@@ -983,4 +988,8 @@
   #mixtape .mx-tape {
     transition: none !important;
   }
+}
+
+#room[data-key="mixtape"] #mixtape {
+  animation-delay: .54s;
 }

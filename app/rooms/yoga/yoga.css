@@ -1,3 +1,11 @@
+svg [tabindex]:focus {
+  outline: none;
+}
+
+svg [tabindex]:focus-visible {
+  filter: drop-shadow(0 0 6px #e2b84f);
+}
+
 #room[data-key="yoga"] {
   --words: #5d4033;
   background: linear-gradient(#f1f4ea, #fbeeee);
@@ -496,4 +504,51 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+#yoga .yg-stage {
+  width: 100vw;
+  height: 580px;
+  aspect-ratio: auto;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#yoga .yg-scene {
+  overflow: visible;
+  width: min(100%, 900px);
+  height: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  #yoga .yg-stage {
+    height: 340px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+#yoga .yg-stage {
+  box-sizing: border-box;
+  margin-block: 14px;
+  border-block: 6px solid #cfae6b;
+  box-shadow: 0 -5px 0 #fffdf8, 0 -8px 0 #cfae6b, 0 5px 0 #fffdf8, 0 8px 0 #cfae6b;
+}
+
+#yoga .yg-stage {
+  height: 540px;
+}
+
+#room[data-key="yoga"] #yoga {
+  animation-delay: .54s;
+}
+
+.c3 {
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  opacity: .35;
 }

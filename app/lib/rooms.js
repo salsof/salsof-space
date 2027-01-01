@@ -10,13 +10,28 @@ export const rooms = {
   },
   about: { name: "About Me" },
   classroom: { name: "Little Classroom" },
-  screening: { name: "Screening Room" },
+  screening: {
+    name: "Screening Room",
+    text: "Dim the lights, slide the film, and see what I have been watching.",
+    greeting: "Did someone say popcorn?"
+  },
   reading: { name: "Reading Nook" },
-  mixtape: { name: "Mixtape Room" },
-  treehouse: { name: "The Listening Treehouse" },
+  mixtape: {
+    name: "Mixtape Room",
+    text: "Pick a tape for your mood, turn it around, and read why it is on my shelf.",
+    greeting: "Pick a song with me!"
+  },
+  treehouse: {
+    name: "The Listening Treehouse",
+    text: "Fireflies, a warm lamp and someone who listens. Stay as long as you like."
+  },
   clay: { name: "Clay and Beads" },
   bites: { name: "Bites and Miles" },
-  yoga: { name: "Yoga Deck" },
+  yoga: {
+    name: "Yoga Deck",
+    text: "Take a breath with Cora before you keep exploring.",
+    greeting: "Breathe in, breathe out."
+  },
   trail: { name: "Little Trail" },
   journey: {
     name: "My Way Home",
@@ -54,8 +69,8 @@ export const rooms = {
 export const blurbs = {
   rooftop: "Sit by the fire and look up. Balloons by day, lanterns by night, each one a dream I am reaching for.",
   about: "Come meet me: my personality, my favorites, and the people who inspire me.",
-  screening: "Dim the lights, slide the film, and see what I have been watching.",
-  mixtape: "Pick a tape for your mood, turn it around, and read why it is on my shelf.",
+  screening: rooms.screening.text,
+  mixtape: rooms.mixtape.text,
   clay: "A warm little studio. Spin the wheel, string some beads and open a box.",
   bites: "Cafés I've hopped to and places I've wandered, one train stop at a time.",
   trail: "Small hikes and the stories from along the way.",

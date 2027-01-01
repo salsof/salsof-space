@@ -1,0 +1,22 @@
+export const pieces = [
+  {"path": "> :nth-child(4)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [-510.0, -60.0, 1920.0, 580.0], "file": "yoga-r0"},
+  {"path": "> :nth-child(8) > :nth-child(12)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [-510.0, 98.46, 1920.0, 294.62], "file": "yoga-r1"},
+  {"path": "> :nth-child(106)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [-510.0, -60.0, 1920.0, 456.92], "file": "yoga-r2"},
+  {"path": "> :nth-child(237)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [-510.0, 366.92, 1920.0, 153.08], "file": "yoga-r3"},
+  {"path": "> :nth-child(248)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [323.85, 450.0, 341.54, 46.15], "file": "yoga-r4"},
+  {"path": "> :nth-child(257) > :nth-child(14) > :nth-child(3)", "mode": "after", "matrix": [0.8222, 0.3661, -0.3661, 0.8222, 828, 494], "box": [21.54, 286.15, 850.77, 233.85], "file": "yoga-r5"},
+  {"path": "> :nth-child(5) > :nth-child(1)", "mode": "inside", "matrix": [1, 0, 0, 1, 190, 122], "box": [136.92, 84.62, 105.38, 56.15], "file": "yoga-u0"},
+  {"path": "> :nth-child(6) > :nth-child(1)", "mode": "inside", "matrix": [0.7, 0, 0, 0.7, 380, 92], "box": [343.08, 66.15, 73.85, 36.92], "file": "yoga-u1"},
+  {"path": "> :nth-child(7) > :nth-child(1)", "mode": "inside", "matrix": [0.85, 0, 0, 0.85, 740, 140], "box": [695.38, 107.69, 89.23, 46.15], "file": "yoga-u2"},
+  {"path": "> :nth-child(8) > :nth-child(14)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [419.23, 283.08, 47.69, 5.38], "file": "yoga-u4", "cls": "yg-ripple", "style": ""},
+  {"path": "> :nth-child(8) > :nth-child(16)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [719.23, 289.23, 46.92, 4.62], "file": "yoga-u6", "cls": "yg-ripple", "style": ""},
+  {"path": "> :nth-child(8) > :nth-child(18)", "mode": "after", "matrix": [1, 0, 0, 1, 0, 0], "box": [499.23, 329.23, 47.69, 4.62], "file": "yoga-u8", "cls": "yg-ripple", "style": ""},
+  {"path": "> :nth-child(107)", "mode": "inside", "matrix": [0.9991, -0.0419, 0.0419, 0.9991, -2.1766, 8.0892], "box": [168.46, 56.92, 52.31, 88.46], "file": "yoga-u10"},
+  {"path": "> :nth-child(108)", "mode": "inside", "matrix": [1.0, 0.0031, -0.0031, 1.0, 0.1792, -2.2641], "box": [698.46, 56.92, 50.0, 90.77], "file": "yoga-u11"},
+  {"path": "> :nth-child(109)", "mode": "inside", "matrix": [1, 0, 0, 1, 0, 0], "box": [611.54, 56.92, 49.23, 153.85], "file": "yoga-u12"},
+  {"path": "> :nth-child(238) > :nth-child(1)", "mode": "inside", "matrix": [0.95, 0, 0, 0.95, 236, 298], "box": [203.85, 262.31, 66.92, 49.23], "file": "yoga-u13"},
+  {"path": "> :nth-child(239) > :nth-child(1)", "mode": "inside", "matrix": [0.76, 0, 0, 0.76, 336, 290], "box": [310.77, 262.31, 53.08, 38.46], "file": "yoga-u14"},
+  {"path": "> :nth-child(240) > :nth-child(1)", "mode": "inside", "matrix": [0.86, 0, 0, 0.86, 342, 346], "box": [313.85, 314.62, 60.0, 43.08], "file": "yoga-u15"},
+  {"path": "> :nth-child(241) > :nth-child(1)", "mode": "inside", "matrix": [0.9, 0, 0, 0.9, 578, 346], "box": [548.46, 313.08, 62.31, 45.38], "file": "yoga-u16"},
+  {"path": "> :nth-child(242) > :nth-child(1)", "mode": "inside", "matrix": [0.72, 0, 0, 0.72, 574, 290], "box": [548.46, 263.08, 52.31, 36.92], "file": "yoga-u17"}
+];
