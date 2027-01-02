@@ -5,26 +5,35 @@ import { sound } from "../../lib/sound";
 
 const ways = ["Chat", "Video call", "Meet in Bandung"];
 
-function openTimes() {
+const short = (day) => day.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
+
+function openTimes(slots) {
+  if (slots) {
+    const today = new Date().toLocaleDateString("en-CA");
+    return slots
+      .filter((slot) => slot.date >= today && slot.time)
+      .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+      .map((slot) => ({ date: short(new Date(`${slot.date}T00:00:00`)), time: slot.time }));
+  }
   const list = [];
   const day = new Date();
   for (let step = 1; step <= 21 && list.length < 6; step += 1) {
     day.setDate(day.getDate() + 1);
     const weekday = day.getDay();
     const time = weekday === 6 ? "15.00" : weekday === 0 ? "16.00" : weekday === 2 || weekday === 4 ? "19.30" : "";
-    if (time) list.push({ date: day.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""), time });
+    if (time) list.push({ date: short(day), time });
   }
   return list;
 }
 
-export default function Booking() {
+export default function Booking({ slots: open }) {
   const slots = useRef(null);
   const [times, setTimes] = useState([]);
   const [chosen, setChosen] = useState("");
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    setTimes(openTimes());
+    setTimes(openTimes(open));
   }, []);
 
   const ask = (event) => {
@@ -40,7 +49,7 @@ export default function Booking() {
     setStatus(`Waiting for my yes: ${chosen}, ${via.charAt(0).toLowerCase() + via.slice(1)}. This is a demo, so nothing was sent or saved.`);
     form.reset();
     setChosen("");
-    setTimes(openTimes());
+    setTimes(openTimes(open));
     sound.ding();
   };
 
@@ -48,6 +57,7 @@ export default function Booking() {
     <div className="th-part meet">
       <h3>Sit with me for 30 minutes</h3>
       <p className="th-lead">Pick a time. I say yes first, then I reach out to you. Your contact is only for me.</p>
+      {open && !times.length && <p className="th-lead">No open times right now. Write me a letter instead.</p>}
       <form className="th-booking" noValidate onSubmit={ask}>
         <div className="th-slots" role="group" aria-label="Open times" ref={slots}>
           {times.map(({ date, time }) => {

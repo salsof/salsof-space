@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { sound } from "../../lib/sound";
+import { pretty } from "../../lib/text";
 import { watchSoft } from "../../lib/soften";
 import { deckArt } from "./art";
 import { gigs, tapes } from "./data";
@@ -17,7 +18,22 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const move = (node, frames, duration, delay = 0, fill = "backwards") =>
   node.animate(frames, { duration: calm() ? 1 : duration, delay: calm() ? 0 : delay, easing: gentle, fill });
 
-export default function MixtapeRoom() {
+const blank = ["Nothing on this tape yet", ""];
+
+const record = (items) => {
+  if (!items.length) return { tapes, gigs, real: false };
+  return {
+    real: true,
+    tapes: tapes.map((tape) => {
+      const songs = items.filter((item) => item.kind === tape.name);
+      return { ...tape, when: "", story: "", tracks: songs.length ? songs.map((item) => [item.title, item.artist || "", item.story || "", item.id]) : [blank], count: songs.length };
+    }),
+    gigs: items.filter((item) => item.kind === "Concert I went to").map((item) => [item.title, item.artist || "", item.venue || "", pretty(item.date), item.story || "", item.moment || "", item.id])
+  };
+};
+
+export default function MixtapeRoom({ items }) {
+  const { tapes, gigs, real } = record(items);
   const section = useRef(null);
   const float = useRef(null);
   const dial = useRef(null);
@@ -184,6 +200,7 @@ export default function MixtapeRoom() {
   return (
     <section id="mixtape" aria-label="Mixtape room" ref={section}>
       <Shelf
+        tapes={tapes}
         hidden={open}
         station={station}
         lit={lit}
@@ -237,15 +254,15 @@ export default function MixtapeRoom() {
           onSeek={(time) => setTrack(({ song }) => ({ song, time }))}
         />
         <div className="mx-story mx-rise">
-          <p className="mx-why">{tape.story}</p>
+          <p className="mx-why">{real ? tape.tracks[track.song]?.[2] : tape.story}</p>
           <dl className="mx-facts">
-            {[["Mood", tape.name], ["When I play it", tape.when], ["Songs", total], ["Sides", "A and B"]].map(([term, value]) => (
+            {[["Mood", tape.name], ["When I play it", tape.when], ["Songs", tape.count ?? total], ["Sides", "A and B"]].filter(([, value]) => value !== "").map(([term, value]) => (
               <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
             ))}
           </dl>
           <ol className="mx-tracks">
-            {tape.tracks.map(([title, artist], at) => (
-              <li key={`${held}-${title}`}>
+            {tape.tracks.map(([title, artist, , id], at) => (
+              <li key={`${held}-${id || title}`}>
                 <button
                   type="button"
                   aria-current={at === track.song}
@@ -261,17 +278,17 @@ export default function MixtapeRoom() {
             ))}
           </ol>
         </div>
-        <div className="mx-gigs mx-rise" hidden={tape.icon !== "concert"}>
+        <div className="mx-gigs mx-rise" hidden={tape.icon !== "concert" || !gigs.length}>
           <h4>Concerts I have been to</h4>
           <ul className="mx-stubs">
-            {gigs.map(([artist, tour, venue, date, story, moment]) => (
-              <li key={artist} className="mx-ticket">
+            {gigs.map(([artist, tour, venue, date, story, moment, id]) => (
+              <li key={id || artist} className="mx-ticket">
                 <div className="mx-pass">
                   <small>{tour}</small>
                   <strong>{artist}</strong>
                   <span>{venue}</span>
                   <p>{story}</p>
-                  <em>Best moment: {moment}</em>
+                  {moment && <em>Best moment: {moment}</em>}
                 </div>
                 <div className="mx-tear"><b>Admit one</b><i aria-hidden="true" /><span>{date}</span></div>
               </li>
@@ -281,7 +298,7 @@ export default function MixtapeRoom() {
         <p className="mx-huge" aria-hidden="true">{tape.name}</p>
         <SongForm key={visit} tape={tape.name} />
       </div>
-      <p className="demo-note">Stories and songs here are samples. The player has no audio yet and nothing you type is sent.</p>
+      <p className="demo-note">{real ? "The player has no audio yet and nothing you type is sent." : "Stories and songs here are samples. The player has no audio yet and nothing you type is sent."}</p>
     </section>
   );
 }

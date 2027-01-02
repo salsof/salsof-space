@@ -15,7 +15,7 @@ function load() {
   }
 }
 
-export function createTrip(box, ui) {
+export function createTrip(box, ui, { finds, real }) {
   const sheet = box.querySelector(".bt-sheet");
   const map = box.querySelector(".bt-map");
   const scene = box.querySelector(".bt-scene");
@@ -25,6 +25,7 @@ export function createTrip(box, ui) {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let stamps = load();
   let here = 2;
+  let shown = 0;
   let riding = false;
   let moving = 0;
   let letters = 0;
@@ -181,9 +182,23 @@ export function createTrip(box, ui) {
       sound.click();
       return;
     }
-    ui.tag(label(place));
+    shown = index;
+    leaf(0);
     if (!tag.open) tag.showModal();
     sound.pop();
+  }
+
+  function leaf(page) {
+    const place = places[shown];
+    const list = finds[place.id] || [];
+    ui.tag(label(place.city, list[page], real, page, list.length));
+  }
+
+  function flip(event) {
+    const button = event.target.closest("[data-find]");
+    if (!button) return;
+    sound.click();
+    leaf(Number(button.dataset.find));
   }
 
   function write() {
@@ -245,6 +260,7 @@ export function createTrip(box, ui) {
     area.addEventListener("click", act);
     area.addEventListener("keydown", press);
   });
+  tag.addEventListener("click", flip);
   const opening = requestAnimationFrame(() => center(cities[places[here].id][0]));
 
   return {
@@ -283,6 +299,7 @@ export function createTrip(box, ui) {
         area.removeEventListener("click", act);
         area.removeEventListener("keydown", press);
       });
+      tag.removeEventListener("click", flip);
       if (tag.open) tag.close();
       if (post.open) post.close();
     }

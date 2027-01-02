@@ -895,3 +895,40 @@
   pointer-events: none;
   opacity: .35;
 }
+
+#study .st-review {
+  white-space: pre-line;
+}
+
+#study .st-pdf {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #94546a;
+  color: #fffaeb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#study .st-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+#study .st-pages button {
+  font: inherit;
+  font-size: .85rem;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #94546a;
+  color: #fffaeb;
+  cursor: pointer;
+}
+
+#study .st-pages button:disabled {
+  opacity: .35;
+  cursor: default;
+}

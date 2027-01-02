@@ -6,7 +6,7 @@ import Drawer from "./Drawer";
 import { pullOut, putBack } from "./motion";
 import Yearbook from "./Yearbook";
 
-export default function StudyDialog({ view, onClose }) {
+export default function StudyDialog({ shelf, view, onClose }) {
   const dialog = useRef(null);
   const run = useRef(0);
 
@@ -58,7 +58,7 @@ export default function StudyDialog({ view, onClose }) {
       onClose={() => !dialog.current.open && view && onClose()}
       onClick={(event) => (event.target === dialog.current || event.target.closest(".st-close")) && dismiss()}
     >
-      {view && (view.term === null ? <Yearbook key={view.id} /> : <Drawer key={view.id} term={view.term} />)}
+      {view && (view.term === null ? <Yearbook key={view.id} stages={shelf.stages} /> : <Drawer key={view.id} term={view.term} terms={shelf.terms} real={shelf.real} />)}
     </dialog>
   );
 }

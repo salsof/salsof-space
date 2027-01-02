@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-export default memo(function Markup({ hall, albums }) {
+export default memo(function Markup({ hall, albums, real, cover = "/demo/img/mem-campus-1.webp" }) {
   return (
     <>
       <section ref={hall} id="darkroom" aria-label="The Darkroom">
@@ -22,7 +22,7 @@ export default memo(function Markup({ hall, albums }) {
           </div>
         </div>
         <p className="dk-say" aria-live="polite"></p>
-        <p className="demo-note">Photos and films are samples until I hang my own.</p>
+        <p className="demo-note">{real ? "Films are samples until I hang my own." : "Photos and films are samples until I hang my own."}</p>
         <dialog data-name="photo" aria-label="Photo">
           <div className="dk-stage"></div>
           <div className="dk-foot"><button type="button" data-turn="-1" aria-label="Previous photo">&#8249;</button><button type="button" className="dk-close">Close</button><button type="button" data-turn="1" aria-label="Next photo">&#8250;</button></div>
@@ -69,7 +69,7 @@ export default memo(function Markup({ hall, albums }) {
                 <span className="cover-small">Salsof’s album of</span>{" "}
                 <span className="cover-script">Memory</span>{" "}
                 <span className="cover-hand">Gallery</span>{" "}
-                <span className="cover-photo"><img src="/demo/img/mem-campus-1.webp" alt="" /></span>{" "}
+                <span className="cover-photo"><img src={cover} alt="" /></span>{" "}
                 <span className="cover-tag">little moments, kept</span>
               </span>
             </span>{" "}
@@ -86,13 +86,13 @@ export default memo(function Markup({ hall, albums }) {
             <button id="album-close" className="album-extra" type="button">Close the album</button>
           </div>
         </div>
-        <p className="demo-note">These are sample photos and captions. Your own go in through the admin panel.</p>
+        {!real && <p className="demo-note">These are sample photos and captions. Your own go in through the admin panel.</p>}
         <dialog id="viewer" aria-label="Photo">
           <button id="viewer-close" type="button">Close</button>
           <div id="flip">
             <div className="flip-inner">
               <div className="flip-face flip-front">
-                <img id="viewer-image" src="/demo/img/mem-campus-1.webp" alt="" />
+                <img id="viewer-image" src={cover} alt="" />
                 <span className="film" id="viewer-film"></span>
               </div>
               <div className="flip-face flip-back">

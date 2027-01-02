@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Pages from "../../components/Pages";
 import { sound } from "../../lib/sound";
+import { count as number } from "../../lib/text";
 import { watchSoft } from "../../lib/soften";
 import { projector } from "./art";
-import { reels, tones } from "./data";
+import { art, reels, tones } from "./data";
 import { Credits, Motif } from "./Reel";
 import Suggest from "./Suggest";
 import "./screening.css";
@@ -16,7 +18,22 @@ const toneStyle = (number) => {
   return { "--dark": dark, "--light": light };
 };
 
-export default function ScreeningRoom() {
+const marks = Object.keys(art);
+
+const programme = (items) => reels.map((reel, at) => ({
+  ...reel,
+  shows: items.length
+    ? items.filter((item) => item.kind === reel.name).map((item, index) => [item.title, reel.key === "watch" ? 0 : number(item.rating), item.story || "", marks[(index + at) % marks.length]])
+    : reel.shows
+})).filter((reel) => reel.shows.length);
+
+export default function ScreeningRoom({ items }) {
+  const listing = programme(items);
+  if (!listing.length) return null;
+  return <Screen reels={listing} real={items.length > 0} />;
+}
+
+function Screen({ reels, real }) {
   const section = useRef(null);
   const picture = useRef(null);
   const credits = useRef(null);
@@ -38,7 +55,7 @@ export default function ScreeningRoom() {
     now.current.frame = frame;
     setShow((last) => ({ at: now.current.at, frame, run: last.run + 1 }));
     return frame;
-  }, []);
+  }, [reels]);
 
   const center = useCallback((index, smooth = true) => {
     const cell = strip.current.children[index];
@@ -241,7 +258,7 @@ export default function ScreeningRoom() {
         <Credits key={show.run} show={current} />
       </div>
       <Suggest />
-      <p className="demo-note">Ratings, reviews and the watchlist are samples, and nothing you type is sent.</p>
+      <p className="demo-note">{real ? "Nothing you type here is sent yet." : "Ratings, reviews and the watchlist are samples, and nothing you type is sent."}</p>
     </section>
   );
 }

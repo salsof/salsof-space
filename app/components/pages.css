@@ -1,0 +1,29 @@
+.pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 18px auto;
+}
+
+.pages button {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fffaeb;
+  color: #4e2c13;
+  box-shadow: 0 3px 10px rgba(78, 44, 19, .22);
+  cursor: pointer;
+}
+
+.pages span {
+  font-size: .85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 235, .9);
+  color: #4e2c13;
+}

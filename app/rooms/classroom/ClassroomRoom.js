@@ -14,13 +14,13 @@ const stages = [
   { selector: ".cl-desk", pieces: pieces.desk }
 ];
 
-export default function ClassroomRoom() {
+export default function ClassroomRoom({ items }) {
   const section = useRef(null);
 
   useEffect(() => {
     const restore = pristine(section.current);
     const life = lifecycle();
-    createLessons(life).open("classroom");
+    createLessons(life, items).open("classroom");
     const unsoft = [watchSoft(section.current)];
     const undress = watchDress(section.current, stages);
     return () => {
@@ -29,7 +29,7 @@ export default function ClassroomRoom() {
       undress();
       restore();
     };
-  }, []);
+  }, [items]);
 
-  return <Markup root={section} />;
+  return <Markup root={section} real={items.length > 0} />;
 }

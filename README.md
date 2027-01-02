@@ -32,11 +32,11 @@ An interactive website portfolio inspired by SEVENTEEN's 17 Is Right Here album 
 
 ## Built with
 
-Next.js, React, and plain CSS. Supabase handles the owner sign in and the Workshop projects.
+Next.js, React, and plain CSS. Supabase handles the owner sign in and what the rooms show.
 
 ## Status
 
-Work in progress. The hotel and all rooms run in React, and The Workshop now reads from a database. Some letters and stories are still sample content.
+Work in progress. The hotel and all rooms run in React, and the rooms now read from a database. Work Diary and visitor messages are not saved yet. Some letters and stories are still sample content.
 
 ## Run it locally
 
@@ -51,10 +51,10 @@ Then open http://localhost:3000.
 
 ## Database and admin
 
-The site opens without a database and shows sample projects. To connect your own:
+The site opens without a database and shows sample content. To connect your own:
 
 1. Create a Supabase project, add one user, and turn off new sign ups.
-2. Run `supabase/workshop.sql` in the SQL Editor. The first user becomes the owner.
+2. Run `supabase/workshop.sql`, then `supabase/rooms.sql` in the SQL Editor. The first user becomes the owner.
 3. Add these to `.env.local`, then restart the dev server:
 
 ```bash
@@ -62,4 +62,4 @@ NEXT_PUBLIC_SUPABASE_URL=your-project-url
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-Sign in at `/admin`, or find the golden key and use the Staff Only gate, to add, edit, and publish Workshop projects. Visitors can peek at the panel with sample data.
+Sign in at `/admin`, or find the golden key and use the Staff Only gate, to add, edit, and publish what each room shows, including photos and PDF notes. Visitors can peek at the panel with sample data.

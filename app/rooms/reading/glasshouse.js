@@ -1,7 +1,7 @@
 import { sound } from "../../lib/sound";
-import { idle, books, wishes, flower, leaf, wisteria, bush, pot, bookmark, blend, blossom } from "./nookArt";
+import { idle, flower, leaf, wisteria, bush, pot, bookmark, blend, blossom } from "./nookArt";
 
-export function createGlasshouse(life) {
+export function createGlasshouse(life, { books, wishes, real }) {
   const { setTimeout, listen } = life;
   const box = document.querySelector("#reading");
   const stage = box.querySelector(".rn-stage");
@@ -21,6 +21,9 @@ export function createGlasshouse(life) {
   let pourTimer = 0;
   let sayTimer = 0;
   let sent = 0;
+  let batch = 0;
+  const batches = Math.max(1, Math.ceil(books.length / 6));
+  const marks = () => books.slice(batch * 6, batch * 6 + 6).map((book, at) => bookmark(book, at).replace(`data-index="${at}"`, `data-index="${batch * 6 + at}"`)).join("");
   function build() {
     const stars = Array.from({ length: 40 }, (_, index) => `<circle data-flat cx="${(index * 137) % 900}" cy="${(index * 53) % 250}" r="${index % 3 ? 1.4 : 2.4}" fill="#fff4cf"/>`).join("");
     const hedge = Array.from({ length: 40 }, (_, index) => `<circle cx="${index * 70 - 910}" cy="${322 + (index % 3) * 12}" r="${52 + (index % 2) * 14}" fill="${index % 2 ? "#9fc1a6" : "#b3cfb5"}"/>`).join("");
@@ -44,7 +47,7 @@ export function createGlasshouse(life) {
     const cup = `<g aria-hidden="true"><ellipse cx="549" cy="368" rx="25" ry="7" fill="#e3bd6a"/><ellipse cx="549" cy="366" rx="25" ry="6" fill="#fdf6e6"/><path d="M564 351c16-2 15 15-2 14l1-4c10 1 10-7 1-6z" fill="#e3bd6a"/><path d="M532 348h34q-1 17-12 19h-10q-11-2-12-19z" fill="#fffaf0"/><ellipse data-flat cx="549" cy="348" rx="17" ry="4" fill="#e9dcc0"/><ellipse class="rn-tea" data-flat cx="549" cy="349" rx="13" ry="2.8" fill="#c98a4b"/><rect x="535" y="355" width="28" height="3" fill="#b9d3ea"/></g>`;
     const stream = `<path class="rn-stream" data-flat d="M533 304q19 5 18 45h-5q1-34-16-40z" fill="#c98a4b" aria-hidden="true"/>`;
     const steam = `<g class="rn-steam" aria-hidden="true">${[540, 549, 558].map((x, index) => `<path data-flat style="animation-delay:${index * -.8}s" d="M${x} 342c-8-8 7-13 0-22c-3-5-1-9 2-12c0 6 8 8 6 15c-2 6-10 10-5 19z" fill="#fff" opacity=".85"/>`).join("")}</g>`;
-    const jar = `<g class="rn-jar"><ellipse data-flat cx="608" cy="370" rx="30" ry="6" fill="#5b4a2e" opacity=".16"/>${books.map(bookmark).join("")}<g class="rn-glass" role="button" tabindex="0" aria-label="Pick a random bookmark from the jar"><path data-flat d="M581 304q0-8 8-8h38q8 0 8 8v56q0 10-10 10h-34q-10 0-10-10z" fill="#dff0ff" opacity=".55"/><rect x="583" y="291" width="50" height="9" rx="4.5" fill="#e3bd6a"/><rect x="590" y="328" width="36" height="24" rx="6" fill="#fdf6e6"/>${flower(608, 340, 7, "#8fb3d9", "#e3bd6a")}<rect data-flat x="586" y="306" width="5" height="56" rx="2.5" fill="#fff" opacity=".75"/></g></g>`;
+    const jar = `<g class="rn-jar"><ellipse data-flat cx="608" cy="370" rx="30" ry="6" fill="#5b4a2e" opacity=".16"/><g class="rn-marks">${marks()}</g><g class="rn-glass" role="button" tabindex="0" aria-label="Pick a random bookmark from the jar"><path data-flat d="M581 304q0-8 8-8h38q8 0 8 8v56q0 10-10 10h-34q-10 0-10-10z" fill="#dff0ff" opacity=".55"/><rect x="583" y="291" width="50" height="9" rx="4.5" fill="#e3bd6a"/><rect x="590" y="328" width="36" height="24" rx="6" fill="#fdf6e6"/>${flower(608, 340, 7, "#8fb3d9", "#e3bd6a")}<rect data-flat x="586" y="306" width="5" height="56" rx="2.5" fill="#fff" opacity=".75"/></g></g>`;
     const tag = `<g class="rn-tag" aria-hidden="true"><rect x="566" y="376" width="84" height="22" rx="11" fill="#fdf6e6"/><text x="608" y="392" text-anchor="middle" font-family="Gaegu" font-size="14" fill="#2f4a6b">pick one</text></g>`;
     const lantern = `<g class="rn-lantern" role="button" tabindex="0" aria-label="Switch the reading lamp"><circle class="rn-glow" data-flat cx="520" cy="206" r="130" fill="url(#rn-halo)"/><rect x="518" y="0" width="4" height="168" fill="#d9a94f"/><path d="M498 190q22-34 44 0z" fill="#e3bd6a"/><circle cx="520" cy="168" r="6" fill="#e3bd6a"/><path class="rn-glass-light" data-flat d="M502 190h36l-6 40h-24z" fill="#e8eef2"/><path d="M501 190h5l5 40h-4zM539 190h-5l-5 40h4zM518 190h4v40h-4z" fill="#d9a94f"/><rect x="504" y="228" width="32" height="8" rx="4" fill="#e3bd6a"/><path d="M514 236h12l-6 12z" fill="#e3bd6a"/></g>`;
     const desk = `<g class="rn-desk" role="button" tabindex="0" aria-label="Sit at my writing desk" transform="translate(728 482)"><ellipse data-flat cx="0" cy="0" rx="82" ry="9" fill="#5b4a2e" opacity=".18"/><path d="M-62-66q10 34-4 66h9q10-30 6-66zM62-66q-10 34 4 66h-9q-10-30-6-66z" fill="#d9a94f"/><rect x="-70" y="-92" width="140" height="30" rx="8" fill="#fdf6e6"/><rect x="-62" y="-86" width="58" height="18" rx="5" fill="#b9d3ea"/><rect x="4" y="-86" width="58" height="18" rx="5" fill="#b9d3ea"/><circle cx="-33" cy="-77" r="3.5" fill="#e3bd6a"/><circle cx="33" cy="-77" r="3.5" fill="#e3bd6a"/><rect x="-78" y="-102" width="156" height="12" rx="6" fill="#e3bd6a"/><rect x="-70" y="-113" width="34" height="11" rx="3" fill="#8fb3d9"/><rect x="-67" y="-123" width="30" height="10" rx="3" fill="#fdf6e6"/><rect x="-71" y="-132" width="32" height="9" rx="3" fill="#5f85b4"/><path d="M-28-103q16-10 29-2q13-8 29 2l-3-22q-13-8-26 0q-13-8-26 0z" fill="#fffaf0"/><path data-flat d="M1-105v-21" stroke="#e3bd6a" stroke-width="2"/><g data-flat fill="#b9d3ea"><rect x="-21" y="-121" width="16" height="2.4" rx="1.2"/><rect x="-22" y="-115" width="18" height="2.4" rx="1.2"/><rect x="7" y="-121" width="16" height="2.4" rx="1.2"/><rect x="6" y="-115" width="12" height="2.4" rx="1.2"/></g><rect x="40" y="-118" width="22" height="16" rx="6" fill="#5f85b4"/><rect x="45" y="-123" width="12" height="7" rx="3" fill="#e3bd6a"/><path d="M50-121q-2-32 24-48q6 24-18 44z" fill="#cde0f2"/><path data-flat d="M51-119q6-24 20-44" stroke="#5f85b4" stroke-width="1.6" fill="none"/><g class="rn-plate"><rect x="-47" y="-58" width="94" height="22" rx="11" fill="#fdf6e6"/><text x="0" y="-42" text-anchor="middle" font-family="Gaegu" font-size="14" fill="#2f4a6b">my writing</text></g></g>`;
@@ -100,7 +103,7 @@ export function createGlasshouse(life) {
     const book = books[index];
     last = index;
     card.querySelector(".rn-ribbon").style.background = book.tone;
-    card.querySelector(".rn-kind").textContent = `Sample book · ${book.kind}`;
+    card.querySelector(".rn-kind").textContent = real ? book.kind : `Sample book · ${book.kind}`;
     card.querySelector("h3").textContent = book.title;
     const rating = card.querySelector(".rn-rating");
     rating.setAttribute("aria-label", `${book.rating} out of 5 flowers`);
@@ -115,7 +118,15 @@ export function createGlasshouse(life) {
     paper.classList.add("in");
     card.scrollTop = 0;
   }
+  function turn(next) {
+    batch = next;
+    const holder = scene.querySelector(".rn-marks");
+    holder.innerHTML = marks();
+    paint(holder);
+  }
   function pull(index) {
+    if (!books.length) return speak("The jar is still empty.");
+    if (Math.floor(index / 6) !== batch) turn(Math.floor(index / 6));
     const mark = scene.querySelector(`.rn-mark[data-index="${index}"]`);
     sound.pop();
     mark.classList.add("pulled");
@@ -178,6 +189,19 @@ export function createGlasshouse(life) {
   build();
   paint(scene);
   shower();
+  if (batches > 1) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "rn-more";
+    const name = () => (more.textContent = `More bookmarks: ${batch + 1} of ${batches}`);
+    name();
+    listen(more, "click", () => {
+      sound.click();
+      turn((batch + 1) % batches);
+      name();
+    });
+    box.querySelector(".rn-controls").append(" ", more);
+  }
   box.querySelector(".rn-wishes").innerHTML = wishes.map((wish) => `<li><span class="rn-cover" style="--tone:${wish.tone}"><b>${wish.title}</b></span><p>${wish.why}</p></li>`).join("");
   function visit() {
     sound.click();

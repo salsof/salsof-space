@@ -15,7 +15,7 @@ const shapes = {
   drop: `<circle r="4" fill="#eef8f2"/>`
 };
 
-export function createHike(box, ui) {
+export function createHike(box, ui, mark = "") {
   const room = box.closest("#room");
   const climb = box.querySelector(".tl-climb");
   const view = box.querySelector(".tl-view");
@@ -23,7 +23,7 @@ export function createHike(box, ui) {
   const bag = box.querySelector(".tl-bag");
   const dialogs = Object.fromEntries([...box.querySelectorAll("dialog")].map((node) => [node.dataset.name, node]));
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const [stamps, dropStamps] = kept("salsof-trail-stamps", new Set());
+  const [stamps, dropStamps] = kept(`salsof-trail-stamps${mark}`, new Set());
   const [pocket, dropPocket] = kept("salsof-trail-pocket", new Set());
   const shown = new Set();
   const timers = new Set();
@@ -379,6 +379,7 @@ export function createHike(box, ui) {
 
   function openScope() {
     if (!cleared) return speak("Too misty to see anything. Collect every stamp first.");
+    if (!peaks.length) return speak("No wishlist peaks yet.");
     dialogs.scope.showModal();
     dialogs.scope.querySelector(".tl-pan").innerHTML ||= panorama();
     aim(0, false);

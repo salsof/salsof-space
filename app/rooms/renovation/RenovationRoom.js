@@ -5,6 +5,9 @@ import { watchDress } from "../../lib/dress";
 import { lifecycle } from "../../lib/lifecycle";
 import { pristine } from "../../lib/pristine";
 import { watchSoft } from "../../lib/soften";
+import { count } from "../../lib/text";
+import { swap } from "../../lib/swap";
+import { projects } from "./art";
 import { createSite } from "./site";
 import Markup from "./Markup";
 import * as pieces from "./pieces";
@@ -16,13 +19,23 @@ const stages = [
   { selector: ".rv-ledge[data-ledge=idea]", pieces: pieces.idea }
 ];
 
-export default function RenovationRoom() {
+const samples = [...projects];
+const tones = ["blue", "yellow", "cream"];
+
+const plan = (items) => {
+  const list = [...items].reverse().map((item, at) => ({ name: item.title, share: count(item.share), note: item.story || "", tone: tones[at % tones.length] }));
+  return Array.from({ length: Math.ceil(list.length / samples.length) }, (_, at) => list.slice(at * samples.length, (at + 1) * samples.length));
+};
+
+export default function RenovationRoom({ items }) {
   const section = useRef(null);
 
   useEffect(() => {
     const restore = pristine(section.current);
     const life = lifecycle();
-    createSite(life).open("renovation");
+    const batches = items.length ? plan(items) : null;
+    const undo = batches && swap(projects, batches[0]);
+    createSite(life, batches).open("renovation");
     const unsoft = [watchSoft(section.current)];
     const undress = watchDress(section.current, stages);
     return () => {
@@ -30,8 +43,9 @@ export default function RenovationRoom() {
       unsoft.forEach((stop) => stop());
       undress();
       restore();
+      undo?.();
     };
-  }, []);
+  }, [items]);
 
-  return <Markup root={section} />;
+  return <Markup root={section} real={items.length > 0} />;
 }

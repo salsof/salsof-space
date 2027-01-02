@@ -78,7 +78,7 @@ const scrolls = (people) =>
 export const bottle = (group) => `
   <button type="button" class="bq-bottle" data-to="${group.to}" aria-label="Open the bottle for ${group.to}">
     <span class="bq-figure">${glass(scrolls(group.people))}${cork}</span>
-    <span class="bq-tag${group.tag ? " long" : ""}">${group.tag ?? `To: ${group.to}<small>${group.people.length} letters inside</small>`}</span>
+    <span class="bq-tag${group.tag ? " long" : ""}">${group.tag ?? `To: ${group.to}<small>${group.people.length} ${group.people.length === 1 ? "letter" : "letters"} inside</small>`}</span>
   </button>`;
 
 export const sea = `
@@ -203,7 +203,7 @@ const postmark = (date) => `
 const player = (person) =>
   person.spotify
     ? `<iframe class="bq-spotify" src="https://open.spotify.com/embed/track/${person.spotify}" title="${person.song}" loading="lazy" allow="encrypted-media"></iframe>`
-    : `<div class="bq-player"><span class="bq-disc"></span><p><strong>${person.song}</strong>The Spotify player sits here once a song link is added.</p></div>`;
+    : person.song ? `<div class="bq-player"><span class="bq-disc"></span><p><strong>${person.song}</strong>${person.id ? "" : "The Spotify player sits here once a song link is added."}</p></div>` : "";
 
 export const letter = (person) => `
   <button type="button" class="bq-close">Put it back</button>

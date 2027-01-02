@@ -1,7 +1,13 @@
 import { sound } from "../../lib/sound";
 import { cases, wear, duels, titles, sample, tunes, shuffle, look, EM, DEEP, LEAF, MINT, WHITE, CREAM, GOLD, SHINE, spread, box2, dot, oval, shade, trim, arch, bow, glint, bloom, blade, shelfArt, rackArt, boothArt, mirrorArt, chandelierArt, plantArt, put, wall, vine, shrub, paint, goods, icon, cake } from "./art";
 
-export function createVanity(box, life, Closet) {
+export function createVanity(box, life, Closet, real = []) {
+  const shelves = real.length
+    ? cases.map((shop) => {
+      const own = [...real].reverse().filter((item) => item.kind === shop.title);
+      return { ...shop, note: own.length ? "" : "Coming soon.", items: own.map((item, at) => [shop.items[at % shop.items.length][0], item.label || "", item.title]) };
+    })
+    : cases;
   const { setTimeout, setInterval, requestAnimationFrame, listen, cleanup } = life;
   const room = document.querySelector("#room");
   const stage = box.querySelector(".vn-stage");
@@ -132,9 +138,9 @@ export function createVanity(box, life, Closet) {
     sayTimer = setTimeout(() => bubble.classList.remove("show"), 2800);
   }
   function display() {
-    box.querySelector(".vn-cases").innerHTML = cases.map((shop) => `<article class="vn-case" data-case="${shop.key}">
+    box.querySelector(".vn-cases").innerHTML = shelves.map((shop) => `<article class="vn-case" data-case="${shop.key}">
     <svg class="vn-pediment" viewBox="0 0 260 62" aria-hidden="true"><path d="M0 62V48q0-10 14-10h44q14-36 72-36t72 36h44q14 0 14 10v14z" fill="${GOLD}"/><path d="M10 62V52q0-6 8-6h46q10-34 66-34t66 34h46q8 0 8 6v10z" fill="${WHITE}"/><g class="vn-knot">${bow(130, 26, 1, EM).replace(/fill="[^"]*"/, "")}</g>${glint(40, 24, 9, GOLD)}${glint(220, 24, 9, GOLD)}</svg>
-    <div class="vn-glasscase"><h3>${shop.title}</h3><ul>${shop.items.map(([mark, label, value]) => `<li><button type="button" class="vn-item">${goods[mark]}<span class="vn-price"><small>${label}</small><b>${value}</b></span></button></li>`).join("")}</ul><p class="vn-note">${shop.note}</p></div>
+    <div class="vn-glasscase"><h3>${shop.title}</h3><ul>${shop.items.map(([mark, label, value], at) => `<li${at > 3 ? " hidden" : ""}><button type="button" class="vn-item">${goods[mark]}<span class="vn-price"><small>${label}</small><b>${value}</b></span></button></li>`).join("")}</ul>${shop.items.length > 4 ? `<button type="button" class="vn-more" data-page="0">Next ones</button>` : ""}<p class="vn-note">${shop.note}</p></div>
     <span class="vn-plinth" aria-hidden="true"></span>
   </article>`).join("");
   }
@@ -396,6 +402,14 @@ export function createVanity(box, life, Closet) {
     if (event.target.closest('[data-slot="girl"]')) {
       sound.pop();
       return speak(chatter[Math.floor(Math.random() * chatter.length)]);
+    }
+    const more = event.target.closest(".vn-more");
+    if (more) {
+      const rows = [...more.closest(".vn-glasscase").querySelectorAll("li")];
+      const page = (Number(more.dataset.page) + 1) % Math.ceil(rows.length / 4);
+      more.dataset.page = page;
+      rows.forEach((row, at) => (row.hidden = Math.floor(at / 4) !== page));
+      return sound.click();
     }
     const button = event.target.closest("button");
     if (!button) return;

@@ -6,44 +6,13 @@ import { supabase } from "../../lib/supabase";
 import Model from "../workshop/Model";
 import { shapes, purposes } from "../workshop/data";
 import { sound } from "../../lib/sound";
-import { floors, all, field, title, story, photo, day, stars, reach, room, folder, apps, floorTone, floorMark, wallpaper, windows, name, bows, boxes } from "./deskArt";
+import { schema as fields } from "./schema";
+import { floors, all, folder, apps, floorTone, floorMark, wallpaper, windows, name, bows, boxes } from "./deskArt";
 
 export function createDesk(life, Closet, Staff) {
   const { setTimeout, setInterval, listen, cleanup } = life;
   const narrow = matchMedia("(max-width: 860px)");
-  const schema = {
-    cafe: room("menu item", [title("Drink or snack"), field("kind", "Category", "select", ["Coffee", "Not coffee", "Snack"]), story("The story this order unlocks"), photo()], [["Iced matcha", { kind: "Not coffee", story: "Sample story about a slow afternoon." }], ["Butter croissant", { kind: "Snack", story: "Sample story about late breakfasts." }]]),
-    lobby: room("notice", [title("Headline"), story("Message"), photo()], [["Welcome to Salsof Space", { story: "Sample notice on the front desk." }]]),
-    study: room("course", [title("Course name"), field("kind", "Semester", "select", ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6", "Semester 7", "Semester 8"]), story("What I learned"), field("file", "Notes (PDF)", "pdf")], [["Sample course", { kind: "Semester 5", story: "Sample notes from class." }]]),
-    workshop: room("project", [
-      { ...title("Project name"), max: 40 },
-      field("shape", "Model on the shelf", "select", shapes),
-      field("purpose", "Kind", "select", purposes),
-      { ...field("stack", "Tools used, separated by commas"), max: 80 },
-      { ...field("problem", "The problem", "area"), max: 600 },
-      { ...field("solution", "What I built", "area"), max: 600 },
-      { ...field("role", "My role and team", "area"), max: 600 },
-      { ...field("demo", "Demo link", "url"), max: 300 },
-      { ...field("github", "GitHub link", "url"), max: 300 }
-    ], [["Sample project one", { problem: "Sample problem.", solution: "Sample solution." }], ["Sample project two", { problem: "Sample problem.", solution: "Sample solution." }]]),
-    team: room("lanyard", [title("Organisation"), field("role", "Role"), field("period", "Period"), story("Story"), photo("Logo")], [["Sample organisation", { role: "Staff", period: "2026", story: "Sample story about the team." }]]),
-    screening: room("film", [title("Title"), field("kind", "Kind", "select", ["Film", "Series"]), stars, story("What stayed with me"), photo("Poster")], [["Sample film", { kind: "Film", rating: "4 stars", story: "Sample thought after the credits." }]]),
-    reading: room("book", [title("Book title"), field("author", "Author"), field("kind", "Shelf", "select", ["Reading now", "Finished", "Wishlist", "My writing"]), story("What I took from it"), photo("Cover")], [["Sample book", { author: "Sample author", kind: "Reading now", story: "Sample takeaway." }]]),
-    mixtape: room("tape", [title("Song"), field("artist", "Artist"), field("kind", "Mood", "select", ["Happy", "Calm", "Focus", "Blue"]), story("Why it is on my shelf"), photo("Cover")], [["Sample song", { artist: "Sample artist", kind: "Calm", story: "Sample reason." }]]),
-    treehouse: room("slot or note", [title("Title"), field("kind", "Kind", "select", ["Open slot", "Jar note"]), day, field("time", "Time (WIB)"), story("Message")], [["Sample weekend slot", { kind: "Open slot", time: "15.00" }], ["Sample jar note", { kind: "Jar note", story: "Small steps still count." }]]),
-    clay: room("creation", [title("What I made"), field("kind", "Kind", "select", ["Clay creation", "Journal page"]), day, story("How it went"), photo()], [["Sample clay cup", { story: "Sample note, a little wobbly." }]]),
-    bites: room("place", [title("Café or place"), field("city", "City"), stars, story("Note"), photo()], [["Sample café", { city: "Bandung", rating: "5 stars", story: "Sample note about the corner seat." }]]),
-    yoga: room("journal entry", [title("Title"), day, story("How it felt"), reach], [["Sample practice", { story: "Sample entry after a short stretch.", reach: "Private" }]]),
-    trail: room("hike", [title("Trail or place"), day, story("The story"), photo()], [["Sample hill", { story: "Sample walk with a nice view." }]]),
-    journey: room("lantern", [title("Title"), field("kind", "Kind", "select", ["Umrah", "Miracle story", "Private reflection", "Private goal"]), day, field("story", "Story", "long")], [["Sample umrah moment", { kind: "Umrah", story: "Sample moment from the courtyard." }], ["Sample quiet goal", { kind: "Private goal", story: "Sample goal that only shows here." }]]),
-    trophy: room("trophy", [title("Award or competition"), field("role", "Result"), day, story("The story, team and lesson"), photo()], [["Sample competition", { role: "Finalist", story: "Sample lesson from the team." }]]),
-    about: room("favorite", [title("Name"), field("kind", "Category", "select", ["Personality", "Daily favorite", "Idol", "Role model"]), story("Why"), photo()], [["Sample favorite", { kind: "Daily favorite", story: "Sample reason." }]]),
-    classroom: room("locker item", [title("Title"), field("kind", "Locker", "select", ["Question jar", "Notes", "Activities", "Keepsakes"]), story("Description"), photo()], [["Sample lesson", { kind: "Notes", story: "Sample description." }]]),
-    memory: room("memory", [title("Title"), field("kind", "Album", "select", ["Campus", "Organisation", "Trip", "Competition", "Gallery photo", "Gallery film"]), day, story("Caption"), photo()], [["Sample campus day", { kind: "Campus", story: "Sample caption." }]]),
-    bottles: room("letter", [title("For who"), field("question", "Secret question"), story("Letter")], [["For a sample friend", { question: "Sample question?", story: "Sample letter." }]]),
-    renovation: room("work in progress", [title("What I'm working on"), field("kind", "Progress", "select", ["Just started", "Halfway", "Almost there"]), story("Details")], [["Sample renovation", { kind: "Halfway", story: "Sample detail." }]]),
-    rooftop: room("dream", [title("Dream"), field("kind", "Type", "select", ["Bucket list", "Dream"]), reach, story("Why it matters")], [["Sample bucket list wish", { kind: "Bucket list", reach: "Public", story: "Sample reason." }], ["Sample quiet dream", { kind: "Dream", reach: "Private", story: "Sample reason." }]])
-  };
+  const schema = fields(shapes, purposes);
   const read = (key, fallback) => {
     try {
       return JSON.parse(localStorage.getItem(key)) || fallback;
@@ -117,14 +86,77 @@ export function createDesk(life, Closet, Staff) {
   };
   let mine = null;
   let checks = 0;
-  const things = (key) => (key === "workshop" && mine ? mine : data.items[key]);
+  let stock = null;
+  const things = (key) => {
+    if (key === "workshop") return mine || data.items.workshop;
+    return stock ? stock[key] : data.items[key];
+  };
+  const online = (key) => (key === "workshop" ? !!mine : !!stock);
   const filled = (key) => things(key).some((item) => !item.sample && !item.starter && item.live);
   const fromRow = (row) => ({ id: row.id, title: row.name, shape: row.shape, purpose: row.purpose, stack: row.stack.join(", "), problem: row.problem, solution: row.solution, role: row.role, demo: row.demo_url, github: row.github_url, live: row.published, starter: row.starter, sample: false });
   async function pull() {
     const answer = await supabase.from("projects").select("*").order("starter", { ascending: false }).order("created_at", { ascending: false });
     if (answer.error) return false;
     mine = answer.data.map(fromRow);
+    const rows = await supabase.from("items").select("*").order("created_at", { ascending: false });
+    stock = rows.error ? null : Object.fromEntries(all.map((key) => [key, rows.data.filter((row) => row.room === key).map(fromItem)]));
     return true;
+  }
+  const fromItem = (row) => ({
+    ...row.data,
+    id: row.id,
+    title: row.title,
+    live: row.published,
+    sample: false,
+    photo: row.data.photo ? { name: "Your photo", url: row.data.photo } : undefined,
+    pdf: row.data.pdf ? { name: row.data.pdfName || "Notes.pdf", url: row.data.pdf } : undefined
+  });
+  const paths = (values) => values.map((value) => (value || "").split("/object/public/uploads/")[1]).filter(Boolean);
+  const discard = async (list) => {
+    if (list.length) await supabase.storage.from("uploads").remove(list);
+  };
+  async function publishItem(key, draft, found, live) {
+    if (key === "bottles" && live && !(draft.question && draft.answer)) return "A bottle needs a secret question and answer before it goes out.";
+    if (key === "memory" && live && !draft.photo) return "A memory needs a photo before it goes out.";
+    const info = {};
+    const added = [];
+    for (const spec of schema[key].fields) {
+      const value = draft[spec.name];
+      if (spec.name === "title" || !value) continue;
+      if (spec.type !== "image" && spec.type !== "pdf") {
+        info[spec.name] = value;
+        continue;
+      }
+      if (value.blob) {
+        const kind = value.blob.type.split("/")[1];
+        const path = `${key}/${crypto.randomUUID()}.${kind === "jpeg" ? "jpg" : kind}`;
+        const sent = await supabase.storage.from("uploads").upload(path, value.blob, { contentType: value.blob.type });
+        if (sent.error) {
+          await discard(added);
+          return "Could not upload the file. Check your connection and try again.";
+        }
+        added.push(path);
+        info[spec.name] = supabase.storage.from("uploads").getPublicUrl(path).data.publicUrl;
+      } else info[spec.name] = value.url;
+      if (spec.type === "pdf") info.pdfName = value.name;
+    }
+    const row = { room: key, title: draft.title, data: info, published: live };
+    const table = supabase.from("items");
+    const answer = await (found ? table.update(row).eq("id", found.id) : table.insert(row)).select();
+    if (answer.error || !answer.data.length) {
+      await discard(added);
+      return "Could not save. Check your connection or sign in again.";
+    }
+    if (found) await discard(paths([found.photo?.url, found.pdf?.url].filter((url) => url && url !== info.photo && url !== info.pdf)));
+    await pull();
+    return "";
+  }
+  async function removeItem(item) {
+    const answer = await supabase.from("items").delete().eq("id", item.id).select();
+    if (answer.error || !answer.data.length) return "Could not delete. Check your connection or sign in again.";
+    await discard(paths([item.photo?.url, item.pdf?.url]));
+    await pull();
+    return "";
   }
   const web = (value) => {
     const text = (value || "").trim();
@@ -161,12 +193,12 @@ export function createDesk(life, Closet, Staff) {
     return "";
   }
   function refresh() {
-    part(".dk-note").textContent = mine ? "Workshop saves to your live site. Other folders are still a demo in this browser." : "Demo: changes stay in this browser and are not on the public site yet";
+    part(".dk-note").textContent = mine && stock ? "Everything in these folders saves to your live site." : mine ? "Workshop saves live. Run supabase/rooms.sql to connect the other folders." : "Demo: changes stay in this browser and are not on the public site yet";
     part(".dk-out").hidden = !mine;
     widgets();
     floors.forEach(([id]) => {
       const entry = windows.get(id);
-      if (entry && entry.key === "workshop" && !entry.main.querySelector("form")) openFloor(id, entry.key);
+      if (entry && !entry.main.querySelector("form")) openFloor(id, entry.key);
     });
   }
   async function connect() {
@@ -174,7 +206,10 @@ export function createDesk(life, Closet, Staff) {
     const owner = await isOwner();
     const ready = owner === true && (await pull());
     if (turn !== checks) return;
-    if (!ready) mine = null;
+    if (!ready) {
+      mine = null;
+      stock = null;
+    }
     refresh();
     if (owner === null || (owner && !ready)) toast("Cannot reach the database. Showing the demo.");
   }
@@ -321,9 +356,9 @@ export function createDesk(life, Closet, Staff) {
     list.forEach((item) => {
       const card = el("div", "dk-card");
       const face = el("div", "dk-thumb");
-      if (item.file?.url) {
+      if (item.photo?.url) {
         const img = el("img");
-        img.src = item.file.url;
+        img.src = item.photo.url;
         img.alt = "";
         face.append(img);
       } else face.textContent = item.title.slice(0, 1).toUpperCase();
@@ -332,11 +367,11 @@ export function createDesk(life, Closet, Staff) {
       chips.append(chip(item.live ? "Live" : "Draft", item.live ? "green" : "gold"));
       if (item.reach) chips.append(chip(item.reach, item.reach === "Private" ? "rose" : "blue"));
       if (item.sample) chips.append(chip("Sample", "plain"));
-      info.append(el("b", "", item.title), el("span", "", [item.kind, item.purpose, item.purpose ? "" : item.role, item.author, item.artist, item.city, item.date].filter(Boolean).join(" · ")), chips);
+      info.append(el("b", "", item.title), el("span", "", [item.kind, item.drink, item.purpose, item.purpose ? "" : item.role, item.group, item.label, item.author, item.artist, item.city, item.date].filter(Boolean).join(" · ")), chips);
       const acts = el("div", "dk-acts");
       acts.append(press("Edit", "dk-soft", () => openFloor(floorId, key, item.id)), press("Delete", "dk-soft", () => confirm(entry.shell, `Delete “${item.title}”?`, "Delete", async () => {
-        if (key === "workshop" && mine) {
-          const problem = await remove(item.id);
+        if (online(key)) {
+          const problem = await (key === "workshop" ? remove(item.id) : removeItem(item));
           if (problem) return toast(problem);
           widgets();
         } else {
@@ -353,40 +388,64 @@ export function createDesk(life, Closet, Staff) {
     entry.main.replaceChildren(head, grid);
     entry.main.scrollTop = 0;
   }
-  const shrink = (file) => new Promise((done) => {
+  const load = (file) => new Promise((done) => {
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, 420 / Math.max(img.width, img.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        done(canvas.toDataURL("image/webp", .82));
-      };
-      img.onerror = () => done("");
+      img.onload = () => done(img);
+      img.onerror = () => done(null);
       img.src = reader.result;
     };
-    reader.onerror = () => done("");
+    reader.onerror = () => done(null);
     reader.readAsDataURL(file);
   });
+  const draw = (img, max, paper) => {
+    const scale = Math.min(1, max / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const ink = canvas.getContext("2d");
+    if (paper) {
+      ink.fillStyle = paper;
+      ink.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ink.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  };
+  const pack = (canvas, type) => new Promise((done) => canvas.toBlob(done, type, .85));
+  async function shrink(file) {
+    const img = await load(file);
+    if (!img) return null;
+    let blob = await pack(draw(img, 1400), "image/webp");
+    if (blob?.type !== "image/webp") blob = await pack(draw(img, 1400, "#fff"), "image/jpeg");
+    return blob && { url: draw(img, 420).toDataURL("image/webp", .82), blob };
+  }
   function dropzone(spec, draft, changed) {
+    const holder = el("div", "dk-files");
     const zone = el("label", "dk-drop");
     const input = el("input");
     input.type = "file";
     const image = spec.type === "image";
     input.accept = image ? "image/*" : "application/pdf";
     const words = el("span");
+    const drop = press("Remove this file", "dk-soft", () => {
+      delete draft[spec.name];
+      input.value = "";
+      show();
+      changed();
+    });
     const show = () => {
-      words.textContent = draft.file ? `${draft.file.name}. Drop another to replace.` : `Drop a ${image ? "photo" : "PDF"} here, or click to choose from your laptop`;
+      const file = draft[spec.name];
+      words.textContent = file ? `${file.name}. Drop another to replace.` : `Drop a ${image ? "photo" : "PDF"} here, or click to choose from your laptop`;
+      drop.hidden = !file;
     };
     const take = async (file) => {
       if (!file) return;
       if (image ? !file.type.startsWith("image/") : file.type !== "application/pdf") return toast(image ? "That is not a photo." : "That is not a PDF.");
-      const url = image ? await shrink(file) : "";
-      if (image && !url) return toast("This photo cannot be read. Try a JPG or PNG.");
-      draft.file = { name: file.name, url };
+      if (!image && file.size > 5 * 1024 * 1024) return toast("This PDF is over 5 MB. Try a smaller one.");
+      const ready = image ? await shrink(file) : { url: "", blob: file };
+      if (!ready) return toast("This photo cannot be read. Try a JPG or PNG.");
+      draft[spec.name] = { name: file.name, ...ready };
       show();
       changed();
     };
@@ -402,28 +461,29 @@ export function createDesk(life, Closet, Staff) {
     });
     show();
     zone.append(input, words);
-    return zone;
+    holder.append(zone, drop);
+    return holder;
   }
   function preview(spot, key, draft) {
     spot.replaceChildren(el("small", "", `Preview in ${name(key)}`));
     const card = el("div", "dk-preview");
-    if (draft.shape) {
+    if (key === "workshop" && draft.shape) {
       const maket = el("div", "dk-maket");
       maket.innerHTML = renderToStaticMarkup(createElement(Model, { shape: draft.shape }));
       card.append(maket);
     }
-    if (draft.file?.url) {
+    if (draft.photo?.url) {
       const img = el("img");
-      img.src = draft.file.url;
+      img.src = draft.photo.url;
       img.alt = "";
       card.append(img);
     }
     card.append(el("h4", "", draft.title || `Untitled ${schema[key].noun}`));
-    const line = [draft.kind, draft.purpose, draft.purpose ? "" : draft.role, draft.author, draft.artist, draft.city, draft.period, draft.date, draft.rating].filter(Boolean).join(" · ");
+    const line = [draft.kind, draft.drink, draft.purpose, draft.purpose ? "" : draft.role, draft.group, draft.label, draft.author, draft.artist, draft.city, draft.date].filter(Boolean).join(" · ");
     if (line) card.append(el("em", "", line));
-    [draft.problem, draft.solution, draft.question, draft.story].filter(Boolean).forEach((text) => card.append(el("p", "", text)));
+    [draft.problem, draft.solution, draft.question, draft.line, draft.dish, draft.result, draft.story].filter(Boolean).forEach((text) => card.append(el("p", "", text)));
     if (draft.link) card.append(el("em", "", draft.link));
-    if (draft.file && !draft.file.url) card.append(el("em", "", draft.file.name));
+    if (draft.pdf) card.append(el("em", "", draft.pdf.name));
     spot.append(card);
   }
   function editor(entry, floorId, id) {
@@ -431,6 +491,13 @@ export function createDesk(life, Closet, Staff) {
     const { noun, fields } = schema[key];
     const found = things(key).find((item) => item.id === id);
     const draft = found ? { ...found } : {};
+    const hints = {
+      bottles: "The answer stays in your database and is checked there. Capital letters and spaces at the ends do not matter.",
+      memory: "Albums and the photo wall show memories with a photo, so add one before publishing.",
+      journey: "Private reflections and private goals never show to visitors.",
+      yoga: "Private entries never show to visitors. The deck does not display entries yet.",
+      rooftop: "Private dreams never show to visitors."
+    };
     fields.forEach((spec) => spec.type === "select" && (draft[spec.name] ||= [spec.options[0]].flat()[0]));
     const form = el("form", "dk-form");
     const side = el("div", "dk-look");
@@ -448,7 +515,7 @@ export function createDesk(life, Closet, Staff) {
       if (spec.type === "area") input.rows = 3;
       if (spec.type === "long") input.rows = 9;
       input.name = spec.name;
-      if (spec.max) input.maxLength = spec.max;
+      if (spec.max || spec.type === "area" || spec.type === "long" || spec.type === "text") input.maxLength = spec.max || (spec.type === "long" ? 8000 : spec.type === "area" ? 1200 : 120);
       input.value = draft[spec.name] || "";
       input.setAttribute("aria-label", spec.label);
       listen(input, "input", () => {
@@ -458,7 +525,7 @@ export function createDesk(life, Closet, Staff) {
       row.append(tag, input);
       form.append(row);
     });
-    if (key === "bottles") form.append(el("p", "dk-hint", "The secret answer is set later, once the real server can keep it safe."));
+    if (hints[key]) form.append(el("p", "dk-hint", hints[key]));
     let busy = false;
     const put = async (live) => {
       if (busy) return;
@@ -466,9 +533,10 @@ export function createDesk(life, Closet, Staff) {
         toast("Give it a title first.");
         return form.querySelector("[name=title]").focus();
       }
-      if (key === "workshop" && mine) {
+      if (online(key)) {
         busy = true;
-        const problem = await publish(draft, found, live);
+        toast("Saving...");
+        const problem = await (key === "workshop" ? publish(draft, found, live) : publishItem(key, draft, found, live));
         busy = false;
         if (problem) return toast(problem);
         (live ? sound.cheer : sound.ding)();
@@ -729,6 +797,7 @@ export function createDesk(life, Closet, Staff) {
     await signOut();
     windows.forEach((entry, id) => shut(id));
     mine = null;
+    stock = null;
     refresh();
     toast("Signed out. This is the demo now.");
   });

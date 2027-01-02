@@ -14,7 +14,7 @@ const markup = { __html: courtyard };
 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function JourneyRoom() {
+export default function JourneyRoom({ items }) {
   const section = useRef(null);
   const scene = useRef(null);
   const umbrellas = useRef(null);
@@ -109,7 +109,7 @@ export default function JourneyRoom() {
       <h3 className="jn-title">Lanterns along the way</h3>
       <p className="jn-legend"><span className="umrah">Umrah</span><span className="miracle">Miracle stories</span></p>
       <div className="jn-rail" aria-hidden="true" />
-      <Lanterns onOpen={() => pose("pray")} />
+      <Lanterns items={items} onOpen={() => pose("pray")} />
     </section>
   );
 }

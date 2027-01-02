@@ -1,6 +1,7 @@
 import { memo } from "react";
 
-export default memo(function Markup({ nook, attic }) {
+export default memo(function Markup({ nook, attic, now, real, wishing }) {
+  const share = now?.pages ? Math.min(100, Math.round((now.page / now.pages) * 100)) : 0;
   return (
     <>
       <section ref={nook} id="reading" aria-label="Reading Nook">
@@ -16,20 +17,22 @@ export default memo(function Markup({ nook, attic }) {
           <button type="button" className="rn-birds" aria-pressed="true">Birdsong: on</button>
         </div>
         <p className="rn-say" aria-live="polite"></p>
-        <div className="rn-now">
+        {now && <div className="rn-now">
           <h3>Currently reading</h3>
           <div className="rn-reading">
-            <span className="rn-cover" style={{ "--tone": "#b9d3ea" }}><b>The Lantern Month</b></span>
+            <span className="rn-cover" style={{ "--tone": "#b9d3ea" }}><b>{now.title}</b></span>
             <div className="rn-progress">
-              <h4>The Lantern Month</h4>
-              <p>Sample novel. Sipping chamomile with this one.</p>
-              <div className="rn-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="320" aria-valuenow="128"><span></span><i></i></div>
-              <p>Page 128 of 320, 40 percent in</p>
+              <h4>{now.title}</h4>
+              <p>{now.note}</p>
+              {now.pages > 0 && <>
+                <div className="rn-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax={now.pages} aria-valuenow={now.page}><span style={{ width: `${share}%` }}></span><i style={{ left: `calc(${share}% - 8px)` }}></i></div>
+                <p>Page {now.page} of {now.pages}, {share} percent in</p>
+              </>}
             </div>
           </div>
-        </div>
+        </div>}
         <div className="rn-wish">
-          <h3>Wishlist</h3>
+          {wishing && <h3>Wishlist</h3>}
           <ul className="rn-wishes"></ul>
           <form className="rn-form">
             <h3>Recommend me a book</h3>
@@ -40,7 +43,7 @@ export default memo(function Markup({ nook, attic }) {
           </form>
           <p className="rn-count" aria-live="polite"></p>
         </div>
-        <p className="demo-note">Every book and note here is sample data.</p>
+        {!real && <p className="demo-note">Every book and note here is sample data.</p>}
         <dialog className="rn-card-dialog" aria-labelledby="rn-title">
           <div className="rn-paper">
             <span className="rn-ribbon" aria-hidden="true"></span>
@@ -147,7 +150,7 @@ export default memo(function Markup({ nook, attic }) {
           <div className="wr-drafts"></div>
           <p className="wr-draft-note" aria-live="polite" hidden><strong></strong><span></span></p>
         </div>
-        <p className="demo-note">Titles and excerpts are samples. The Medium link is a placeholder, and bookmarks stay in your own browser.</p>
+        <p className="demo-note">{real ? "The Medium link is a placeholder, and bookmarks stay in your own browser." : "Titles and excerpts are samples. The Medium link is a placeholder, and bookmarks stay in your own browser."}</p>
         <dialog className="wr-dialog" aria-labelledby="wr-title">
           <div className="wr-sheet">
             <p className="wr-meta"></p>

@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-export default memo(function Markup({ root }) {
+export default memo(function Markup({ root, real }) {
   return (
     <section ref={root} id="rooftop" aria-label="Rooftop campfire">
       <div className="rt-scene">
@@ -82,7 +82,7 @@ export default memo(function Markup({ root }) {
         <button type="submit">Let it fly</button>
       </form>
       <p className="rt-thanks" aria-live="polite" hidden></p>
-      <p className="demo-note">Dreams here are samples. What you send only flies on this screen and nothing is sent.</p>
+      <p className="demo-note">{!real && "Dreams here are samples. "}What you send only flies on this screen and nothing is sent.</p>
       <dialog className="rt-dialog" aria-labelledby="rt-title">
         <div className="rt-paper">
           <p className="rt-kind"></p>

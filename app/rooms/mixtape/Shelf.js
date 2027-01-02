@@ -1,7 +1,7 @@
 import { shelfArt } from "./art";
-import { stations, tapes } from "./data";
+import { stations } from "./data";
 
-export default function Shelf({ hidden, station, lit, float, dial, onSelect, onDial, onStep, onTune, onLeave }) {
+export default function Shelf({ tapes, hidden, station, lit, float, dial, onSelect, onDial, onStep, onTune, onLeave }) {
   return (
     <div className="mx-shelf" hidden={hidden}>
       <p className="mx-hint">pick a tape for your mood</p>
@@ -18,7 +18,7 @@ export default function Shelf({ hidden, station, lit, float, dial, onSelect, onD
           >
             <span className="mx-shade" />
             <span className="mx-bob" dangerouslySetInnerHTML={shelfArt[index]} />
-            <span className="mx-tag"><strong>{tape.name}</strong><small>{tape.tracks.length} songs</small></span>
+            <span className="mx-tag"><strong>{tape.name}</strong><small>{tape.count ?? tape.tracks.length} {(tape.count ?? tape.tracks.length) === 1 ? "song" : "songs"}</small></span>
           </button>
         ))}
       </div>

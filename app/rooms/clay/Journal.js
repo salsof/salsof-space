@@ -3,6 +3,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { watchSoft } from "../../lib/soften";
+import { swap } from "../../lib/swap";
 import { journals } from "./journals";
 import { art } from "./picnic";
 import { createTable } from "./table";
@@ -13,7 +14,16 @@ const Picnic = memo(function Picnic() {
 
 const covers = journals.map((journal) => ({ __html: art(journal.pages[0].art) }));
 
-export default function Journal() {
+const write = (items) => {
+  if (!items.length) return journals.map((journal) => journal.pages);
+  const pages = [...items].reverse().filter((item) => item.kind === "Journal page");
+  return journals.map((journal, index) => pages
+    .filter((item) => (item.book || journals[0].name) === journal.name)
+    .map((item, at) => ({ art: journal.pages[at % journal.pages.length].art, title: item.title, note: item.line || "", more: item.story || "", photo: item.photo || "", real: true })));
+};
+
+export default function Journal({ items }) {
+  const [written] = useState(() => write(items));
   const section = useRef(null);
   const table = useRef(null);
   const [words, setWords] = useState("Pick a journal, or say hi to us on the blanket.");
@@ -21,6 +31,7 @@ export default function Journal() {
   const [leaf, setLeaf] = useState("");
 
   useEffect(() => {
+    const restore = journals.map((journal, index) => swap(journal.pages, written[index]));
     const api = createTable(section.current, {
       say: setWords,
       press: setPressed,
@@ -31,8 +42,9 @@ export default function Journal() {
     return () => {
       unwatch();
       api.destroy();
+      restore.forEach((undo) => undo());
     };
-  }, []);
+  }, [written]);
 
   return (
     <section id="craft" aria-label="The journal table" ref={section}>
@@ -47,7 +59,7 @@ export default function Journal() {
           <button key={journal.name} type="button" data-book={index} aria-pressed={index === pressed} style={{ "--tone": journal.tone }} onClick={() => table.current.unfold(index)}>
             <span dangerouslySetInnerHTML={covers[index]} />
             <b>{journal.name}</b>
-            <small>{journal.pages.length} pages</small>
+            <small>{written[index].length} {written[index].length === 1 ? "page" : "pages"}</small>
           </button>
         ))}
       </div>
@@ -60,7 +72,7 @@ export default function Journal() {
           <button type="button" aria-label="Slide forward" onClick={() => table.current.slide(1)}>&#8250;</button>
         </div>
       </div>
-      <p className="demo-note">All journal pages are samples until I add my own.</p>
+      {!items.length && <p className="demo-note">All journal pages are samples until I add my own.</p>}
       <dialog className="cf-dialog" aria-label="Journal page" onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}>
         <div className="cf-leaf" dangerouslySetInnerHTML={{ __html: leaf }} />
         <div className="cf-turn">

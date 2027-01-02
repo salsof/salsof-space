@@ -1,8 +1,8 @@
 import { sound } from "../../lib/sound";
 import { coraSay } from "../../lib/cora";
-import { books, desk, gap, air, motif } from "./atticArt";
+import { gap, air, motif } from "./atticArt";
 
-export function createAttic(life) {
+export function createAttic(life, { books, desk }) {
   const { setInterval, requestAnimationFrame, listen } = life;
   const box = document.querySelector("#writer");
   const attic = box.querySelector(".wr-attic");
@@ -22,7 +22,8 @@ export function createAttic(life) {
   const skip = box.querySelector(".wr-skip");
   const mark = box.querySelector(".wr-mark");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let at = 3;
+  const home = Math.max(0, Math.min(3, books.length - 1));
+  let at = home;
   let timer = 0;
   let startX = null;
   let swiped = false;
@@ -43,6 +44,8 @@ export function createAttic(life) {
   </button>`).join("");
   drafts.innerHTML = desk.map(([title], index) => `<button type="button" data-draft="${index}">${title}</button>`).join("");
   slider.max = books.length - 1;
+  if (!books.length) box.querySelectorAll(".wr-view, .wr-board, .wr-caption, .wr-nav, .wr-hint").forEach((node) => (node.style.display = "none"));
+  if (!desk.length) box.querySelector(".wr-desk").style.display = "none";
   function place() {
     const open = parseFloat(getComputedStyle(shelf).getPropertyValue("--w"));
     const before = books.slice(0, at).reduce((sum, book) => sum + book.thick + gap, 0);
@@ -57,6 +60,7 @@ export function createAttic(life) {
     marked.textContent = count ? `${count} bookmarked by you` : "";
   }
   function select(next) {
+    if (!books.length) return;
     const index = Math.min(Math.max(next, 0), books.length - 1);
     const changed = index !== at;
     at = index;
@@ -160,7 +164,7 @@ export function createAttic(life) {
   listen(box.querySelector(".wr-close"), "click", () => dialog.close());
   listen(dialog, "click", (event) => event.target === dialog && dialog.close());
   listen(dialog, "close", () => clearInterval(timer));
-  listen(window, "resize", () => !box.hidden && place());
+  listen(window, "resize", () => !box.hidden && books.length && place());
   return {
     open(key) {
       box.hidden = key !== "reading";
@@ -170,9 +174,9 @@ export function createAttic(life) {
       draftNote.hidden = true;
       [...drafts.children].forEach((other) => other.setAttribute("aria-pressed", "false"));
       attic.classList.add("settling");
-      select(3);
+      select(home);
       requestAnimationFrame(() => {
-        place();
+        if (books.length) place();
         requestAnimationFrame(() => attic.classList.remove("settling"));
       });
     }

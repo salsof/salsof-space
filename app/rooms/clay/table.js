@@ -151,7 +151,8 @@ export function createTable(box, ui) {
     page = (at + journal.pages.length) % journal.pages.length;
     const item = journal.pages[page];
     dialog.style.setProperty("--tone", journal.tone);
-    ui.leaf(`<p class="cf-from">${journal.name}<em>sample</em></p>${art(item.art)}<h4>${item.title}</h4><p class="cf-note">${item.note}</p>${item.list ? `<dl class="cf-kit">${item.list.map(([name, use]) => `<dt>${name}</dt><dd>${use}</dd>`).join("")}</dl>` : `<p class="cf-more">${item.more}</p>`}<p class="cf-number">${page + 1} of ${journal.pages.length}</p>`);
+    const picture = item.photo ? `<img class="cf-photo" src="${item.photo}" alt="">` : art(item.art);
+    ui.leaf(`<p class="cf-from">${journal.name}${item.real ? "" : "<em>sample</em>"}</p>${picture}<h4>${item.title}</h4><p class="cf-note">${item.note}</p>${item.list ? `<dl class="cf-kit">${item.list.map(([name, use]) => `<dt>${name}</dt><dd>${use}</dd>`).join("")}</dl>` : `<p class="cf-more">${item.more}</p>`}<p class="cf-number">${page + 1} of ${journal.pages.length}</p>`);
     if (!dialog.open) dialog.showModal();
     sound.click();
   }

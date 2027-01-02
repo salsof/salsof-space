@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { shape } from "./art";
-import { finds, peaks } from "./data";
+import { finds } from "./data";
 
 const dismiss = (event) => {
   if (event.target === event.currentTarget || event.target.closest(".tl-close")) event.currentTarget.close();
@@ -51,7 +51,7 @@ export function Pocket({ slots }) {
   );
 }
 
-export function Scope({ lens, onTurn, onArrow, onSwipe }) {
+export function Scope({ peaks, lens, onTurn, onArrow, onSwipe }) {
   const swipe = useRef(null);
   const peak = lens === null ? null : peaks[lens];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Pages from "../../components/Pages";
 import Scene from "../../components/Scene";
 import { coraGreet } from "../../lib/cora";
 import { roomUrl, rooms } from "../../lib/rooms";
@@ -15,7 +16,7 @@ import "./lobby.css";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function LobbyRoom() {
+export default function LobbyRoom({ items }) {
   const section = useRef(null);
   const ringNote = useRef(null);
   const [rung, setRung] = useState(false);
@@ -47,6 +48,18 @@ export default function LobbyRoom() {
         <p className="pick-hint">Tap a gold dot in the picture to peek</p>
         <button id="ring" type="button" onClick={ring}>Ring the bell</button>
         <p id="ring-note" aria-live="polite" ref={ringNote}>{rung && "Ding! Welcome to Salsof Space."}</p>
+        {items.length > 0 && <div id="notices">
+          <h3>Notice board</h3>
+          <Pages list={items} size={2}>
+            {(page) => page.map((notice) => (
+              <article key={notice.id}>
+                {notice.photo && <img src={notice.photo} alt="" />}
+                <h4>{notice.title}</h4>
+                <p>{notice.story}</p>
+              </article>
+            ))}
+          </Pages>
+        </div>}
         <div id="directory">
           <h3>Floor directory</h3>
           <p className="about">See every room, sorted by floor in this hotel.</p>

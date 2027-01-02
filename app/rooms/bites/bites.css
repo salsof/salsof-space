@@ -634,3 +634,27 @@ svg [tabindex]:focus {
 svg [tabindex]:focus-visible {
   filter: drop-shadow(0 0 6px #e2b84f);
 }
+
+#bites .bt-turn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#bites .bt-turn button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #7a2f45;
+  color: #fbf0e4;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#bites .bt-turn button:disabled {
+  opacity: .35;
+  cursor: default;
+}

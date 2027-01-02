@@ -1,7 +1,8 @@
+import { swap } from "../../lib/swap";
 import { sound } from "../../lib/sound";
 import { idle, chatter, projects, starters, tunes, columns, rows, repeat, floorShadow, palette, canvasArt, lamp, framed, art } from "./art";
 
-export function createSite(life) {
+export function createSite(life, batches) {
   const { setTimeout, setInterval, requestAnimationFrame, listen, cleanup } = life;
   const box = document.querySelector("#renovation");
   const room = document.querySelector("#room");
@@ -684,6 +685,24 @@ export function createSite(life) {
   });
   studio();
   pile.replaceChildren(...projects.map(block));
+  if (batches?.length > 1) {
+    let batch = 0;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "rv-more";
+    const name = () => (more.textContent = `More projects: ${batch + 1} of ${batches.length}`);
+    name();
+    listen(more, "click", () => {
+      batch = (batch + 1) % batches.length;
+      swap(projects, batches[batch]);
+      tower.replaceChildren();
+      pile.replaceChildren(...projects.map(block));
+      count();
+      name();
+      sound.click();
+    });
+    box.querySelector(".rv-height").after(more);
+  }
   count();
   hang();
   label();

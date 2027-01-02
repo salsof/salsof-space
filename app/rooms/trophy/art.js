@@ -53,8 +53,9 @@ export function Cup({ shape }) {
 }
 
 export function Certificate({ item }) {
+  if (item.photo) return <img className="tr-cert" src={item.photo} alt={`Certificate of ${item.kind.toLowerCase()} from ${item.event}`} />;
   return (
-    <svg className="tr-cert" viewBox="0 0 400 280" role="img" aria-label={`Sample certificate of ${item.kind.toLowerCase()} from ${item.event}`}>
+    <svg className="tr-cert" viewBox="0 0 400 280" role="img" aria-label={`${item.id ? "Certificate" : "Sample certificate"} of ${item.kind.toLowerCase()} from ${item.event}`}>
       <rect data-flat="" width="400" height="280" rx="10" fill="#7a1f35"/>
       <rect x="10" y="10" width="380" height="260" rx="7" fill={tone("#e2b85f")}/>
       <rect data-flat="" x="16" y="16" width="368" height="248" rx="5" fill="#fff8ea"/>

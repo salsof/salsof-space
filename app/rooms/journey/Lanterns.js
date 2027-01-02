@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from "react";
+import Pages from "../../components/Pages";
 import { sound } from "../../lib/sound";
 import { lantern } from "./art";
 import { drops, label, lanterns } from "./data";
 
 const lamp = { __html: lantern };
 
-export default function Lanterns({ onOpen }) {
+const samples = lanterns.map(([type, title, text]) => ({ id: title, type, title, text }));
+
+export default function Lanterns({ items, onOpen }) {
+  const list = items.length
+    ? [...items].reverse().map((item) => ({ id: item.id, type: item.kind === "Umrah" ? "umrah" : "miracle", title: item.title, text: item.story || "" }))
+    : samples;
   const dialog = useRef(null);
   const [lit, setLit] = useState([]);
   const [open, setOpen] = useState(null);
@@ -14,33 +20,37 @@ export default function Lanterns({ onOpen }) {
     if (open !== null && !dialog.current.open) dialog.current.showModal();
   }, [open]);
 
-  const show = (index) => {
-    setOpen(index);
-    setLit((list) => [...list, index]);
+  const show = (item) => {
+    setOpen(item);
+    setLit((ids) => [...ids, item.id]);
     onOpen();
     sound.ding();
   };
 
-  const [kind, name, text] = open === null ? [] : lanterns[open];
+  const { type: kind, title: name, text } = open || {};
 
   return (
     <>
-      <div className="jn-lanterns">
-        {lanterns.map(([type, title], index) => (
-          <button
-            key={title}
-            type="button"
-            className={["jn-lantern", type, lit.includes(index) && "lit"].filter(Boolean).join(" ")}
-            style={{ "--drop": `${drops[index]}px`, "--delay": `-${index * .6}s` }}
-            onClick={() => show(index)}
-          >
-            <span className="jn-hang" aria-hidden="true" dangerouslySetInnerHTML={lamp} />
-            <span className="jn-name">{title}</span>
-            <span className="jn-tag">{label[type]}</span>
-          </button>
-        ))}
-      </div>
-      <p className="demo-note">The stories in these lanterns are samples until I write my own.</p>
+      <Pages list={list} size={6}>
+        {(slice) => (
+          <div className="jn-lanterns">
+            {slice.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                className={["jn-lantern", item.type, lit.includes(item.id) && "lit"].filter(Boolean).join(" ")}
+                style={{ "--drop": `${drops[index]}px`, "--delay": `-${index * .6}s` }}
+                onClick={() => show(item)}
+              >
+                <span className="jn-hang" aria-hidden="true" dangerouslySetInnerHTML={lamp} />
+                <span className="jn-name">{item.title}</span>
+                <span className="jn-tag">{label[item.type]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </Pages>
+      {!items.length && <p className="demo-note">The stories in these lanterns are samples until I write my own.</p>}
       <dialog
         className="jn-dialog"
         aria-labelledby="jn-heading"

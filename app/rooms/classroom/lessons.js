@@ -2,7 +2,7 @@ import { sound } from "../../lib/sound";
 import { coraSay } from "../../lib/cora";
 import { blend, icons, stickers, lessons, swing } from "./art";
 
-export function createLessons(life) {
+export function createLessons(life, real = []) {
   const { setTimeout, requestAnimationFrame, listen } = life;
   const box = document.querySelector("#classroom");
   const host = document.querySelector("#room");
@@ -49,6 +49,9 @@ export function createLessons(life) {
     ] },
     { name: "Next Class", door: "#bccdb0", stick: [["star", 24, 46, 30, -10], ["smile", 52, 62, 34, 10]], items: [] }
   ];
+  if (real.length) lockers.forEach((locker) => {
+    locker.items = real.filter((item) => item.kind === locker.name).map((item) => [item.mark || "notes", item.title, item.story || "", item.photo || ""]);
+  });
   let lesson = 0;
   let trip = 0;
   let letters = 0;
@@ -62,7 +65,7 @@ export function createLessons(life) {
   <div class="cl-locker" style="--door:${locker.door}">
     <div class="cl-inside" inert>
       ${locker.items.length
-        ? locker.items.map((item, at) => `<button type="button" class="cl-item" data-locker="${index}" data-item="${at}"><svg viewBox="0 0 80 80" aria-hidden="true">${icons[item[0]]}</svg><span>${item[1]}</span></button>`).join("")
+        ? locker.items.map((item, at) => `<button type="button" class="cl-item" data-locker="${index}" data-item="${at}"${at > 2 ? " hidden" : ""}><svg viewBox="0 0 80 80" aria-hidden="true">${icons[item[0]]}</svg><span>${item[1]}</span></button>`).join("") + (locker.items.length > 3 ? `<button type="button" class="cl-shut cl-more" data-page="0">Next ones</button>` : "")
         : `<p class="cl-soon">Coming soon</p>`}
       <button type="button" class="cl-shut">Close</button>
     </div>
@@ -242,8 +245,8 @@ export function createLessons(life) {
     }
     if (item) {
       const locker = lockers[Number(item.dataset.locker)];
-      const [icon, title, text] = locker.items[Number(item.dataset.item)];
-      dialog.querySelector(".cl-picture").innerHTML = icons[icon];
+      const [icon, title, text, photo] = locker.items[Number(item.dataset.item)];
+      dialog.querySelector(".cl-picture").innerHTML = photo ? `<img src="${photo}" alt="">` : icons[icon];
       dialog.querySelector(".cl-kind").textContent = locker.name;
       dialog.querySelector("h3").textContent = title;
       dialog.querySelector(".cl-text").textContent = text;
@@ -251,6 +254,16 @@ export function createLessons(life) {
       dialog.showModal();
       sound.pop();
     }
+  });
+  listen(row, "click", (event) => {
+    const more = event.target.closest(".cl-more");
+    if (!more) return;
+    const tiles = [...more.closest(".cl-inside").querySelectorAll(".cl-item")];
+    const page = (Number(more.dataset.page) + 1) % Math.ceil(tiles.length / 3);
+    more.dataset.page = page;
+    tiles.forEach((tile, at) => (tile.hidden = Math.floor(at / 3) !== page));
+    paint(row);
+    sound.click();
   });
   listen(box.querySelector(".cl-close"), "click", () => dialog.close());
   listen(dialog, "click", (event) => event.target === dialog && dialog.close());

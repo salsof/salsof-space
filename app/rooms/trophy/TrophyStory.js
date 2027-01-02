@@ -23,13 +23,14 @@ export default function TrophyStory({ story, onClose }) {
       {story && (
         <div className="tr-card">
           <div className="tr-figure"><Cup shape={story.shape} /></div>
-          <p className="tr-kind">{story.group} · {story.date}</p>
+          {story.photo && <img className="tr-photo" src={story.photo} alt={`Photo from ${story.name}`} />}
+          <p className="tr-kind">{[story.group, story.date].filter(Boolean).join(" · ")}</p>
           <h3 id="tr-title">{story.name}</h3>
           <p className="tr-result">{story.result}</p>
           <dl>
-            <div><dt>The competition</dt><dd>{story.about}</dd></div>
-            <div><dt>My team</dt><dd>{story.team}</dd></div>
-            <div><dt>What I took home besides the trophy</dt><dd>{story.learned}</dd></div>
+            {story.about && <div><dt>The competition</dt><dd>{story.about}</dd></div>}
+            {story.team && <div><dt>My team</dt><dd>{story.team}</dd></div>}
+            {story.learned && <div><dt>What I took home besides the trophy</dt><dd>{story.learned}</dd></div>}
           </dl>
           <button type="button" className="tr-close" onClick={close}>Back to the shelf</button>
         </div>

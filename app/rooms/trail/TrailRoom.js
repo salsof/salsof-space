@@ -2,9 +2,11 @@
 
 import { memo, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import Pages from "../../components/Pages";
 import { watchSoft } from "../../lib/soften";
+import { swap } from "../../lib/swap";
 import { badge, leaf, wind } from "./art";
-import { finds, hikes } from "./data";
+import { finds, hikes, peaks } from "./data";
 import { Board, Pocket, Scope } from "./Dialogs";
 import { createHike } from "./engine";
 import "./trail.css";
@@ -27,7 +29,28 @@ function Stamp({ got, label, mark, empty }) {
   return <li className="" aria-label={name}>{empty}</li>;
 }
 
-export default function TrailRoom() {
+const gather = (items) => {
+  if (!items.length) return [{ hikes: [...hikes], peaks: [...peaks] }];
+  const climbed = items.filter((item) => item.kind !== "Wishlist peak").reverse();
+  const wished = items.filter((item) => item.kind === "Wishlist peak").reverse();
+  const total = Math.max(1, Math.ceil(climbed.length / 4), Math.ceil(wished.length / 4));
+  return Array.from({ length: total }, (_, page) => ({
+    mark: `-${climbed.slice(page * 4, page * 4 + 4).map((item) => item.id).join("-")}`,
+    hikes: climbed.slice(page * 4, page * 4 + 4).map((item, at) => ({ ...hikes[at], peak: item.title, height: item.height || "", when: item.when || "", story: item.story || "" })),
+    peaks: wished.slice(page * 4, page * 4 + 4).map((item, at) => ({ ...peaks[at], name: item.title, wish: item.story || "" }))
+  }));
+};
+
+export default function TrailRoom({ items }) {
+  const [pages] = useState(() => gather(items));
+  return (
+    <Pages list={pages} size={1}>
+      {([page]) => <Climb page={page} real={items.length > 0} />}
+    </Pages>
+  );
+}
+
+function Climb({ page, real }) {
   const section = useRef(null);
   const hike = useRef(null);
   const runs = useRef(0);
@@ -40,6 +63,7 @@ export default function TrailRoom() {
   const [lens, setLens] = useState(null);
 
   useEffect(() => {
+    const restore = [swap(hikes, page.hikes), swap(peaks, page.peaks)];
     const api = createHike(section.current, {
       hud: setHud,
       nav: setNav,
@@ -51,14 +75,15 @@ export default function TrailRoom() {
       },
       slots: (next) => flushSync(() => setSlots(next)),
       lens: (next) => flushSync(() => setLens(next))
-    });
+    }, page.mark);
     hike.current = api;
     const unwatch = watchSoft(section.current);
     return () => {
       unwatch();
       api.destroy();
+      restore.forEach((undo) => undo());
     };
-  }, []);
+  }, [page]);
 
   return (
     <section id="trail" aria-label="The Little Trail" ref={section}>
@@ -67,7 +92,7 @@ export default function TrailRoom() {
           <Sky />
           <div className="tl-hud">
             <ul className="tl-stamps" aria-label="Stamp card">
-              {hikes.map((item, index) => {
+              {page.hikes.map((item, index) => {
                 const got = hud.stamps.includes(index);
                 return <Stamp key={`${index}-${got}`} got={got} label={`Post ${index + 1} stamp`} mark={got && badge(item.icon)} empty={index + 1} />;
               })}
@@ -83,10 +108,10 @@ export default function TrailRoom() {
           </div>
         </div>
       </div>
-      <p className="demo-note">Hikes, peaks and finds are samples until I add my own.</p>
+      <p className="demo-note">{real ? "Finds are samples until I add my own." : "Hikes, peaks and finds are samples until I add my own."}</p>
       <Board post={post} onClose={() => hike.current.closeBoard()} />
       <Pocket slots={slots} />
-      <Scope lens={lens} onTurn={(way) => hike.current.turn(way)} onArrow={(event) => hike.current.arrow(event)} onSwipe={(way) => hike.current.swipe(way)} />
+      <Scope peaks={page.peaks} lens={lens} onTurn={(way) => hike.current.turn(way)} onArrow={(event) => hike.current.arrow(event)} onSwipe={(way) => hike.current.swipe(way)} />
     </section>
   );
 }

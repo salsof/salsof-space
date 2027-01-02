@@ -1,7 +1,8 @@
+import { swap } from "../../lib/swap";
 import { sound } from "../../lib/sound";
 import { idle, navy, amber, cream, repeat, salsaLines, coraLines, photos, zones, lampsAt, width, clips, dots, filters, formats, tunes, css, blend, glow, movie, sign, seeded, column, hanging, leaf, stem, orchid, bloom, rose, dot, flower, star } from "./darkArt";
 
-export function createDarkroom(life) {
+export function createDarkroom(life, walls) {
   const { setTimeout, setInterval, requestAnimationFrame, listen, cleanup } = life;
   const box = document.querySelector("#darkroom");
   const strip = box.querySelector(".dk-strip");
@@ -10,7 +11,8 @@ export function createDarkroom(life) {
   const places = [...box.querySelectorAll("[data-go]")];
   const dialogs = Object.fromEntries([...box.querySelectorAll("dialog")].map((node) => [node.dataset.name, node]));
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const walk = [
+  if (walls) life.cleanup(swap(photos, walls[0] || []));
+  const stroll = () => [
     { name: "The entrance", x: 0 },
     ...photos.map((photo) => ({ name: photo.title, x: photo.x })),
     { name: "The flowers", x: 2488 },
@@ -19,6 +21,7 @@ export function createDarkroom(life) {
     { name: "Cora, the curator", x: 3680 },
     { name: "The photobooth", x: 4160 }
   ];
+  let walk = stroll();
   const frames = [
     ["night", "Gallery night", navy, "#ffd27a"], ["marble", "Museum label", "#e7ebf2", navy], ["gold", "Golden frame", "#d9a441", navy],
     ["stars", "Starry night", "#161a3d", "#ffe9a8"], ["garden", "Flower garden", "#f8dde0", navy], ["cheers", "Cheers party", "#b8364a", "#fdf3e3"],
@@ -59,7 +62,9 @@ export function createDarkroom(life) {
       node.setAttribute("fill", `url(#${id})`);
     });
   }
-  function art(index) {
+  function art(index, drawn) {
+    const real = !drawn && photos[index]?.src;
+    if (real) return `<image href="${real}" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`;
     const lamps = (list, color) => list.map(([x, y, r]) => glow(x, y, r, color)).join("");
     const drawings = [
       `<rect width="100" height="100" fill="#f39b5a"/><rect width="100" height="44" fill="#f7b96a"/>${glow(58, 50, 14, "#fff0b8")}<path d="M0 66q24-18 50-4q28-20 50-2v40H0z" fill="#b4566a"/><path d="M0 80q30-16 58 0q22-12 42 0v20H0z" fill="#5d3558"/><path d="M18 30q4-4 8 0q4-4 8 0q-4-2-8 2q-4-4-8-2z" fill="#7a3b52"/>`,
@@ -156,7 +161,7 @@ export function createDarkroom(life) {
   function booth() {
     const bulbs = repeat(12, (n) => glow(2226 + n * 30, 92, 4));
     const pleats = repeat(5, (n) => `<path d="M${2236 + n * 30} 196q-12 120 4 300h16q-12-150 0-300z" fill="#e0a638"/>`);
-    const sample = repeat(3, (n) => `<svg x="2606" y="${190 + n * 62}" width="64" height="54" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" data-flat>${art([4, 0, 3][n])}</svg>`);
+    const sample = repeat(3, (n) => `<svg x="2606" y="${190 + n * 62}" width="64" height="54" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" data-flat>${art([4, 0, 3][n], true)}</svg>`);
     return `<g>${button("booth", "Step into the photobooth", `<ellipse data-flat cx="2390" cy="512" rx="210" ry="14" fill="#0b1022" opacity=".45"/><rect x="2204" y="120" width="372" height="388" rx="20" fill="#35467a"/><rect x="2190" y="62" width="400" height="92" rx="26" fill="#c9555e"/>${bulbs}<text class="dk-title" x="2390" y="138" text-anchor="middle" fill="#fdf3e3" font-size="38">Photobooth</text><rect x="2224" y="178" width="186" height="330" rx="14" fill="#10152a"/><rect x="2262" y="420" width="110" height="18" rx="8" fill="#c9555e"/><rect x="2306" y="436" width="22" height="72" fill="#8c93a8"/><g class="dk-curtain">${pleats.replace(/#e0a638/g, "#d99a2b")}<path d="M2224 190h120q-18 100-4 172q8 76-22 146h-94z" fill="#f2b84b"/><g data-flat fill="#c98d24" opacity=".5"><path d="M2250 196h12q-8 140 4 312h-12q-16-160-4-312zM2294 196h10q-20 110-6 190l-10 100q-6-170 6-290z"/></g></g><rect x="2214" y="170" width="206" height="24" rx="12" fill="#d9a441"/><rect x="2432" y="190" width="120" height="96" rx="12" fill="#fdf3e3"/><text x="2492" y="226" text-anchor="middle" fill="#1f2a4a" font-size="22">Step in</text><text x="2492" y="256" text-anchor="middle" fill="#1f2a4a" font-size="22">3, 2, 1!</text><circle cx="2492" cy="336" r="28" fill="#10152a"/><circle cx="2492" cy="336" r="17" fill="#6a9cc4"/><circle data-flat cx="2484" cy="328" r="6" fill="#fdf3e3" opacity=".8"/><rect x="2450" y="402" width="84" height="14" rx="7" fill="#10152a"/><rect x="2462" y="412" width="60" height="58" rx="4" fill="#fdf3e3"/><g data-flat fill="#6a9cc4"><rect x="2468" y="418" width="48" height="20" rx="2"/><rect x="2468" y="442" width="48" height="20" rx="2"/></g>`)}<rect x="2598" y="180" width="80" height="234" rx="8" fill="#fdf3e3" transform="rotate(3 2638 297)"/><g transform="rotate(3 2638 297)">${sample}</g><circle cx="2642" cy="178" r="9" fill="#c9555e"/></g>`;
   }
   function character(kind, name, image, x, y, wide, high) {
@@ -267,7 +272,7 @@ export function createDarkroom(life) {
     const stage = dialogs.photo.querySelector(".dk-stage");
     const card = document.createElement("div");
     card.className = "dk-leaf";
-    card.innerHTML = `<svg class="dk-print" viewBox="0 0 ${wide} ${high}" role="img" aria-label="${photo.title}"><svg width="${wide}" height="${high}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${art(shown)}</svg></svg><h3>${photo.title}</h3><p>${photo.line}</p><p class="dk-small">No. 0${shown + 1} of 0${photos.length} &middot; Salsabila Shofiyah &middot; sample photograph</p>`;
+    card.innerHTML = `<svg class="dk-print" viewBox="0 0 ${wide} ${high}" role="img" aria-label="${photo.title}"><svg width="${wide}" height="${high}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${art(shown)}</svg></svg><h3>${photo.title}</h3><p>${photo.line}</p><p class="dk-small">No. 0${shown + 1} of 0${photos.length} &middot; Salsabila Shofiyah ${photo.src ? "" : " &middot; sample photograph"}</p>`;
     while (stage.children.length > 1) stage.firstElementChild.remove();
     const old = stage.firstElementChild;
     stage.append(card);
@@ -698,6 +703,23 @@ export function createDarkroom(life) {
     box.classList.remove("dk-flashing");
   }
   build();
+  if (walls?.length > 1) {
+    let batch = 0;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "dk-more";
+    const name = () => (more.textContent = `More photos on the wall: ${batch + 1} of ${walls.length}`);
+    name();
+    listen(more, "click", () => {
+      batch = (batch + 1) % walls.length;
+      swap(photos, walls[batch]);
+      walk = stroll();
+      build();
+      name();
+      sound.click();
+    });
+    box.querySelector(".dk-say").before(more);
+  }
   listen(scene, "click", act);
   listen(scene, "keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;

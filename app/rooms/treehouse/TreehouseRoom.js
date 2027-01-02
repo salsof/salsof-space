@@ -11,7 +11,8 @@ import "./treehouse.css";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function TreehouseRoom() {
+export default function TreehouseRoom({ items }) {
+  const jar = items.length ? items.filter((item) => item.kind !== "Open slot").map((item) => item.story || item.title) : notes;
   const section = useRef(null);
   const stage = useRef(null);
   const scene = useRef(null);
@@ -48,8 +49,9 @@ export default function TreehouseRoom() {
   }, []);
 
   const shuffle = () => {
-    last.current = (last.current + 1 + Math.floor(Math.random() * (notes.length - 1))) % notes.length;
-    setNote(notes[last.current]);
+    if (!jar.length) return setNote("The jar is empty for now.");
+    last.current = jar.length === 1 ? 0 : (last.current + 1 + Math.floor(Math.random() * (jar.length - 1))) % jar.length;
+    setNote(jar[last.current]);
   };
 
   const openNote = () => {
@@ -155,8 +157,8 @@ export default function TreehouseRoom() {
         <button type="button" className="th-pull" onClick={pull}>Pull a little note</button>
       </div>
       <Letter onSend={deliver} />
-      <Booking />
-      <p className="demo-note">This is a demo: letters and requests stay on your screen and never reach me. The times and jar notes are samples.</p>
+      <Booking slots={items.length ? items.filter((item) => item.kind === "Open slot") : null} />
+      <p className="demo-note">This is a demo: letters and requests stay on your screen and never reach me.{!items.length && " The times and jar notes are samples."}</p>
       <dialog
         className="th-dialog"
         aria-label="A little note"

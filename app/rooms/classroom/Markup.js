@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-export default memo(function Markup({ root }) {
+export default memo(function Markup({ root, real }) {
   return (
     <section ref={root} id="classroom" aria-label="Little Classroom">
       <svg className="cl-defs" width="0" height="0" aria-hidden="true"><defs></defs></svg>
@@ -54,7 +54,7 @@ export default memo(function Markup({ root }) {
         <button type="submit">Fold into a paper plane</button>
       </form>
       <p className="cl-thanks" aria-live="polite" hidden></p>
-      <p className="demo-note">Lockers hold sample data. Paper planes stay on this screen and nothing is sent.</p>
+      <p className="demo-note">{!real && "Lockers hold sample data. "}Paper planes stay on this screen and nothing is sent.</p>
       <dialog className="cl-dialog" aria-labelledby="cl-title">
         <div className="cl-paper">
           <svg className="cl-picture" viewBox="0 0 80 80" aria-hidden="true"></svg>

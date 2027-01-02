@@ -234,7 +234,9 @@ export function studio(narrow, radio, pots) {
 
 export function workPage(index) {
   const item = works[index];
-  return `<p class="cy-from">My works<em>sample</em></p><svg viewBox="-60 -122 120 130" aria-hidden="true">${piece(item.art)}</svg><h4>${item.title}</h4><p class="cy-note">${item.note}</p><p class="cy-more">${item.story}</p><p class="cy-number">${index + 1} of ${works.length}</p>`;
+  if (!item) return `<p class="cy-from">My works</p><h4>Nothing on the shelf yet</h4>`;
+  const picture = item.photo ? `<img class="cy-photo" src="${item.photo}" alt="">` : `<svg viewBox="-60 -122 120 130" aria-hidden="true">${piece(item.art)}</svg>`;
+  return `<p class="cy-from">My works${item.real ? "" : "<em>sample</em>"}</p>${picture}<h4>${item.title}</h4><p class="cy-note">${item.note}</p><p class="cy-more">${item.story}</p><p class="cy-number">${index + 1} of ${works.length}</p>`;
 }
 
 export const story = () => `<p class="cy-from">How it started<em>sample</em></p><svg viewBox="-60 -122 120 130" aria-hidden="true">${piece("vase")}</svg><h4>A small lump, a long afternoon</h4><p class="cy-more">I only wanted something quiet to do with my hands. The first cup leaned to one side, and I kept it because it was the first thing that looked like my afternoon.</p>`;

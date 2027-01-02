@@ -476,3 +476,30 @@
   from { rotate: -4deg; }
   to { rotate: 4deg; }
 }
+
+#lobby #notices {
+  max-width: 620px;
+  margin: 24px auto;
+  padding: 20px;
+  border-radius: 22px;
+  background: #fffaeb;
+  color: #4e2c13;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(78, 44, 19, .18);
+}
+
+#lobby #notices article + article {
+  margin-top: 16px;
+}
+
+#lobby #notices img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin: 0 auto 8px;
+  border-radius: 14px;
+}
+
+#lobby #notices p {
+  white-space: pre-line;
+}

@@ -944,3 +944,13 @@ header:where(.dk-top) {
 :root[data-theme="night"] .dk-top .dk-note {
   color: #d9d3ee;
 }
+
+.dk-files {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.dk-files .dk-drop {
+  justify-self: stretch;
+}

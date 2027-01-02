@@ -2,12 +2,12 @@ import { kept } from "../../lib/kept";
 import { sound } from "../../lib/sound";
 import { emojis, months, shapes, swing, rest } from "./albumArt";
 
-export function createGallery(life) {
+export function createGallery(life, real) {
   const { setTimeout, listen, cleanup } = life;
   const $ = (selector) => document.querySelector(selector);
   const narrow = matchMedia("(max-width: 700px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const moments = [
+  const samples = [
     {
       key: "campus", title: "Campus days", when: "2024 to now", where: "On campus", company: "Classmates and lab friends", mood: "Curious",
       story: "Early mornings, library corners, and the nights before a deadline.",
@@ -49,6 +49,11 @@ export function createGallery(life) {
       ]
     }
   ];
+  const moments = real || samples;
+  if (!moments.length) {
+    $("#memory").hidden = true;
+    return { open() {} };
+  }
   const album = $("#album");
   const cover = $("#album-cover");
   const inside = $("#album-inside");
@@ -62,13 +67,15 @@ export function createGallery(life) {
   let turning = null;
   let shown = 0;
   let startX = null;
-  const source = (moment, index) => `/demo/img/mem-${moment.key}-${index + 1}.webp`;
+  const source = (moment, index) => moment.photos[index][2] || `/demo/img/mem-${moment.key}-${index + 1}.webp`;
+  const flat = () => moments.flatMap((moment) => moment.photos.map((photo, index) => ({ moment, index })));
   const size = () => (narrow.matches ? 1 : 2);
   const total = moments.length * 2;
   function read(stamp) {
     const [date, time] = stamp.split(" ");
+    if (!date) return { long: "", film: "" };
     const [year, month, day] = date.split("-");
-    return { long: `${Number(day)} ${months[month - 1]} ${year} · ${time}`, film: `’${year.slice(2)} ${month} ${day}` };
+    return { long: [`${Number(day)} ${months[month - 1]} ${year}`, time].filter(Boolean).join(" · "), film: `’${year.slice(2)} ${month} ${day}` };
   }
   const spot = (x, y, w, turn = 0) => `left:${x}cqw;top:${y}cqw;width:${w}cqw;rotate:${turn}deg`;
   const stick = (shape, tone, x, y, w, turn = 0) => `<svg class="deco tone-${tone}" style="${spot(x, y, w, turn)}" viewBox="0 0 40 40" aria-hidden="true">${shapes[shape]}</svg>`;
@@ -76,6 +83,7 @@ export function createGallery(life) {
   const words = (text, tone, x, y, size, turn = 0) => `<p class="mwords ${tone.replace(/\b(red|light)\b/g, "ink-$1")}" style="left:${x}cqw;top:${y}cqw;font-size:${size}cqw;rotate:${turn}deg">${text}</p>`;
   const block = (kind, x, y, w, inner, turn = 0) => `<div class="${kind}" style="${spot(x, y, w, turn)}">${inner}</div>`;
   function shot(moment, index, kind, x, y, w, h, turn = 0, label = "") {
+    if (!moment.photos[index]) return "";
     const [caption] = moment.photos[index];
     return `<button type="button" class="shot ${kind}" style="${spot(x, y, w, turn)}" data-moment="${moments.indexOf(moment)}" data-photo="${index}" aria-label="Open photo: ${caption}">
     <span class="frame" style="height:${h}cqw"><img src="${source(moment, index)}" alt=""></span>${label ? `<span class="label">${label}</span>` : ""}
@@ -83,6 +91,22 @@ export function createGallery(life) {
   }
   const facts = (moment) => [["When", moment.when], ["Where", moment.where], ["With", moment.company], ["Mood", moment.mood]]
     .map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join("");
+  const plain = [
+    (m) => ({ tone: "cream", html: [
+      words(m.title, "script red", 7, 4, 13, -3),
+      shot(m, 0, "print", 8, 34, 62, 44, -2, m.photos[0]?.[0]),
+      shot(m, 1, "print", 30, 92, 62, 44, 2, m.photos[1]?.[0]),
+      stick("star", "butter", 78, 30, 12, 14),
+      stick("heart", "pink", 10, 114, 12, -14)
+    ].join("") }),
+    (m) => ({ tone: "cream dotted", html: [
+      shot(m, 2, "print", 8, 14, 62, 44, 2, m.photos[2]?.[0]),
+      shot(m, 3, "print", 30, 76, 62, 44, -2, m.photos[3]?.[0]),
+      words(m.when, "hand red center wide", 8, 140, 5),
+      stick("bow", "rose", 74, 10, 20, 10),
+      stick("spark", "sky", 10, 96, 12)
+    ].join("") })
+  ];
   const sheets = [
     (m) => ({ tone: "cream", html: [
       words("Campus", "script red", 7, 3, 24, -4),
@@ -201,7 +225,8 @@ export function createGallery(life) {
     ].join("") })
   ];
   function page(number) {
-    const sheet = sheets[number](moments[Math.floor(number / 2)]);
+    const layout = real ? plain[number % 2] : sheets[number];
+    const sheet = layout(moments[Math.floor(number / 2)]);
     const side = number % 2 ? "right" : "left";
     return `<div class="leaf ${side}"><div class="album-page ${sheet.tone.split(" ").map((name) => `paper-${name}`).join(" ")}">${sheet.html}</div></div>`;
   }
@@ -281,8 +306,7 @@ export function createGallery(life) {
     mark();
   }
   function current() {
-    const moment = moments[Math.floor(shown / 4)];
-    return { moment, index: shown % 4 };
+    return flat()[shown];
   }
   function paint() {
     const { moment, index } = current();
@@ -306,13 +330,14 @@ export function createGallery(life) {
     $("#viewer-turn").textContent = back ? "See the photo" : "Turn it over";
   }
   function move(step) {
-    shown = (shown + step + moments.length * 4) % (moments.length * 4);
+    const count = flat().length;
+    shown = (shown + step + count) % count;
     turnOver(false);
     paint();
     sound.click();
   }
   function view(moment, index) {
-    shown = moment * 4 + index;
+    shown = flat().findIndex((entry) => entry.moment === moments[moment] && entry.index === index);
     turnOver(false);
     paint();
     viewer.showModal();

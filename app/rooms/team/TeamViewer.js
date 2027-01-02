@@ -3,7 +3,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { sound } from "../../lib/sound";
 import { Icon } from "./Badge";
-import { moments, teams } from "./data";
 import { hangBack, stopAll, swing, takeDown, zoom } from "./motion";
 
 export default function TeamViewer({ view, items, onClose }) {
@@ -102,7 +101,7 @@ export default function TeamViewer({ view, items, onClose }) {
       }}
       onClick={(event) => event.target.matches(".tm-dialog, .tm-stage, .tm-polas") && back()}
     >
-      {view && <Card key={view.id} team={teams[view.index]} onLeave={leave} onZoom={enlarge} />}
+      {view && <Card key={view.id} team={view.team} onLeave={leave} onZoom={enlarge} />}
     </dialog>
   );
 }
@@ -140,21 +139,23 @@ function Card({ team, onLeave, onZoom }) {
                 </ul>
               </div>
               <div className={`tm-face tm-back ${team.tone}`} inert={!flipped}>
-                <h4>What I did</h4>
-                <ul>
-                  <li>A sample of something I worked on here.</li>
-                  <li>Another sample task, in my own words later.</li>
-                  <li>One more line for a small win.</li>
-                </ul>
-                <h4>A story I keep</h4>
-                <p>A sample story about the people I met in {team.name} and one lesson I took home.</p>
+                {team.did.length > 0 && <>
+                  <h4>What I did</h4>
+                  <ul>
+                    {team.did.map((line, index) => <li key={index}>{line}</li>)}
+                  </ul>
+                </>}
+                {team.story && <>
+                  <h4>A story I keep</h4>
+                  <p>{team.story}</p>
+                </>}
               </div>
             </div>
           </div>
         </div>
         <div className="tm-polas">
-          {moments.map(([source, caption], index) => (
-            <button key={source} type="button" className={`tm-pola p${index + 1}`} aria-label={`Photo: ${caption}`} onClick={(event) => onZoom(event.currentTarget)}>
+          {team.photos.map(([source, caption], index) => (
+            <button key={source} type="button" className={`tm-pola p${index + 1}`} aria-label={`Photo: ${caption || team.name}`} onClick={(event) => onZoom(event.currentTarget)}>
               <img src={source} alt="" />
               <span>{caption}</span>
             </button>

@@ -3,14 +3,29 @@
 import { useEffect, useRef, useState } from "react";
 import { dress } from "../../lib/dress";
 import { sound } from "../../lib/sound";
+import { lines } from "../../lib/text";
 import { watchSoft } from "../../lib/soften";
 import { lamp, laptop, topper } from "./art";
-import { pieces, terms } from "./data";
+import { pieces, stages, terms } from "./data";
 import Icon from "./Icon";
 import StudyDialog from "./StudyDialog";
 import "./study.css";
 
-export default function StudyRoom() {
+const file = (items) => {
+  if (!items.length) return { real: false, terms, stages };
+  const of = (kind) => items.filter((item) => item.kind === kind).reverse();
+  return {
+    real: true,
+    terms: terms.map((term, index) => ({
+      mark: term.mark,
+      courses: of(`Semester ${index + 1}`).map((item, at) => [item.title, term.courses[at % term.courses.length][1], { review: item.story || "", modules: lines(item.modules), pdf: item.pdf || "" }])
+    })),
+    stages: of("School page").map((item) => [item.title, item.years || "", item.story || "", item.photo || ""])
+  };
+};
+
+export default function StudyRoom({ items }) {
+  const shelf = file(items);
   const section = useRef(null);
   const art = useRef(null);
   const serial = useRef(0);
@@ -66,15 +81,15 @@ export default function StudyRoom() {
             <svg viewBox="0 0 110 140" aria-hidden="true" dangerouslySetInnerHTML={lamp} />
           </button>
           <span className="st-laptop"><svg viewBox="0 0 140 108" aria-hidden="true" dangerouslySetInnerHTML={laptop} /></span>
-          <button type="button" className="st-book" aria-label="Open my yearbook" onClick={(event) => present(null, event.currentTarget)}>
+          {shelf.stages.length > 0 && <button type="button" className="st-book" aria-label="Open my yearbook" onClick={(event) => present(null, event.currentTarget)}>
             <strong>Yearbook</strong>
             <em>my school journey</em>
-          </button>
-          <p className="st-hint">tap the lamp, or open the yearbook</p>
+          </button>}
+          <p className="st-hint">{shelf.stages.length ? "tap the lamp, or open the yearbook" : "tap the lamp"}</p>
         </div>
       </div>
-      <p className="demo-note">Courses, impressions, reviews and school pages here are samples.</p>
-      <StudyDialog view={view} onClose={() => setView(null)} />
+      {!shelf.real && <p className="demo-note">Courses, impressions, reviews and school pages here are samples.</p>}
+      <StudyDialog shelf={shelf} view={view} onClose={() => setView(null)} />
     </section>
   );
 }

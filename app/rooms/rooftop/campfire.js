@@ -1,8 +1,9 @@
+import { swap } from "../../lib/swap";
 import { sound } from "../../lib/sound";
 import { coraSay } from "../../lib/cora";
 import { dreams, layouts, phases, balloon, lantern, floating, noteShape, chords, tones, moods, reacted, drifting, phase } from "./art";
 
-export function createCampfire(life) {
+export function createCampfire(life, batches) {
   const { setTimeout, listen } = life;
   const box = document.querySelector("#rooftop");
   const host = document.querySelector("#room");
@@ -32,11 +33,14 @@ export function createCampfire(life) {
   let current = 0;
   let sent = 0;
   let thanksTimer = 0;
-  dreamsLayer.innerHTML = dreams.map((dream, index) => `
-  <button type="button" class="rt-lantern" data-dream="${index}" style="--tone:${dream.tone};--x:${dream.spot[0]}%;--y:${dream.spot[1]}%;--px:${dream.spot[2]}%;--py:${dream.spot[3]}%;--delay:-${index * .7}s">
-    ${floating()}
-    <span><b>${dream.kind}</b>${dream.title}</span>
-  </button>`).join("");
+  const hang = () => {
+    dreamsLayer.innerHTML = dreams.map((dream, index) => `
+    <button type="button" class="rt-lantern" data-dream="${index}" style="--tone:${dream.tone};--x:${dream.spot[0]}%;--y:${dream.spot[1]}%;--px:${dream.spot[2]}%;--py:${dream.spot[3]}%;--delay:-${index * .7}s">
+      ${floating()}
+      <span><b>${dream.kind}</b>${dream.title}</span>
+    </button>`).join("");
+  };
+  hang();
   const meadow = camp.querySelector(".rt-meadow");
   function landscape(width, top, height) {
     const pickets = Array.from({ length: Math.ceil((width + 2400) / 24) }, (_, index) => `<path d="M${index * 24 - 1222} ${top + 6}V${top - 28}q5-10 10 0V${top + 6}z"/>`).join("");
@@ -196,6 +200,24 @@ export function createCampfire(life) {
   });
   listen(narrow, "change", arrange);
   arrange();
+  if (batches?.length > 1) {
+    let batch = 0;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "rt-more";
+    const name = () => (more.textContent = `More dreams: ${batch + 1} of ${batches.length}`);
+    name();
+    listen(more, "click", () => {
+      batch = (batch + 1) % batches.length;
+      swap(dreams, batches[batch]);
+      swap(reacted, batches[batch].map(() => new Set()));
+      current = 0;
+      hang();
+      name();
+      sound.click();
+    });
+    hint.after(more);
+  }
   return {
     open(key) {
       box.hidden = key !== "rooftop";

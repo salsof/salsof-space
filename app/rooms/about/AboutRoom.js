@@ -17,13 +17,13 @@ const stages = [
   { selector: ".vn-shop", pieces: pieces.narrow, query: "(max-width: 759px)", want: true }
 ];
 
-export default function AboutRoom() {
+export default function AboutRoom({ items }) {
   const section = useRef(null);
 
   useEffect(() => {
     const restore = pristine(section.current);
     const life = lifecycle();
-    createVanity(section.current, life, createCloset(life)).open("about");
+    createVanity(section.current, life, createCloset(life), items).open("about");
     const unsoft = watchSoft(section.current);
     const undress = watchDress(section.current, stages);
     return () => {
@@ -32,7 +32,7 @@ export default function AboutRoom() {
       undress();
       restore();
     };
-  }, []);
+  }, [items]);
 
   return <Markup root={section} />;
 }

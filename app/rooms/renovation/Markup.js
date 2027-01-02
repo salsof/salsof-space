@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-export default memo(function Markup({ root }) {
+export default memo(function Markup({ root, real }) {
   return (
     <section ref={root} id="renovation" aria-label="Renovation Room">
       <svg className="rv-defs" width="0" height="0" aria-hidden="true"><defs></defs></svg>
@@ -110,7 +110,7 @@ export default memo(function Markup({ root }) {
         <p className="rv-local">In this demo your notes stay on your own screen.</p>
       </div>
 
-      <p className="demo-note">Goals, projects and progress numbers are samples until I add my own.</p>
+      <p className="demo-note">{real ? "The blueprint plans and wall notes are samples until I add my own." : "Goals, projects and progress numbers are samples until I add my own."}</p>
       <dialog className="rv-plan" aria-label="Blueprint">
         <div className="rv-sheet">
           <div className="rv-paper"></div>

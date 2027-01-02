@@ -6,7 +6,7 @@ export default function Story({ drink, story }) {
   const Layout = drinks[drink].format === "card" ? FlipCard : Postcard;
   return (
     <>
-      <span className="sample">Sample story</span>
+      {!story.real && <span className="sample">Sample story</span>}
       <Layout drink={drink} title={story.title} text={story.beats.join(" ")} />
     </>
   );

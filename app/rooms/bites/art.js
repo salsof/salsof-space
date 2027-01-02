@@ -145,6 +145,8 @@ export function suitcase(stamps, fresh) {
   return `<path d="M232 70V36q0-22 24-22h88q24 0 24 22v34h-26V42q0-4-6-4h-72q-6 0-6 4v28z" fill="#4a2a20"/><rect x="14" y="62" width="572" height="286" rx="38" fill="#6f3f2e"/><rect x="26" y="72" width="548" height="266" rx="30" fill="#8a5a44"/><rect x="148" y="62" width="30" height="286" fill="#d98c99"/><rect x="422" y="62" width="30" height="286" fill="#d98c99"/>${[148, 422].map((x) => `<rect x="${x - 5}" y="66" width="40" height="18" rx="5" fill="#c99a57"/><rect x="${x - 5}" y="326" width="40" height="18" rx="5" fill="#c99a57"/>`).join("")}<path d="M26 118V102q0-30 30-30h16zM574 118V102q0-30-30-30h-16zM26 292v16q0 30 30 30h16zM574 292v16q0 30-30 30h-16z" fill="#c99a57"/>${stickers}`;
 }
 
-export function label(place) {
-  return `<p class="bt-city">${place.city}<em>sample</em></p><h4>${place.name}</h4><p class="bt-had">${place.dish}</p><p class="bt-story">${place.story}</p>${criteria.map((label, at) => `<div class="bt-score"><span>${label}</span><span role="img" aria-label="${place.scores[at]} out of 5 cups">${repeat(5, (n) => cup(n < place.scores[at]))}</span></div>`).join("")}`;
+export function label(city, place, real, page, total) {
+  if (!place) return `<p class="bt-city">${city}</p><h4>No bites noted here yet</h4>`;
+  const turner = total > 1 ? `<div class="bt-turn"><button type="button" data-find="${page - 1}" aria-label="Previous place"${page === 0 ? " disabled" : ""}>&#8249;</button><span>${page + 1} of ${total}</span><button type="button" data-find="${page + 1}" aria-label="Next place"${page === total - 1 ? " disabled" : ""}>&#8250;</button></div>` : "";
+  return `<p class="bt-city">${city}${real ? "" : "<em>sample</em>"}</p><h4>${place.name}</h4><p class="bt-had">${place.dish}</p><p class="bt-story">${place.story}</p>${criteria.map((label, at) => `<div class="bt-score"><span>${label}</span><span role="img" aria-label="${place.scores[at]} out of 5 cups">${repeat(5, (n) => cup(n < place.scores[at]))}</span></div>`).join("")}${turner}`;
 }

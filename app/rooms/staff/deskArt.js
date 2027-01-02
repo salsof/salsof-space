@@ -13,17 +13,15 @@ export const all = floors.flatMap((floor) => floor[2]);
 
 export const field = (name, label, type = "text", options = []) => ({ name, label, type, options });
 
-export const title = (label) => field("title", label);
+export const title = (label) => ({ ...field("title", label), max: 80 });
 
-export const story = (label) => field("story", label, "area");
+export const story = (label) => ({ ...field("story", label, "area"), max: 2000 });
 
-export const photo = (label = "Photo") => field("file", label, "image");
+export const photo = (label = "Photo") => field("photo", label, "image");
 
 export const day = field("date", "Date", "date");
 
 export const stars = field("rating", "Rating", "select", ["5 stars", "4 stars", "3 stars", "2 stars", "1 star"]);
-
-export const reach = field("reach", "Who can see it", "select", ["Public", "Private"]);
 
 export const room = (noun, fields, samples) => ({ noun, fields, samples });
 

@@ -3,6 +3,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { watchSoft } from "../../lib/soften";
+import { count as number } from "../../lib/text";
 import { places } from "./data";
 import { createTrip } from "./engine";
 import "./bites.css";
@@ -23,7 +24,14 @@ const dismiss = (event) => {
   if (event.target === event.currentTarget || event.target.closest(".bt-close")) event.currentTarget.close();
 };
 
-export default function BitesRoom() {
+const collect = (items) => ({
+  real: items.length > 0,
+  finds: Object.fromEntries(places.map((place) => [place.id, items.length
+    ? items.filter((item) => item.city === place.city).map((item) => ({ name: item.title, dish: item.dish || "", story: item.story || "", scores: [number(item.taste), number(item.vibes), number(item.photos)] }))
+    : [place]]))
+});
+
+export default function BitesRoom({ items }) {
   const section = useRef(null);
   const trip = useRef(null);
   const [riding, setRiding] = useState(false);
@@ -39,14 +47,14 @@ export default function BitesRoom() {
       line: (here, stamps) => setLine({ here, stamps: [...stamps] }),
       view: (next) => flushSync(() => setRiding(next)),
       tag: (html) => flushSync(() => setTag(html))
-    });
+    }, collect(items));
     trip.current = api;
     const unwatch = watchSoft(section.current);
     return () => {
       unwatch();
       api.destroy();
     };
-  }, []);
+  }, [items]);
 
   function send(event) {
     event.preventDefault();
@@ -89,7 +97,7 @@ export default function BitesRoom() {
         <p className="bt-count" aria-live="polite">{count}</p>
         <button type="button" className="bt-clear" onClick={() => trip.current.clear()}>Empty the suitcase</button>
       </div>
-      <p className="demo-note">All places, ratings and stories are sample data until I add my own.</p>
+      {!items.length && <p className="demo-note">All places, ratings and stories are sample data until I add my own.</p>}
       <dialog className="bt-tag-dialog" aria-label="Luggage tag" onClick={dismiss}>
         <div className="bt-tag">
           <svg className="bt-hole" viewBox="0 0 80 60" aria-hidden="true">

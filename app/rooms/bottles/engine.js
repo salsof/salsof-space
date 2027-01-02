@@ -1,8 +1,18 @@
 import { sound } from "../../lib/sound";
 import { kept } from "../../lib/kept";
+import { supabase } from "../../lib/supabase";
+import { lines, plain, pretty } from "../../lib/text";
 import { bottles, glass, cork, insideScroll, bottle, sea, curtain, sprig, props, clean, stage, letter, boxOf, gentle } from "./art";
 
-export function createSea(life) {
+const troubles = {
+  wait: "Too many tries on this bottle. Come back in a few minutes.",
+  gone: "This bottle has drifted away. Refresh the page.",
+  error: "The sea is quiet right now. Try again in a moment."
+};
+
+export function createSea(life, real) {
+  const groups = real || bottles;
+  const keyOf = (person) => person.id || person.name;
   const { setInterval, listen, cleanup } = life;
   const room = document.querySelector("#bottles");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,7 +33,7 @@ export function createSea(life) {
   <div class="bq-desk"></div>
   ${sprig}
   <div class="bq-row">
-    ${bottles.map(bottle).join("")}
+    ${groups.map(bottle).join("")}
     <button type="button" class="bq-bottle bq-empty" data-to="Salsof" aria-label="Write a message to Salsof">
       <span class="bq-figure">${glass()}${cork}</span>
       <span class="bq-tag">To: Salsof<small>write me one</small></span>
@@ -133,26 +143,54 @@ export function createSea(life) {
       <h3 id="bq-name">To: ${group.to}</h3>
       <p class="bq-which">Which one is you?</p>
       <div class="bq-names">
-        ${group.people.map((person) => `
-            <button type="button" class="bq-name" data-name="${person.name}">
+        ${group.people.map((person, at) => `
+            <button type="button" class="bq-name" data-at="${at}"${at > 3 ? " hidden" : ""}>
               <span class="bq-figure">${glass(insideScroll(person.ribbon))}${cork}</span>
               <span>${person.name}</span>
             </button>`).join("")}
       </div>
+      ${group.people.length > 4 ? `<button type="button" class="bq-back bq-next">More names</button>` : ""}
     </div>`, "ask");
     if (!shown) return;
     if (held) held.style.visibility = "hidden";
-    dialog.querySelectorAll(".bq-name").forEach((button) => {
+    const names = [...dialog.querySelectorAll(".bq-name")];
+    let page = 0;
+    const next = part(".bq-next");
+    if (next) {
+      listen(next, "click", () => {
+        page = (page + 1) % Math.ceil(names.length / 4);
+        names.forEach((name, at) => (name.hidden = Math.floor(at / 4) !== page));
+        sound.click();
+      });
+    }
+    names.forEach((button) => {
       const figure = button.querySelector(".bq-figure");
-      fly(from, figure).catch(() => {});
+      if (!button.hidden) fly(from, figure).catch(() => {});
       listen(button, "click", () => {
         sound.click();
-        pick(group.people.find((person) => person.name === button.dataset.name), group, boxOf(figure));
+        pick(group.people[Number(button.dataset.at)], group, boxOf(figure));
       });
     });
   }
+  async function check(person, guess) {
+    if (!person.id) return clean(guess) === person.answer ? "open" : "wrong";
+    try {
+      const { data, error } = await supabase.rpc("open_bottle", { bottle_id: person.id, guess });
+      if (error) return "error";
+      if (data.status === "open") {
+        person.message = lines(plain(data.story));
+        person.song = plain(data.song);
+        person.spotify = /spotify\.com\/(?:intl-\w+\/)?track\/([A-Za-z0-9]{22})/.exec(person.song)?.[1] || "";
+        if (person.spotify) person.song = `A song for ${person.name}`;
+        person.date = pretty(data.sent);
+      }
+      return data.status;
+    } catch {
+      return "error";
+    }
+  }
   function pick(person, group, from) {
-    if (opened.has(person.name)) unseal(person, from);
+    if (opened.has(keyOf(person)) && person.message) unseal(person, from);
     else ask(person, group, from);
   }
   async function ask(person, group, from) {
@@ -162,10 +200,10 @@ export function createSea(life) {
       <span class="bq-figure">${glass(insideScroll(person.ribbon))}${cork}</span>
       <h3 id="bq-name">For ${person.name}</h3>
       <label for="bq-answer">${person.question}</label>
-      <input id="bq-answer" type="text" autocomplete="off" maxlength="40" required>
+      <input id="bq-answer" type="text" autocomplete="off" maxlength="80" required>
       <button type="submit" class="bq-go">Open the bottle</button>
       <p class="bq-reply" aria-live="polite"></p>
-      <p class="bq-hint">Demo only: the answer is “${person.answer}”.</p>
+      ${person.id ? "" : `<p class="bq-hint">Demo only: the answer is “${person.answer}”.</p>`}
       ${group.people.length > 1 ? `<button type="button" class="bq-back">Not you? Back to the names</button>` : ""}
     </form>`, "ask");
     if (!shown) return;
@@ -184,7 +222,7 @@ export function createSea(life) {
     const wait = () => {
       clearInterval(ticker);
       const tick = () => {
-        const left = Math.ceil((locked.get(person.name) - Date.now()) / 1000);
+        const left = Math.ceil((locked.get(keyOf(person)) - Date.now()) / 1000);
         const resting = left > 0;
         input.disabled = resting;
         go.disabled = resting;
@@ -199,22 +237,36 @@ export function createSea(life) {
       ticker = setInterval(tick, 500);
     };
 
-    if (locked.get(person.name) > Date.now()) wait();
+    if (locked.get(keyOf(person)) > Date.now()) wait();
     else input.focus({ preventScroll: true });
 
-    listen(part("form"), "submit", (event) => {
+    let busy = false;
+    listen(part("form"), "submit", async (event) => {
       event.preventDefault();
-      if (locked.get(person.name) > Date.now()) return;
-      if (clean(input.value) === person.answer) {
-        tries.delete(person.name);
-        opened.add(person.name);
+      const key = keyOf(person);
+      if (busy || locked.get(key) > Date.now()) return;
+      const mine = run;
+      busy = true;
+      go.disabled = true;
+      if (person.id) reply.textContent = "Checking...";
+      const result = await check(person, input.value);
+      busy = false;
+      if (mine !== run) return;
+      go.disabled = false;
+      if (result === "open") {
+        tries.delete(key);
+        opened.add(key);
         go.disabled = true;
         input.blur();
         unseal(person, boxOf(figure));
         return;
       }
-      const count = (tries.get(person.name) ?? 0) + 1;
-      tries.set(person.name, count % 3);
+      if (result !== "wrong") {
+        reply.textContent = troubles[result] || troubles.error;
+        return;
+      }
+      const count = (tries.get(key) ?? 0) + 1;
+      tries.set(key, count % 3);
       sound.zoomOut();
       figure.animate(
         [0, -10, 9, -7, 5, -2, 0].map((angle) => ({ transform: `rotate(${angle}deg)` })),
@@ -222,7 +274,7 @@ export function createSea(life) {
       );
       input.select();
       if (count % 3 === 0) {
-        locked.set(person.name, Date.now() + 30000);
+        locked.set(key, Date.now() + 30000);
         wait();
       } else {
         reply.textContent = `Not quite. ${3 - count} ${3 - count === 1 ? "try" : "tries"} before a short pause.`;
@@ -360,7 +412,7 @@ export function createSea(life) {
     listen(button, "click", () => {
       if (dialog.open) return;
       sound.click();
-      const group = bottles.find((entry) => entry.to === button.dataset.to);
+      const group = groups.find((entry) => entry.to === button.dataset.to);
       if (!group) return write();
       const from = grab(group.to);
       if (group.people.length > 1) return choose(group, from);

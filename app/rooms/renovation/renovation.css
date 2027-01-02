@@ -1085,3 +1085,27 @@ svg [tabindex]:focus {
 svg [tabindex]:focus-visible {
   filter: drop-shadow(0 0 6px #e2b84f);
 }
+
+#renovation .rv-more {
+  display: block;
+  margin: 8px auto;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd25a;
+  color: #2f3b52;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#renovation .rv-block b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: .82em;
+  line-height: 1.15;
+}

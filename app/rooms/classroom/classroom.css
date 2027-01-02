@@ -976,3 +976,14 @@ svg [tabindex]:focus {
 svg [tabindex]:focus-visible {
   filter: drop-shadow(0 0 6px #e2b84f);
 }
+
+#classroom .cl-item[hidden] {
+  display: none;
+}
+
+#classroom .cl-picture img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}

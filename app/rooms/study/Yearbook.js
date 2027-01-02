@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { sound } from "../../lib/sound";
-import { stages } from "./data";
 import { turnPage } from "./motion";
 
-export default function Yearbook() {
+export default function Yearbook({ stages }) {
   const leaf = useRef(null);
   const [turn, setTurn] = useState({ page: 0, from: null, step: 0 });
 
@@ -28,13 +27,13 @@ export default function Yearbook() {
           {stages.map(([name, years, memory, photo], at) => (
             <article key={name} className={at === turn.page ? "st-sheet current" : "st-sheet"} aria-hidden={at !== turn.page}>
               <figure>
-                <img src={photo} alt="" />
+                {photo && <img src={photo} alt="" />}
                 <figcaption>{name}</figcaption>
               </figure>
               <div>
                 <p className="st-code">{years}</p>
                 <h4><span>{name}</span></h4>
-                <p className="st-school">School name soon</p>
+                {photo.startsWith("/demo/") && <p className="st-school">School name soon</p>}
                 <p>{memory}</p>
               </div>
             </article>

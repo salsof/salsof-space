@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { coraSay } from "../../lib/cora";
 import { sound } from "../../lib/sound";
+import { lines } from "../../lib/text";
 import { watchSoft } from "../../lib/soften";
 import Cup from "./Cup";
 import { drinks, places } from "./data";
@@ -29,7 +30,17 @@ const glide = (node) => node.scrollIntoView({ block: "nearest", behavior: calm()
 
 const shuffled = () => Object.fromEntries(Object.keys(drinks).sort(() => Math.random() - 0.5).map((key, at) => [key, places[at]]));
 
-export default function CafeRoom() {
+const waiting = { title: "Still brewing", beats: ["This cup is waiting for its story."], real: true };
+
+const brew = (items) => {
+  if (!items.length) return drinks;
+  return Object.fromEntries(Object.entries(drinks).map(([key, drink]) => {
+    const stories = items.filter((item) => item.drink === drink.name).map((item) => ({ title: item.title, beats: lines(item.story), real: true }));
+    return [key, { ...drink, stories: stories.length ? stories : [waiting] }];
+  }));
+};
+
+export default function CafeRoom({ items }) {
   const section = useRef(null);
   const brewing = useRef(null);
   const served = useRef(null);
@@ -73,7 +84,7 @@ export default function CafeRoom() {
   }, [order]);
 
   const serve = (key) => {
-    const drink = drinks[key];
+    const drink = brew(items)[key];
     const turn = turns.current[key] ?? 0;
     turns.current[key] = turn + 1;
     setChosen([]);

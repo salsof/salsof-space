@@ -3,7 +3,8 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { watchSoft } from "../../lib/soften";
-import { raw } from "./data";
+import { swap } from "../../lib/swap";
+import { raw, works } from "./data";
 import { Beads, Boxes, Kiln, Note, Shelf, Wheel, Wishes } from "./Dialogs";
 import { createStudio } from "./engine";
 
@@ -13,7 +14,11 @@ const Scene = memo(function Scene() {
 
 const first = { shape: "lump", tone: raw, motif: "plain", made: "", blank: undefined, count: null, tagged: "", tags: [], pots: null, worked: null, found: null, fresh: "", prize: "", opening: false };
 
-export default function Studio() {
+const shelve = (items) => items.length
+  ? items.filter((item) => item.kind !== "Journal page").map((item, at) => ({ art: works[at % works.length].art, title: item.title, note: item.line || "", story: item.story || "", photo: item.photo || "", real: true }))
+  : [...works];
+
+export default function Studio({ items }) {
   const section = useRef(null);
   const studio = useRef(null);
   const [words, setWords] = useState("Tap anything in the studio. The wheel is warm and ready.");
@@ -22,6 +27,7 @@ export default function Studio() {
   const api = () => studio.current;
 
   useEffect(() => {
+    const restore = swap(works, shelve(items));
     const made = createStudio(section.current, {
       say: setWords,
       set: (patch) => setView((old) => ({ ...old, ...patch })),
@@ -32,8 +38,9 @@ export default function Studio() {
     return () => {
       unwatch();
       made.destroy();
+      restore();
     };
-  }, []);
+  }, [items]);
 
   function retype(event) {
     setName(event.target.value);
@@ -52,7 +59,7 @@ export default function Studio() {
         <Scene />
       </div>
       <p className="cy-say" aria-live="polite">{words}</p>
-      <p className="demo-note">Works, stories and wishes are samples until I add my own.</p>
+      <p className="demo-note">{items.length ? "The shop story and wishes are samples until I add my own." : "Works, stories and wishes are samples until I add my own."}</p>
       <Wheel view={view} api={api} />
       <Beads view={view} api={api} name={name} onName={retype} onTie={tie} />
       <Shelf view={view} api={api} />
