@@ -126,7 +126,7 @@
   }
 }
 
-.dk-note {
+.dk-top .dk-note {
   flex: 1;
   overflow: hidden;
   font-size: 11px;
@@ -828,7 +828,7 @@
 }
 
 @media (max-width: 860px) {
-  .dk-note {
+  .dk-top .dk-note {
     visibility: hidden;
   }
 
@@ -911,6 +911,11 @@ header:where(.dk-top) {
   color: #5a3a32;
 }
 
-:where(:root[data-theme="night"]) header:where(.dk-top) {
+:root[data-theme="night"] .dk-top {
   color: #fff6e8;
+  background: rgb(36 43 84 / .96);
+}
+
+:root[data-theme="night"] .dk-top .dk-note {
+  color: #d9d3ee;
 }

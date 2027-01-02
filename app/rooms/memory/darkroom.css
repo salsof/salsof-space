@@ -841,23 +841,14 @@ svg [tabindex]:focus-visible {
   filter: drop-shadow(0 0 6px #e2b84f);
 }
 
-.dk-note {
-  flex: 1;
-  overflow: hidden;
+[data-name="booth"] .dk-note {
   font-size: 11px;
+  line-height: 1.5;
   color: var(--soft);
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .dk-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-@media (max-width: 860px) {
-  .dk-note {
-    visibility: hidden;
-  }
 }
