@@ -70,13 +70,13 @@ export function Certificate({ item }) {
       <text x="200" y="184" fontSize="16">{item.line}</text>
       <text x="200" y="204" fontSize="18">{item.event}</text>
       <text x="112" y="240" fontSize="13">{item.date}</text>
-      <text x="290" y="240" fontSize="13">Sample Committee</text>
-      <text x="200" y="260" fontSize="6">Sample only. Not a real award. You found the tiny line, nice eyes!</text></g>
+      {!item.id && <text x="290" y="240" fontSize="13">Sample Committee</text>}
+      <text x="200" y="260" fontSize={item.id ? 8 : 6}>{item.id ? "Drawn for Salsof Space, not the official certificate." : "Sample only. Not a real award. You found the tiny line, nice eyes!"}</text></g>
       <g><path d="M188 226l-8 28 12-5 8 9 8-9 12 5-8-28z" fill={tone("#8e2b45")}/>
       <circle cx="200" cy="228" r="16" fill={tone("#e2b85f")}/>
       <circle cx="200" cy="228" r="10" fill={tone("#f4dfae")}/></g>
-      <g transform="rotate(-18 330 74)"><rect x="296" y="62" width="70" height="24" rx="6" fill={tone("#a8324e")}/>
-      <text x="331" y="80" textAnchor="middle" fontFamily="Gaegu" fontSize="16" fill="#fff">SAMPLE</text></g>
+      {!item.id && <g transform="rotate(-18 330 74)"><rect x="296" y="62" width="70" height="24" rx="6" fill={tone("#a8324e")}/>
+      <text x="331" y="80" textAnchor="middle" fontFamily="Gaegu" fontSize="16" fill="#fff">SAMPLE</text></g>}
     </svg>
   );
 }
