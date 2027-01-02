@@ -9,7 +9,7 @@ import "./cora.css";
 const poses = { sit: "cora-body", tilt: "cora-tilt", run: "cora-jump", sleep: "cora-sleep" };
 const hearts = [0, 1, 2, 3];
 
-export default function Cora({ greeting }) {
+export default function Cora({ greeting, still, tucked, onVisit }) {
   const [pose, setPose] = useState("sit");
   const [bubble, setBubble] = useState("");
   const [screen, setScreen] = useState(null);
@@ -19,6 +19,9 @@ export default function Cora({ greeting }) {
   const fed = useRef(0);
   const timers = useRef({ speech: 0, pose: 0, idle: 0, barks: 0, asleep: false });
   const chatOpen = useRef(false);
+  const petButton = useRef(null);
+  const options = useRef(null);
+  const focusChoice = useRef(false);
   chatOpen.current = screen !== null;
 
   const say = useCallback((text, time = 2600) => {
@@ -66,9 +69,13 @@ export default function Cora({ greeting }) {
     events.forEach((type) => addEventListener(type, wake, { passive: true, capture: type === "scroll" }));
     addEventListener("pointerdown", outside, { passive: true });
     wake();
-    act("run", 700);
-    setJumps((count) => count + 1);
-    const hello = setTimeout(() => say(greeting, 3200), 720);
+    let hello = 0;
+    if (still) say(greeting, 4500);
+    else {
+      act("run", 700);
+      setJumps((count) => count + 1);
+      hello = setTimeout(() => say(greeting, 3200), 720);
+    }
     return () => {
       events.forEach((type) => removeEventListener(type, wake, { capture: type === "scroll" }));
       removeEventListener("pointerdown", outside);
@@ -77,7 +84,7 @@ export default function Cora({ greeting }) {
       clearTimeout(state.pose);
       clearTimeout(state.idle);
     };
-  }, [act, greeting, say, wake]);
+  }, [act, greeting, say, still, wake]);
 
   useEffect(() => {
     let hello = 0;
@@ -90,10 +97,18 @@ export default function Cora({ greeting }) {
       clearTimeout(hello);
       hello = setTimeout(() => say(greeting, 3200), 720);
     };
+    const peek = () => {
+      wake();
+      act("tilt", 1800);
+      setBubble("");
+      setScreen(null);
+    };
+    addEventListener("salsof-cora-peek", peek);
     addEventListener("salsof-cora-say", speak);
     addEventListener("salsof-cora-greet", greet);
     return () => {
       clearTimeout(hello);
+      removeEventListener("salsof-cora-peek", peek);
       removeEventListener("salsof-cora-say", speak);
       removeEventListener("salsof-cora-greet", greet);
     };
@@ -110,13 +125,24 @@ export default function Cora({ greeting }) {
     return () => removeEventListener("keydown", escape, true);
   }, [screen]);
 
+  useEffect(() => {
+    if (!screen || !focusChoice.current) return;
+    focusChoice.current = false;
+    options.current.querySelector("button").focus();
+  }, [screen]);
+
   const open = (next) => {
     wake();
     sound.click();
     setScreen(next);
   };
 
-  const pet = () => {
+  const close = () => {
+    setScreen(null);
+    petButton.current.focus({ preventScroll: true });
+  };
+
+  const pet = (event) => {
     wake();
     act("tilt", 1600);
     sound.bark();
@@ -126,6 +152,7 @@ export default function Cora({ greeting }) {
       return;
     }
     setBubble("");
+    focusChoice.current = event.detail === 0;
     setScreen({ name: "menu", text: "Hehe, that tickles! Hi, nice to meet you. I'm Cora, your guide around here." });
   };
 
@@ -149,7 +176,9 @@ export default function Cora({ greeting }) {
   const visit = (key) => {
     wake();
     sound.click();
-    location.assign(roomUrl(key));
+    if (!onVisit) return location.assign(roomUrl(key));
+    setScreen(null);
+    onVisit(key);
   };
 
   const back = { label: "Back", run: () => open({ name: "menu", text: "Anything else I can help with?" }), tone: "quiet" };
@@ -212,10 +241,10 @@ export default function Cora({ greeting }) {
           <header>
             <img src="/demo/img/cora-face.webp" alt="" />
             <strong>Cora</strong>
-            <button id="chat-close" type="button" aria-label="Close chat" onClick={() => setScreen(null)}>&#10005;</button>
+            <button id="chat-close" type="button" aria-label="Close chat" onClick={close}>&#10005;</button>
           </header>
           <p id="chat-text" aria-live="polite">{chat.text}</p>
-          <div id="chat-options">
+          <div id="chat-options" ref={options}>
             {chat.links?.map(({ label, value, href }) => (
               <a key={label} href={href} target="_blank" rel="noopener">
                 <strong>{label}</strong>
@@ -228,9 +257,9 @@ export default function Cora({ greeting }) {
           </div>
         </section>
       )}
-      <div id="cora" data-pose={pose} className={jumps ? (jumps % 2 ? "jump" : "jump again") : undefined}>
+      <div id="cora" data-pose={pose} className={[jumps && (jumps % 2 ? "jump" : "jump again"), tucked && "tucked"].filter(Boolean).join(" ") || undefined}>
         {bubble && <span id="bubble" aria-live="polite">{bubble}</span>}
-        <button id="pet" type="button" aria-label="Pet Cora" onClick={pet}>
+        <button id="pet" type="button" aria-label="Pet Cora" ref={petButton} onClick={pet}>
           <img id="cora-tail" src="/demo/img/cora-tail.webp" alt="" hidden={pose !== "sit"} />
           <img id="cora-image" src={`/demo/img/${poses[pose]}.webp`} alt="" />
         </button>

@@ -1,3 +1,11 @@
+import { beforePaint } from "./hotel/arrival";
+import Hotel from "./hotel/Hotel";
+
 export default function Home() {
-  return <h1>Salsof Space</h1>;
+  return (
+    <>
+      <Hotel />
+      <script dangerouslySetInnerHTML={{ __html: beforePaint }} />
+    </>
+  );
 }

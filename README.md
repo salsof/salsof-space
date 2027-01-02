@@ -36,7 +36,7 @@ Next.js, JavaScript, and plain CSS. Supabase will come next.
 
 ## Status
 
-Work in progress. All rooms now run in React, and some letters and stories are still sample content.
+Work in progress. The hotel and all rooms now run in React, and some letters and stories are still sample content.
 
 ## Run it locally
 

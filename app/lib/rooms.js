@@ -142,4 +142,4 @@ export const roomUrl = (key) => `/rooms/${key}`;
 
 export const thumbnail = (key) => `/demo/img/${rooms[key].thumb || `${key}-peek`}.webp`;
 
-export const hotelUrl = (key) => `/demo/index.html#at=${key}`;
+export const hotelUrl = (key) => `/#at=${key}`;
