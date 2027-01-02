@@ -1,12 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { sound } from "../../lib/sound";
-import { projects } from "./data";
 import Model from "./Model";
 import { fadeOut, flyBack, flyIn, stopAll, unveil } from "./motion";
 
-export default function ProjectViewer({ view, items, onNext, onClose }) {
+export default function ProjectViewer({ projects, view, items, onNext, onClose }) {
   const dialog = useRef(null);
   const run = useRef(0);
 
@@ -37,7 +36,7 @@ export default function ProjectViewer({ view, items, onNext, onClose }) {
       unveil(node, 560);
     } else {
       node.scrollTop = 0;
-      node.querySelector(".ws-next").focus({ preventScroll: true });
+      node.querySelector(".ws-next")?.focus({ preventScroll: true });
       unveil(node, 80);
     }
     return () => stopAll(node);
@@ -85,7 +84,7 @@ export default function ProjectViewer({ view, items, onNext, onClose }) {
       onClose={() => !dialog.current.open && view && onClose()}
       onClick={(event) => event.target.matches(".ws-dialog, .ws-stage, .ws-view") && dismiss()}
     >
-      {view && <Sheet key={view.id} project={projects[view.index]} onLeave={leave} onNext={next} />}
+      {view && <Sheet key={view.id} project={projects[view.index]} onLeave={leave} onNext={projects.length > 1 ? next : null} />}
     </dialog>
   );
 }
@@ -121,19 +120,26 @@ function Sheet({ project, onLeave, onNext }) {
             {project.stack.map((tool) => <span key={tool}>{tool}</span>)}
             {project.sample && <span className="sample">Sample</span>}
           </p>
-          <h4>The problem</h4>
-          <p>{project.problem}</p>
-          <h4>What I built</h4>
-          <p>{project.solution}</p>
-          <h4>My role and team</h4>
-          <p>{project.role}</p>
-          <p className="ws-links">
-            <button type="button" disabled>Demo soon</button>
-            <button type="button" disabled>GitHub soon</button>
-          </p>
+          {[["The problem", project.problem], ["What I built", project.solution], ["My role and team", project.role]]
+            .filter(([, text]) => text)
+            .map(([heading, text]) => (
+              <Fragment key={heading}>
+                <h4>{heading}</h4>
+                <p>{text}</p>
+              </Fragment>
+            ))}
+          {(project.demo || project.github) && (
+            <p className="ws-links">
+              {[["Open demo", project.demo], ["GitHub", project.github]]
+                .filter(([, url]) => url)
+                .map(([label, url]) => (
+                  <a key={label} href={url} target="_blank" rel="noopener noreferrer" onClick={() => sound.click()}>{label}</a>
+                ))}
+            </p>
+          )}
         </article>
       </div>
-      <button type="button" className="ws-next" onClick={onNext}>Next model</button>
+      {onNext && <button type="button" className="ws-next" onClick={onNext}>Next model</button>}
     </>
   );
 }

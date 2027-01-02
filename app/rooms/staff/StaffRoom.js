@@ -6,6 +6,7 @@ import { lifecycle } from "../../lib/lifecycle";
 import { pristine } from "../../lib/pristine";
 import { watchSoft } from "../../lib/soften";
 import { createCloset } from "../../lib/closet/engine";
+import { isOwner } from "../../lib/owner";
 import { goRoom, leaveRoom } from "../../lib/go";
 import { createDesk } from "./desk";
 import { createGarden } from "./garden";
@@ -31,7 +32,14 @@ export default function StaffRoom() {
     garden.open("staff");
     const unsoft = [watchSoft(section.current)];
     const undress = watchDress(section.current, stages);
+    let mounted = true;
+    if (location.hash === "#desk") isOwner().then((owner) => {
+      if (!mounted) return;
+      history.replaceState(history.state, "", location.pathname);
+      if (owner) desk.open();
+    });
     return () => {
+      mounted = false;
       life.end();
       unsoft.forEach((stop) => stop());
       undress();

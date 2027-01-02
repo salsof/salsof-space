@@ -1,3 +1,4 @@
+import { isOwner, signIn, signOut } from "../../lib/owner";
 import { sound } from "../../lib/sound";
 import { gold, white, shade, leaf, deep, places, names, sample, replay } from "./gardenArt";
 
@@ -417,13 +418,41 @@ export function createGarden(life, Desk, goRoom, leaveRoom) {
     card.replaceChildren();
     if (asking) {
       card.append(el("h3", "", "And who might you be?"), el("p", "", "Cora checks every name at the gate."));
-      const form = el("div", "st-login");
-      [["Email", "owner email"], ["Password", "••••••••••"]].forEach(([label, value]) => {
-        const row = el("div", "st-field");
-        row.append(el("span", "", label), el("b", "", value));
+      const form = el("form", "st-login");
+      const [email, password] = [["email", "Email", "username"], ["password", "Password", "current-password"]].map(([type, label, fill]) => {
+        const row = el("label", "st-field");
+        const input = el("input");
+        input.type = type;
+        input.required = true;
+        input.autocomplete = fill;
+        row.append(el("span", "", label), input);
         form.append(row);
+        return input;
       });
-      card.append(form, press("Sign in (demo)", "st-main", () => enterGarden(card, stage)), el("small", "", "Demo only, nothing to type. Real sign in arrives with the server."));
+      const wrong = el("p", "st-wrong");
+      wrong.setAttribute("role", "alert");
+      const send = el("button", "st-main", "Sign in");
+      send.type = "submit";
+      const peek = press("Just peeking", "st-soft", () => enterGarden(card, stage));
+      const row = el("div", "st-row");
+      row.append(send, peek);
+      form.append(wrong, row);
+      card.append(form, el("small", "", "Only the owner can sign in. Peeking shows sample data."));
+      listen(form, "submit", async (event) => {
+        event.preventDefault();
+        if (send.disabled) return;
+        send.disabled = peek.disabled = true;
+        wrong.textContent = "";
+        const problem = await signIn(email.value.trim(), password.value);
+        if (!form.isConnected || stage.classList.contains("open")) return;
+        if (!problem) return enterGarden(card, stage);
+        send.disabled = peek.disabled = false;
+        wrong.textContent = problem;
+        sound.bark();
+      });
+      isOwner().then((owner) => {
+        if (owner && form.isConnected && !stage.classList.contains("open")) enterGarden(card, stage);
+      });
       return;
     }
     if (found) {
@@ -459,7 +488,7 @@ export function createGarden(life, Desk, goRoom, leaveRoom) {
     card.append(row);
   }
   function enterGarden(card, stage) {
-    card.querySelector("button").disabled = true;
+    card.querySelectorAll("button").forEach((button) => (button.disabled = true));
     stage.classList.add("open");
     sound.swish();
     const arrive = () => {
@@ -480,6 +509,7 @@ export function createGarden(life, Desk, goRoom, leaveRoom) {
     panel.hidden = true;
     const foot = el("div", "st-foot");
     foot.append(el("small", "", "Sample data. Anything you add stays in this browser only."), press("Lock the garden", "st-soft", () => {
+      signOut();
       inside = false;
       found = true;
       visit("salsof-staff-open", "no");

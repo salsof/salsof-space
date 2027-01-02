@@ -343,14 +343,14 @@
     gap: 10px;
     margin-top: 16px;
 
-    & button {
+    & a {
       padding: 8px 16px;
       border-radius: 99px;
       background: var(--dusk);
       color: var(--navy);
       font-size: 12px;
       font-weight: 600;
-      opacity: .75;
+      text-decoration: none;
     }
   }
 

@@ -3,13 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { soften } from "../../lib/soften";
 import { sound } from "../../lib/sound";
-import { projects } from "./data";
 import Model from "./Model";
 import ProjectViewer from "./ProjectViewer";
 import Tools from "./Tools";
 import "./workshop.css";
 
-export default function WorkshopRoom() {
+export default function WorkshopRoom({ projects }) {
   const section = useRef(null);
   const items = useRef([]);
   const serial = useRef(0);
@@ -53,7 +52,7 @@ export default function WorkshopRoom() {
             <div key={`${perShelf}-${start}`} className="ws-shelf">
               {projects.slice(start, start + perShelf).map((project, at) => (
                 <button
-                  key={project.name}
+                  key={project.id ?? project.name}
                   type="button"
                   className="ws-item"
                   aria-label={`Open ${project.name}`}
@@ -70,8 +69,8 @@ export default function WorkshopRoom() {
           ))}
         </div>
       </div>
-      <p className="demo-note">Salsof Space text is a draft. The other five projects are made-up samples.</p>
-      <ProjectViewer view={view} items={items} onNext={show} onClose={() => setView(null)} />
+      {projects.some((project) => project.sample) && <p className="demo-note">Salsof Space text is a draft. The other five projects are made-up samples.</p>}
+      <ProjectViewer projects={projects} view={view} items={items} onNext={show} onClose={() => setView(null)} />
     </section>
   );
 }

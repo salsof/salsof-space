@@ -1,4 +1,10 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { goRoom } from "../../lib/go";
+import { isOwner, signOut } from "../../lib/owner";
+import { supabase } from "../../lib/supabase";
+import Model from "../workshop/Model";
+import { shapes, purposes } from "../workshop/data";
 import { sound } from "../../lib/sound";
 import { floors, all, field, title, story, photo, day, stars, reach, room, folder, apps, floorTone, floorMark, wallpaper, windows, name, bows, boxes } from "./deskArt";
 
@@ -9,7 +15,17 @@ export function createDesk(life, Closet, Staff) {
     cafe: room("menu item", [title("Drink or snack"), field("kind", "Category", "select", ["Coffee", "Not coffee", "Snack"]), story("The story this order unlocks"), photo()], [["Iced matcha", { kind: "Not coffee", story: "Sample story about a slow afternoon." }], ["Butter croissant", { kind: "Snack", story: "Sample story about late breakfasts." }]]),
     lobby: room("notice", [title("Headline"), story("Message"), photo()], [["Welcome to Salsof Space", { story: "Sample notice on the front desk." }]]),
     study: room("course", [title("Course name"), field("kind", "Semester", "select", ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6", "Semester 7", "Semester 8"]), story("What I learned"), field("file", "Notes (PDF)", "pdf")], [["Sample course", { kind: "Semester 5", story: "Sample notes from class." }]]),
-    workshop: room("project", [title("Project name"), field("problem", "The problem", "area"), story("The solution"), field("link", "Demo link", "url"), photo("Cover")], [["Sample project one", { problem: "Sample problem.", story: "Sample solution." }], ["Sample project two", { problem: "Sample problem.", story: "Sample solution." }]]),
+    workshop: room("project", [
+      { ...title("Project name"), max: 40 },
+      field("shape", "Model on the shelf", "select", shapes),
+      field("purpose", "Kind", "select", purposes),
+      { ...field("stack", "Tools used, separated by commas"), max: 80 },
+      { ...field("problem", "The problem", "area"), max: 600 },
+      { ...field("solution", "What I built", "area"), max: 600 },
+      { ...field("role", "My role and team", "area"), max: 600 },
+      { ...field("demo", "Demo link", "url"), max: 300 },
+      { ...field("github", "GitHub link", "url"), max: 300 }
+    ], [["Sample project one", { problem: "Sample problem.", solution: "Sample solution." }], ["Sample project two", { problem: "Sample problem.", solution: "Sample solution." }]]),
     team: room("lanyard", [title("Organisation"), field("role", "Role"), field("period", "Period"), story("Story"), photo("Logo")], [["Sample organisation", { role: "Staff", period: "2026", story: "Sample story about the team." }]]),
     screening: room("film", [title("Title"), field("kind", "Kind", "select", ["Film", "Series"]), stars, story("What stayed with me"), photo("Poster")], [["Sample film", { kind: "Film", rating: "4 stars", story: "Sample thought after the credits." }]]),
     reading: room("book", [title("Book title"), field("author", "Author"), field("kind", "Shelf", "select", ["Reading now", "Finished", "Wishlist", "My writing"]), story("What I took from it"), photo("Cover")], [["Sample book", { author: "Sample author", kind: "Reading now", story: "Sample takeaway." }]]),
@@ -76,7 +92,7 @@ export function createDesk(life, Closet, Staff) {
   host.setAttribute("aria-modal", "true");
   host.setAttribute("aria-label", "Salsof Desk admin panel");
   host.innerHTML = `<div class="dk-wall">${wallpaper()}</div>
-  <header class="dk-top"><b>Salsof Desk</b><span class="dk-note">Demo: changes stay in this browser and are not on the public site yet</span><span class="dk-clock"></span><button type="button" class="dk-lock">Back to the garden</button></header>
+  <header class="dk-top"><b>Salsof Desk</b><span class="dk-note">Demo: changes stay in this browser and are not on the public site yet</span><span class="dk-clock"></span><button type="button" class="dk-out" hidden>Sign out</button><button type="button" class="dk-lock">Back to the garden</button></header>
   <div class="dk-desktop"><nav class="dk-icons" aria-label="Folders and apps"></nav><section class="dk-widgets" aria-label="Today"></section></div>
   <div class="dk-windows"></div>
   <img class="dk-guard" src="/demo/img/cora-staff-guard-body.webp" alt="">
@@ -99,7 +115,69 @@ export function createDesk(life, Closet, Staff) {
     if (!keep("salsof-desk", data)) toast("This browser is full or blocks saving. The change stays until you reload.");
     widgets();
   };
-  const filled = (key) => data.items[key].some((item) => !item.sample && item.live);
+  let mine = null;
+  let checks = 0;
+  const things = (key) => (key === "workshop" && mine ? mine : data.items[key]);
+  const filled = (key) => things(key).some((item) => !item.sample && !item.starter && item.live);
+  const fromRow = (row) => ({ id: row.id, title: row.name, shape: row.shape, purpose: row.purpose, stack: row.stack.join(", "), problem: row.problem, solution: row.solution, role: row.role, demo: row.demo_url, github: row.github_url, live: row.published, starter: row.starter, sample: false });
+  async function pull() {
+    const answer = await supabase.from("projects").select("*").order("starter", { ascending: false }).order("created_at", { ascending: false });
+    if (answer.error) return false;
+    mine = answer.data.map(fromRow);
+    return true;
+  }
+  const web = (value) => {
+    const text = (value || "").trim();
+    if (!text) return "";
+    const full = /^[a-z][a-z0-9+.-]*:/i.test(text) ? text : `https://${text}`;
+    return /^https?:\/\/[^\s]+\.[^\s]+$/i.test(full) ? full : null;
+  };
+  async function publish(draft, found, live) {
+    const demo = web(draft.demo);
+    const github = web(draft.github);
+    if (demo === null || github === null) return "That link does not look right. Try one that starts with https://";
+    const row = {
+      name: draft.title,
+      shape: draft.shape,
+      purpose: draft.purpose,
+      stack: [...new Set((draft.stack || "").split(",").map((tool) => tool.trim()).filter(Boolean))],
+      problem: draft.problem || "",
+      solution: draft.solution || "",
+      role: draft.role || "",
+      demo_url: demo,
+      github_url: github,
+      published: live
+    };
+    const table = supabase.from("projects");
+    const answer = await (found ? table.update(row).eq("id", found.id) : table.insert(row)).select();
+    if (answer.error || !answer.data.length) return "Could not save. Check your connection or sign in again.";
+    await pull();
+    return "";
+  }
+  async function remove(id) {
+    const answer = await supabase.from("projects").delete().eq("id", id).select();
+    if (answer.error || !answer.data.length) return "Could not delete. Check your connection or sign in again.";
+    await pull();
+    return "";
+  }
+  function refresh() {
+    part(".dk-note").textContent = mine ? "Workshop saves to your live site. Other folders are still a demo in this browser." : "Demo: changes stay in this browser and are not on the public site yet";
+    part(".dk-out").hidden = !mine;
+    widgets();
+    floors.forEach(([id]) => {
+      const entry = windows.get(id);
+      if (entry && entry.key === "workshop" && !entry.main.querySelector("form")) openFloor(id, entry.key);
+    });
+  }
+  async function connect() {
+    const turn = ++checks;
+    const owner = await isOwner();
+    const ready = owner === true && (await pull());
+    if (turn !== checks) return;
+    if (!ready) mine = null;
+    refresh();
+    if (owner === null || (owner && !ready)) toast("Cannot reach the database. Showing the demo.");
+  }
   const notes = () => {
     const real = read("salsof-reno-notes", []).map((note, index) => ({ who: note.who, words: note.words, index }));
     const samples = [["Sample visitor", "Sample idea: add a tiny library cat."], ["Another visitor", "Sample idea: a rainy day mode."]]
@@ -229,7 +307,7 @@ export function createDesk(life, Closet, Staff) {
   function shelf(entry, floorId) {
     const key = entry.key;
     const { noun } = schema[key];
-    const list = data.items[key];
+    const list = things(key);
     const head = el("div", "dk-head");
     const words = el("div");
     words.append(el("h3", "", name(key)), el("p", "", `${list.filter((item) => item.live).length} live, ${list.filter((item) => !item.live).length} draft`));
@@ -254,11 +332,17 @@ export function createDesk(life, Closet, Staff) {
       chips.append(chip(item.live ? "Live" : "Draft", item.live ? "green" : "gold"));
       if (item.reach) chips.append(chip(item.reach, item.reach === "Private" ? "rose" : "blue"));
       if (item.sample) chips.append(chip("Sample", "plain"));
-      info.append(el("b", "", item.title), el("span", "", [item.kind, item.role, item.author, item.artist, item.city, item.date].filter(Boolean).join(" · ")), chips);
+      info.append(el("b", "", item.title), el("span", "", [item.kind, item.purpose, item.purpose ? "" : item.role, item.author, item.artist, item.city, item.date].filter(Boolean).join(" · ")), chips);
       const acts = el("div", "dk-acts");
-      acts.append(press("Edit", "dk-soft", () => openFloor(floorId, key, item.id)), press("Delete", "dk-soft", () => confirm(entry.shell, `Delete “${item.title}”?`, "Delete", () => {
-        data.items[key] = data.items[key].filter((other) => other.id !== item.id);
-        save();
+      acts.append(press("Edit", "dk-soft", () => openFloor(floorId, key, item.id)), press("Delete", "dk-soft", () => confirm(entry.shell, `Delete “${item.title}”?`, "Delete", async () => {
+        if (key === "workshop" && mine) {
+          const problem = await remove(item.id);
+          if (problem) return toast(problem);
+          widgets();
+        } else {
+          data.items[key] = data.items[key].filter((other) => other.id !== item.id);
+          save();
+        }
         openFloor(floorId, key);
         toast("Deleted.");
       })));
@@ -323,6 +407,11 @@ export function createDesk(life, Closet, Staff) {
   function preview(spot, key, draft) {
     spot.replaceChildren(el("small", "", `Preview in ${name(key)}`));
     const card = el("div", "dk-preview");
+    if (draft.shape) {
+      const maket = el("div", "dk-maket");
+      maket.innerHTML = renderToStaticMarkup(createElement(Model, { shape: draft.shape }));
+      card.append(maket);
+    }
     if (draft.file?.url) {
       const img = el("img");
       img.src = draft.file.url;
@@ -330,9 +419,9 @@ export function createDesk(life, Closet, Staff) {
       card.append(img);
     }
     card.append(el("h4", "", draft.title || `Untitled ${schema[key].noun}`));
-    const line = [draft.kind, draft.role, draft.author, draft.artist, draft.city, draft.period, draft.date, draft.rating].filter(Boolean).join(" · ");
+    const line = [draft.kind, draft.purpose, draft.purpose ? "" : draft.role, draft.author, draft.artist, draft.city, draft.period, draft.date, draft.rating].filter(Boolean).join(" · ");
     if (line) card.append(el("em", "", line));
-    [draft.problem, draft.question, draft.story].filter(Boolean).forEach((text) => card.append(el("p", "", text)));
+    [draft.problem, draft.solution, draft.question, draft.story].filter(Boolean).forEach((text) => card.append(el("p", "", text)));
     if (draft.link) card.append(el("em", "", draft.link));
     if (draft.file && !draft.file.url) card.append(el("em", "", draft.file.name));
     spot.append(card);
@@ -340,9 +429,9 @@ export function createDesk(life, Closet, Staff) {
   function editor(entry, floorId, id) {
     const key = entry.key;
     const { noun, fields } = schema[key];
-    const found = data.items[key].find((item) => item.id === id);
+    const found = things(key).find((item) => item.id === id);
     const draft = found ? { ...found } : {};
-    fields.forEach((spec) => spec.type === "select" && (draft[spec.name] ||= spec.options[0]));
+    fields.forEach((spec) => spec.type === "select" && (draft[spec.name] ||= [spec.options[0]].flat()[0]));
     const form = el("form", "dk-form");
     const side = el("div", "dk-look");
     const changed = () => preview(side, key, draft);
@@ -354,11 +443,12 @@ export function createDesk(life, Closet, Staff) {
         return form.append(row);
       }
       const input = el(spec.type === "area" || spec.type === "long" ? "textarea" : spec.type === "select" ? "select" : "input");
-      if (spec.type === "select") input.append(...spec.options.map((option) => new Option(option, option)));
+      if (spec.type === "select") input.append(...spec.options.map((option) => [option].flat()).map(([value, label = value]) => new Option(label, value)));
       else if (spec.type !== "area" && spec.type !== "long") input.type = spec.type;
       if (spec.type === "area") input.rows = 3;
       if (spec.type === "long") input.rows = 9;
       input.name = spec.name;
+      if (spec.max) input.maxLength = spec.max;
       input.value = draft[spec.name] || "";
       input.setAttribute("aria-label", spec.label);
       listen(input, "input", () => {
@@ -369,10 +459,22 @@ export function createDesk(life, Closet, Staff) {
       form.append(row);
     });
     if (key === "bottles") form.append(el("p", "dk-hint", "The secret answer is set later, once the real server can keep it safe."));
-    const put = (live) => {
+    let busy = false;
+    const put = async (live) => {
+      if (busy) return;
       if (!draft.title) {
         toast("Give it a title first.");
         return form.querySelector("[name=title]").focus();
+      }
+      if (key === "workshop" && mine) {
+        busy = true;
+        const problem = await publish(draft, found, live);
+        busy = false;
+        if (problem) return toast(problem);
+        (live ? sound.cheer : sound.ding)();
+        widgets();
+        openFloor(floorId, key);
+        return toast(live ? "Published. It is on your site now." : "Saved as a draft.");
       }
       const item = { ...draft, id: found?.id || `${key}-${Date.now()}`, live, sample: false };
       data.items[key] = found ? data.items[key].map((other) => (other.id === item.id ? item : other)) : [item, ...data.items[key]];
@@ -618,8 +720,18 @@ export function createDesk(life, Closet, Staff) {
     tick();
     clockTimer = setInterval(tick, 20000);
     part(".dk-lock").focus({ preventScroll: true });
+    connect();
   }
   listen(part(".dk-lock"), "click", close);
+  listen(part(".dk-out"), "click", async () => {
+    sound.click();
+    checks += 1;
+    await signOut();
+    windows.forEach((entry, id) => shut(id));
+    mine = null;
+    refresh();
+    toast("Signed out. This is the demo now.");
+  });
   listen(document, "keydown", (event) => {
     if (event.key !== "Escape" || host.hidden) return;
     event.stopImmediatePropagation();

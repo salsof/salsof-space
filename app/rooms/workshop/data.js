@@ -1,5 +1,5 @@
 export const projects = [
-  { name: "Salsof Space", shape: "hotel", purpose: "Personal project", sample: false, stack: ["HTML", "CSS", "JavaScript"],
+  { name: "Salsof Space", shape: "hotel", purpose: "Personal project", sample: false, stack: ["Next.js", "React", "Supabase"], github: "https://github.com/salsof/salsof-space",
     problem: "A portfolio that reads like a CV pasted on a website does not show who I am.",
     solution: "A little hotel where every window opens into one side of me, with Cora the corgi as the guide.",
     role: "Concept, art direction and every decision. Built solo, coding with AI help." },
@@ -24,3 +24,7 @@ export const projects = [
     solution: "A sample solver that arranges the load and shows the order to place it.",
     role: "Sample role: algorithm and testing, in a team of three." }
 ];
+
+export const shapes = [["hotel", "Hotel"], ["cafes", "Cafe"], ["board", "Board"], ["plant", "Plant"], ["buddy", "Study buddy"], ["parcel", "Parcel"]];
+
+export const purposes = ["Personal project", "Coursework", "Competition", "Organization", "Internship"];

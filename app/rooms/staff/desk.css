@@ -152,6 +152,15 @@
   font-weight: 600;
 }
 
+#desk .dk-out {
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .dk-desktop {
   position: absolute;
   inset: 47px 0 58px;
@@ -709,6 +718,12 @@
   }
 }
 
+.dk-maket svg {
+  display: block;
+  width: min(100%, 190px);
+  margin: 0 auto;
+}
+
 .dk-note-card {
   display: flex;
   justify-content: space-between;
@@ -834,6 +849,16 @@
 
   .dk-clock {
     display: none;
+  }
+
+  .dk-top {
+    gap: 8px;
+  }
+
+  #desk .dk-out,
+  #desk .dk-lock {
+    padding: 5px 10px;
+    font-size: 12px;
   }
 
   .dk-desktop {

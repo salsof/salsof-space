@@ -1,0 +1,96 @@
+.admin {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 20px;
+  box-sizing: border-box;
+  background: linear-gradient(#dcebf6, #f7f1e0 60%, #b4cda9);
+  color: #5c4d30;
+  font-family: "Poppins", sans-serif;
+
+  & form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: min(100%, 360px);
+    padding: 26px 24px;
+    border-radius: 28px;
+    background: #fffdf8;
+    box-shadow: 0 16px 34px rgb(110 90 50 / .22);
+    text-align: center;
+  }
+
+  & img {
+    width: 110px;
+    margin: 0 auto;
+  }
+
+  & h1 {
+    margin: 0;
+    font-size: 21px;
+  }
+
+  & p {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  & label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: #f6f0e0;
+    font-size: 12.5px;
+  }
+
+  & label span {
+    width: 66px;
+    text-align: left;
+  }
+
+  & input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+  }
+
+  & label:focus-within {
+    box-shadow: 0 0 0 2px #e2b84f;
+  }
+
+  & input:focus {
+    outline: none;
+  }
+
+  & .admin-wrong {
+    color: #a8424f;
+  }
+
+  & button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 99px;
+    background: #b8934a;
+    color: #fffdf8;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  & button:disabled {
+    opacity: .6;
+    cursor: default;
+  }
+
+  & a {
+    color: inherit;
+    font-size: 12.5px;
+  }
+}

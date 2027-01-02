@@ -251,22 +251,44 @@ body:has(#room[data-key="staff"]:not([hidden])) #cora {
 
   & .st-login {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     margin-bottom: 14px;
   }
 
   & .st-field {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     padding: 10px 16px;
     border-radius: 14px;
     background: #f6f0e0;
     font-size: 12.5px;
   }
 
-  & .st-field b {
-    font-weight: 500;
-    opacity: .6;
+  & .st-field span {
+    width: 66px;
+    text-align: left;
+  }
+
+  & .st-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+  }
+
+  & .st-wrong {
+    margin: 0;
+    color: #a8424f;
+    font-size: 12.5px;
+  }
+
+  & .st-wrong:empty {
+    display: none;
   }
 
   & .st-ask small {
